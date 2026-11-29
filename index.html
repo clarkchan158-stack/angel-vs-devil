@@ -154,7 +154,8 @@
                   animation: glow 0.8s ease-in-out infinite alternate; }
   @keyframes glow { from { box-shadow: 0 0 6px 2px rgba(255,225,77,0.6); transform: scale(1); }
                     to   { box-shadow: 0 0 22px 8px rgba(255,225,77,0.95); transform: scale(1.06); } }
-  #soundBtn { position: absolute; top: 8px; left: 8px; z-index: 5; font-size: 18px; padding: 4px 12px; }
+  #topLeft { position: absolute; top: 8px; left: 8px; z-index: 5; display: flex; gap: 6px; }
+  #soundBtn, #fsBtn { font-size: 18px; padding: 4px 12px; margin: 0; }
   .verPick { font-size: 18px; padding: 10px 16px; }
   /* ===== 📱 觸控按鈕 ===== */
   #touchUI { position: absolute; inset: 0; z-index: 4; pointer-events: none; display: none;
@@ -187,7 +188,7 @@
 <div id="wrap">
   <div id="stage">
     <canvas id="game" width="1280" height="720"></canvas>
-    <button id="soundBtn" class="btn gray">🔊 聲音：開</button>
+    <div id="topLeft"><button id="soundBtn" class="btn gray">🔊 聲音：開</button><button id="fsBtn" class="btn gray" data-en="⛶ Full screen">⛶ 全螢幕</button></div>
 
     <button id="pauseBtn" class="hudBtn" data-en="⏸ Pause">⏸ 暫停</button>
     <button id="exitTrainBtn" class="hudBtn" data-en="🚪 Leave">🚪 離開</button>
@@ -749,6 +750,31 @@
     this.blur();
   };
 
+  // ===== ⛶ 全螢幕（手機上把網址列藏起來，畫面變大）=====
+  function canFull() { var d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen); }
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function goFull() {
+    if (isFull() || !canFull()) return;
+    var d = document.documentElement;
+    try {
+      var p = d.requestFullscreen ? d.requestFullscreen({ navigationUI: "hide" }) : d.webkitRequestFullscreen();
+      // 進入全螢幕以後，試著把手機轉成橫的（不支援的手機就算了）
+      if (p && p.then) p.then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function refreshFsBtn() { $("fsBtn").style.display = (canFull() && !isFull()) ? "" : "none"; }
+  $("fsBtn").onclick = function () { this.blur(); goFull(); };
+  document.addEventListener("fullscreenchange", function () { refreshFsBtn(); setTimeout(fit, 100); });
+  document.addEventListener("webkitfullscreenchange", function () { refreshFsBtn(); setTimeout(fit, 100); });
+  refreshFsBtn();
+  // 選「📱 觸控版」的時候，自動幫你變全螢幕
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest('.verPick[data-touch="on"]') : null;
+    if (t) goFull();
+  });
+
   // ===== 畫角色：卡通風格的惡魔和天使（粗粗的黑邊、很有個性） =====
   var LOOK_SCALE = 0.85; // 看起來的大小（打中的範圍不變）
   function headOf(x, y, r) { return { hx: x, hy: y - r * 0.5, hr: r * 0.34 }; }
@@ -1176,7 +1202,7 @@
     ["langScreen", "loginScreen", "pwScreen", "drawScreen", "menuScreen", "endScreen", "pauseScreen", "panelScreen", "boostScreen"].forEach(function (s) {
       $(s).classList.toggle("show", s === id);
     });
-    $("soundBtn").style.visibility = (id === "panelScreen" || id === "endScreen") ? "hidden" : ""; // 背包、商店、花園打開時先藏起來
+    $("topLeft").style.visibility = (id === "panelScreen" || id === "endScreen") ? "hidden" : ""; // 背包、商店、花園打開時先藏起來
   }
 
   hookName("drawName1", 1);
@@ -2539,7 +2565,7 @@
     lastHud = sig;
     $("pauseBtn").style.display = inBattle && state !== "ending" && !training ? "block" : "none";
     $("exitTrainBtn").style.display = inBattle && training ? "block" : "none";
-    $("soundBtn").style.display = inBattle ? "none" : "";
+    $("topLeft").style.display = inBattle ? "none" : "";
     $("touchUI").classList.toggle("show", tOn);
     if (!tOn) { setPad(0, 0); keys.Space = false; keys.KeyH = false; $("tAtk").classList.remove("on"); $("tGuard").classList.remove("on"); }
     [1, 2].forEach(function (pn) {
@@ -4387,14 +4413,14 @@
   var intro = null, INTRO_LEN = 8, AUTHOR = "陳敬暘";
   function startIntro(next) {
     intro = { t0: performance.now() / 1000, last: 0, next: next, sparks: [], boomed: false, flash: 0, clang: 0, waiting: true, music: null };
-    show(null); $("soundBtn").style.visibility = "hidden";
+    show(null); $("topLeft").style.visibility = "hidden";
   }
   function endIntro(byUser) {
     if (!intro) return;
     var nx = intro.next;
     if (intro.music) stopIntroMusic(intro.music, byUser ? 0.3 : 1.2);
     intro = null;
-    $("soundBtn").style.visibility = "";
+    $("topLeft").style.visibility = "";
     if (byUser) [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "triangle", 0.05); }, k * 90); });
     setTimeout(nx, byUser ? 300 : 0); // 等手指放開再出現下一頁，才不會不小心按到按鈕
   }
