@@ -446,7 +446,7 @@
                  desc: "子彈飛超快超遠，傷害 3.5 倍（正面 35、其他 18），而且越遠越痛（很近只有一半，很遠變 2 倍）！但要等比較久才能再射。子彈 5 顆，每 3 秒補 1 顆。",
                  ult: "連珠箭", ultDesc: "同一條直線上一支接一支射出 10 支箭，每支打中扣 6。" },
     alchemist: { name: "藥師",   icon: "🧪", cd: 0.8,  botCd: 1.6, mult: 1,   dist: [220, 320], range: 520,
-                 desc: "丟毒藥瓶，落地炸開，一圈裡的敵人都會受傷（傷害 +20），還會中毒（每秒扣 3，持續 3 秒）。子彈 3 顆，每 5 秒補 1 顆。",
+                 desc: "丟毒藥瓶，落地炸開，一圈裡的敵人都會受傷（傷害 +20），還會中毒（每秒扣 3，持續 3 秒）。子彈 3 顆，每 2 秒補 1 顆。",
                  ult: "毒霧雨", ultDesc: "在敵人那裡下一大片毒霧，待在裡面每半秒扣 5，持續 4 秒。" },
     medic:     { name: "醫療兵", icon: "💉", cd: 0.3,  botCd: 1.0, mult: 0.5, dist: [260, 360], range: 700,
                  desc: "輔助型：攻擊傷害 5，但血量有 160，每 0.5 秒自己回 3 滴血，打中敵人再回 1 滴；身邊的隊友每秒回 1 滴血。子彈 5 顆，每秒補 2 顆。",
@@ -468,7 +468,7 @@
   // 子彈：ammo = 最多幾顆、reload = 幾秒補 1 顆
   CLASSES.warrior.ammo = 4;   CLASSES.warrior.reload = 0.7;
   CLASSES.sniper.ammo = 5;    CLASSES.sniper.reload = 3;
-  CLASSES.alchemist.ammo = 3; CLASSES.alchemist.reload = 5;   CLASSES.alchemist.bonusDmg = 20; // 傷害 +20（毒不加）
+  CLASSES.alchemist.ammo = 3; CLASSES.alchemist.reload = 2;   CLASSES.alchemist.bonusDmg = 20; // 傷害 +20（毒不加）
   CLASSES.medic.ammo = 5;     CLASSES.medic.reload = 0.5;     // 每秒補 2 顆
   CLASSES.tank.ammo = 3;      CLASSES.tank.reload = 1;        CLASSES.tank.speed = 0.7; // 坦克走得慢
   CLASSES.assassin.ammo = 2;  CLASSES.assassin.reload = 0.1;  CLASSES.assassin.speed = 1.6; // 刺客跑得很快、2 發子彈、每 0.1 秒補 1 顆
@@ -490,7 +490,7 @@
                  ult: "Arrow Storm", ultDesc: "A big fan of arrows flies at the enemy, 10 damage each — point-blank it's even stronger, 20 each!" },
     sniper:    { name: "Sniper", desc: "Super fast, super long shots with 3.5× damage (front 35, other 18) — the farther the target, the more damage (half up close, double from far away)! But a longer wait between shots. 5 bullets, +1 every 3 s.",
                  ult: "Arrow Chain", ultDesc: "Fires 10 arrows one after another in a straight line, 6 damage each." },
-    alchemist: { name: "Alchemist", desc: "Throws poison bottles that explode in a circle (+20 damage) and poison enemies (3 damage per second for 3 seconds). 3 bullets, +1 every 5 s.",
+    alchemist: { name: "Alchemist", desc: "Throws poison bottles that explode in a circle (+20 damage) and poison enemies (3 damage per second for 3 seconds). 3 bullets, +1 every 2 s.",
                  ult: "Poison Rain", ultDesc: "Drops a big poison cloud on the enemy: 5 damage every half second for 4 seconds." },
     medic:     { name: "Medic", desc: "Support: attacks do 5 damage, but it has 160 HP, heals 3 HP every 0.5 seconds, 1 more HP per hit, and nearby teammates heal 1 HP per second. 5 bullets, +2 every second.",
                  ult: "Miracle", ultDesc: "Heals all teammates 30 HP (not yourself) and revives one fallen teammate (50 HP)." },
@@ -625,7 +625,21 @@
     });
   }
   function writeSave() {
+    autoExchange();
     try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+  // 🔁 點數自動換金幣：每滿 100 點數，就自動變成 50 金幣（不用到商店按）
+  function autoExchange() {
+    if (!acct || !(acct.points >= POINTS_PER_COIN)) return;
+    var trades = Math.floor(acct.points / POINTS_PER_COIN), cc = trades * COINS_PER_TRADE;
+    acct.points -= trades * POINTS_PER_COIN; acct.coins += cc;
+    if (typeof mstat !== "undefined" && mstat) mstat.coins += cc;
+    if (typeof roundCoins !== "undefined" && roundCoins) roundCoins[1] += cc;
+    var me = (typeof units !== "undefined" && units) ? units.filter(function (q) { return q.player === 1; })[0] : null;
+    if (me && (state === "battle" || state === "ending")) {
+      floatTexts.push({ x: me.x, y: me.y - me.r - 110, text: L("🔁 " + trades * POINTS_PER_COIN + " 點數自動換成 " + cc + " 金幣！", "🔁 " + trades * POINTS_PER_COIN + " points → " + cc + " coins!"), life: 2, coin: true });
+    }
+    setTimeout(function () { [784, 988].forEach(function (f, k) { setTimeout(function () { beep(f, 0.12, "triangle", 0.05); }, k * 80); }); }, 0);
   }
   // 玩家的名字（沒打名字就叫 1P / 2P）
   function pname(p) { return p === 2 ? L("電腦", "Computer") : (save.name1 || L("你", "You")); }
@@ -1526,11 +1540,10 @@
         $("panelTitle").innerHTML = L("🔀 " + esc(pname(p)) + " 的融合機", "🔀 " + esc(pname(p)) + "'s Fusion Machine") + "　💰 " + pr.coins;
       } else {
         $("panelTitle").innerHTML = L("🛒 " + esc(pname(p)) + " 的商店", "🛒 " + esc(pname(p)) + "'s Shop") + "　💰 " + pr.coins + "　🔷 " + (pr.points || 0);
-        var pts = pr.points || 0, canCoins = Math.floor(pts / POINTS_PER_COIN) * COINS_PER_TRADE;
-        html += '<div class="section"><h3>' + L('🔁 點數換金幣', '🔁 Trade points for coins') + '</h3><p>' +
-          L('你有 🔷 <b>' + pts + '</b> 點數。每 <b>' + POINTS_PER_COIN + '</b> 點數可以換 <b>' + COINS_PER_TRADE + '</b> 金幣（打倒一個敵人得 ' + POINT_KILL + ' 點數）。',
-            'You have 🔷 <b>' + pts + '</b> points. Every <b>' + POINTS_PER_COIN + '</b> points = <b>' + COINS_PER_TRADE + '</b> coins (each knockout gives ' + POINT_KILL + ' points).') + '</p>' +
-          '<button class="btn small" data-exchange="1"' + (canCoins < 1 ? " disabled" : "") + '>' + L('🔁 換成 ' + canCoins + ' 金幣', '🔁 Get ' + canCoins + ' coins') + '</button></div>';
+        var pts = pr.points || 0;
+        html += '<div class="section"><h3>' + L('🔁 點數自動換金幣', '🔁 Points turn into coins automatically') + '</h3><p>' +
+          L('現在有 🔷 <b>' + pts + '</b> 點數。每滿 <b>' + POINTS_PER_COIN + '</b> 點數，就會<b>自動</b>換成 <b>' + COINS_PER_TRADE + '</b> 金幣，不用按按鈕！（打倒一個敵人得 ' + POINT_KILL + ' 點數；再 ' + (POINTS_PER_COIN - pts) + ' 點數就會換）',
+            'You have 🔷 <b>' + pts + '</b> points. Every <b>' + POINTS_PER_COIN + '</b> points <b>automatically</b> become <b>' + COINS_PER_TRADE + '</b> coins! (each knockout gives ' + POINT_KILL + ' points; ' + (POINTS_PER_COIN - pts) + ' more to go)') + '</p></div>';
         html += '<div class="section"><h3>' + L('🃏 買卡片（每張 ' + CARD_PRICE + ' 金幣）', '🃏 Buy cards (' + CARD_PRICE + ' coins each)') + '</h3><div class="cardGrid">';
         CLASS_IDS.forEach(function (id) {
           html += '<div class="itemCard">' + cardHtml(id, 1, '<button class="btn small" data-buy="' + id + '"' +
@@ -1892,8 +1905,8 @@
   function makeSiege() {
     var midY = (TOP + WH) / 2;
     return { atk: Math.random() < 0.5 ? "angel" : "devil", wallX: WW - 700, gateY: midY,
-             core: { x: WW - 250, y: midY, r: CORE_R, hp: CORE_HP, isStruct: "core" },
-             wallHp: WALL_HP, gateOpen: 0, supplies: [], supplyT: 3, time: SIEGE_TIME, flash: 0, coreFlash: 0, result: 0 };
+             core: { x: WW - 250, y: midY, r: CORE_R, hp: CORE_HP, maxHp: CORE_HP, isStruct: "core" },
+             wallHp: WALL_HP, wallMax: WALL_HP, hpMult: 1, gateOpen: 0, supplies: [], supplyT: 3, time: SIEGE_TIME, flash: 0, coreFlash: 0, result: 0 };
   }
   function defTeam() { return siege.atk === "angel" ? "devil" : "angel"; }
   function wallUp() { return !!siege && siege.wallHp > 0; }
@@ -2001,10 +2014,10 @@
       q.atkLv = (q.atkLv || 0) + 1;
       msg = L("📦 物資：滿血＋⚔️ 力量爆發！", "📦 Supply: full HP + ⚔️ Power!");
     } else if (wallUp()) {
-      siege.wallHp = Math.min(WALL_HP, siege.wallHp + SUPPLY_WALL);
+      siege.wallHp = Math.min(siege.wallMax, siege.wallHp + Math.round(SUPPLY_WALL * siege.hpMult));
       msg = L("📦 物資：🧱 城牆 +" + SUPPLY_WALL + "！", "📦 Supply: 🧱 Wall +" + SUPPLY_WALL + "!");
     } else {
-      siege.core.hp = Math.min(CORE_HP, siege.core.hp + SUPPLY_CORE);
+      siege.core.hp = Math.min(siege.core.maxHp, siege.core.hp + Math.round(SUPPLY_CORE * siege.hpMult));
       msg = L("📦 物資：💎 核心 +" + SUPPLY_CORE + "！", "📦 Supply: 💎 Core +" + SUPPLY_CORE + "!");
     }
     floatTexts.push({ x: q.x, y: q.y - q.r - 55, text: msg, life: 1.6, coin: true });
@@ -2105,7 +2118,7 @@
       // 血條
       var bw = 150, bx = c.x - bw / 2, by = c.y - c.r * 1.55;
       ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(bx - 3, by - 3, bw + 6, 18);
-      ctx.fillStyle = c.hp / CORE_HP > 0.3 ? "#5dff9a" : "#ff5a5a"; ctx.fillRect(bx, by, bw * c.hp / CORE_HP, 12);
+      ctx.fillStyle = c.hp / c.maxHp > 0.3 ? "#5dff9a" : "#ff5a5a"; ctx.fillRect(bx, by, bw * c.hp / c.maxHp, 12);
       ctx.font = "bold 16px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillStyle = "#fff"; ctx.strokeStyle = "#000"; ctx.lineWidth = 3;
       var ct = L("💎 核心 ", "💎 Core ") + Math.ceil(c.hp);
@@ -2117,7 +2130,7 @@
     // 🧱 城牆
     var x1 = wx - WALL_T / 2, g1 = gY - GATE_H / 2, g2 = gY + GATE_H / 2;
     if (wallUp()) {
-      var pct = siege.wallHp / WALL_HP;
+      var pct = siege.wallHp / siege.wallMax;
       var drawSeg = function (ya, yb) {
         ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.fillRect(x1 + 8, ya + 6, WALL_T, yb - ya);
         ctx.fillStyle = siege.flash > 0 ? "#d8cfc0" : "#8d8577"; ctx.fillRect(x1, ya, WALL_T, yb - ya);
@@ -2176,8 +2189,8 @@
     var tbl = '<table class="rankTable statTable">';
     for (var ri = 0; ri < rows.length; ri += 2) tbl += "<tr><td>" + rows[ri][0] + "</td><td><b>" + rows[ri][1] + "</b></td><td>" + rows[ri + 1][0] + "</td><td><b>" + rows[ri + 1][1] + "</b></td></tr>";
     tbl += "</table>";
-    $("endText").innerHTML = L("你是 " + (iAtk ? "⚔️ 進攻者" : "🛡️ 防守者") + "　｜　💎 核心剩 <b>" + Math.ceil(siege.core.hp) + "</b> / " + CORE_HP + "　｜　🧱 城牆剩 <b>" + Math.ceil(siege.wallHp) + "</b> / " + WALL_HP,
-                               "You were " + (iAtk ? "⚔️ Attacker" : "🛡️ Defender") + "　｜　💎 Core <b>" + Math.ceil(siege.core.hp) + "</b> / " + CORE_HP + "　｜　🧱 Wall <b>" + Math.ceil(siege.wallHp) + "</b> / " + WALL_HP) + tbl +
+    $("endText").innerHTML = L("你是 " + (iAtk ? "⚔️ 進攻者" : "🛡️ 防守者") + "　｜　💎 核心剩 <b>" + Math.ceil(siege.core.hp) + "</b> / " + siege.core.maxHp + "　｜　🧱 城牆剩 <b>" + Math.ceil(siege.wallHp) + "</b> / " + siege.wallMax,
+                               "You were " + (iAtk ? "⚔️ Attacker" : "🛡️ Defender") + "　｜　💎 Core <b>" + Math.ceil(siege.core.hp) + "</b> / " + siege.core.maxHp + "　｜　🧱 Wall <b>" + Math.ceil(siege.wallHp) + "</b> / " + siege.wallMax) + tbl +
       '<div class="coinBig">' + L('💰 這場得到 <b>+' + m.coins + '</b> 金幣　🔷 <b>+' + m.points + '</b> 點數', '💰 This match: <b>+' + m.coins + '</b> coins　🔷 <b>+' + m.points + '</b> points') + '</div>' +
       '<div class="keys">' + L('（現在有 ' + profileOf(1).coins + ' 金幣、' + (profileOf(1).points || 0) + ' 點數）', '(You now have ' + profileOf(1).coins + ' coins, ' + (profileOf(1).points || 0) + ' points)') + '</div>';
     $("againBtn").textContent = L("🔁 再比一場（重新抽籤）", "🔁 Play again (new draw)");
@@ -2189,8 +2202,8 @@
     var bs = document.querySelectorAll("[data-mode]");
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-mode") === save.mode);
     $("modeDesc").innerHTML = save.mode === "siege"
-      ? L("🏰 <b>攻防模式</b>：一開始<b>抽籤</b>決定你是 ⚔️ <b>進攻者</b>還是 🛡️ <b>防守者</b>，兩邊都<b>無限復活</b>（" + SIEGE_RESPAWN + " 秒）。防守者的堡壘裡有一顆 <b>" + CORE_HP + " 血的💎核心</b>，前面有一道 <b>" + WALL_HP + " 血的🧱城牆</b>。牆中間有一道<b>門</b>：防守者走到門旁邊門就會打開，可以衝出去搶📦物資，但門開著的時候<b>進攻者也能衝進去</b>！限時 " + (SIEGE_TIME / 60) + " 分鐘：進攻者打爆核心就贏，時間到核心還在就是防守者贏。贏了 +" + SIEGE_WIN_POINTS + " 點數＋" + COIN_ROUND_WIN + " 金幣，輸了也有 " + COIN_ROUND_LOSE + " 金幣。",
-          "🏰 <b>Siege</b>: a <b>random draw</b> makes you the ⚔️ <b>Attacker</b> or 🛡️ <b>Defender</b>. Everyone <b>respawns</b> (" + SIEGE_RESPAWN + " s). The fortress has a <b>" + CORE_HP + " HP 💎 Core</b> behind a <b>" + WALL_HP + " HP 🧱 Wall</b>. The wall's <b>gate</b> opens when a defender walks up, so defenders can rush out for 📦 supplies — but attackers can slip in while it's open! " + (SIEGE_TIME / 60) + " minutes: attackers win by destroying the core, defenders win if it survives. Win: +" + SIEGE_WIN_POINTS + " points + " + COIN_ROUND_WIN + " coins; lose: " + COIN_ROUND_LOSE + " coins.")
+      ? L("🏰 <b>攻防模式</b>：一開始<b>抽籤</b>決定你是 ⚔️ <b>進攻者</b>還是 🛡️ <b>防守者</b>，兩邊都<b>無限復活</b>（" + SIEGE_RESPAWN + " 秒）。防守者的堡壘裡有一顆 <b>💎核心</b>，前面有一道 <b>🧱城牆</b>（★1 時各 " + CORE_HP + " 血；你的星星越多、升級場等級越高，血就越多：每多一顆星 +100 血、每升一級 +50 血）。牆中間有一道<b>門</b>：防守者走到門旁邊門就會打開，可以衝出去搶📦物資，但門開著的時候<b>進攻者也能衝進去</b>！限時 " + (SIEGE_TIME / 60) + " 分鐘：進攻者打爆核心就贏，時間到核心還在就是防守者贏。贏了 +" + SIEGE_WIN_POINTS + " 點數＋" + COIN_ROUND_WIN + " 金幣，輸了也有 " + COIN_ROUND_LOSE + " 金幣。",
+          "🏰 <b>Siege</b>: a <b>random draw</b> makes you the ⚔️ <b>Attacker</b> or 🛡️ <b>Defender</b>. Everyone <b>respawns</b> (" + SIEGE_RESPAWN + " s). The fortress has a <b>💎 Core</b> behind a <b>🧱 Wall</b> (" + CORE_HP + " HP each at ★1; more stars and upgrade levels give them more HP: +100 per star, +50 per level). The wall's <b>gate</b> opens when a defender walks up, so defenders can rush out for 📦 supplies — but attackers can slip in while it's open! " + (SIEGE_TIME / 60) + " minutes: attackers win by destroying the core, defenders win if it survives. Win: +" + SIEGE_WIN_POINTS + " points + " + COIN_ROUND_WIN + " coins; lose: " + COIN_ROUND_LOSE + " coins.")
       : save.mode === "kills"
       ? L("💀 <b>人頭模式</b>：" + FFA_PLAYERS + " 個人<b>各自一隊</b>大亂鬥，地圖<b>超級大</b>（右下角有小地圖）。打 " + KILL_MATCH_TIME + " 秒，被打倒 " + KILL_RESPAWN + " 秒後會在隨機地方復活（無限復活）。時間到時，<b>人頭最多的人</b>贏！你的隊長打倒一個 +" + KILL_COINS + " 金幣；名次獎勵：第 1 名 50 點＋30 金幣、第 2 名 40 點＋20 金幣、第 3 名 30 點＋10 金幣、第 4 名 20 點、第 5 名 10 點。",
           "💀 <b>Kill Count</b>: " + FFA_PLAYERS + " players, <b>everyone for themselves</b> on a <b>huge map</b> (mini map in the corner). " + KILL_MATCH_TIME + " seconds, respawn " + KILL_RESPAWN + " s after being knocked out. Whoever has the most knockouts wins! Each knockout by your leader +" + KILL_COINS + " coins; place rewards: #1 50 pts + 30 coins, #2 40 + 20, #3 30 + 10, #4 20 pts, #5 10 pts.")
@@ -2741,7 +2754,15 @@
     if (ffa) units = spawnFFA();
     doors = ffa ? makeDoors() : []; boostDoor = null;
     doors.forEach(function (dr) { dr.padY = dr.y + dr.r * 0.95; });
-    if (siegeMode) placeSiege(units);
+    if (siegeMode) {
+      placeSiege(units);
+      // 🏰 你的星星和升級場等級越高，核心和城牆的血越多（每多一顆星 +20%＝多 100 血，每升一級 +10%＝多 50 血；一級一級慢慢加，不會差太多）
+      var meS = units.filter(function (q) { return q.player === 1; })[0];
+      var hm = meS ? 1 + 0.2 * ((meS.star || 1) - 1) + 0.1 * (meS.lvTotal || 0) : 1;
+      siege.hpMult = hm;
+      siege.core.hp = siege.core.maxHp = Math.round(CORE_HP * hm);
+      siege.wallHp = siege.wallMax = Math.round(WALL_HP * hm);
+    }
     units.forEach(function (q) { q.homeX = q.x; q.homeY = q.y; }); // 復活的地方
     // 你的星星越高，對手越強：電腦隊長跟你一樣星，敵方電腦隊員是一半（無條件進位）
     var me = units.filter(function (q) { return q.player === 1; })[0];
@@ -3882,8 +3903,8 @@
       tbl += "</table>";
       $("endText").innerHTML = score + L("　｜　你總共贏了 " + profileOf(1).wins + " 場比賽", "　｜　You've won " + profileOf(1).wins + " matches") + tbl +
         '<div class="coinBig">' + L('💰 這場比賽得到 <b>+' + m.coins + '</b> 金幣　🔷 <b>+' + m.points + '</b> 點數', '💰 This match: <b>+' + m.coins + '</b> coins　🔷 <b>+' + m.points + '</b> points') + '</div>' +
-        '<div class="keys">' + L('（現在有 ' + profileOf(1).coins + ' 金幣、' + (profileOf(1).points || 0) + ' 點數。每 ' + POINTS_PER_COIN + ' 點數可以到 🛒 商店換 ' + COINS_PER_TRADE + ' 金幣）',
-          '(You now have ' + profileOf(1).coins + ' coins, ' + (profileOf(1).points || 0) + ' points. Every ' + POINTS_PER_COIN + ' points = ' + COINS_PER_TRADE + ' coins in the 🛒 Shop)') + '</div>';
+        '<div class="keys">' + L('（現在有 ' + profileOf(1).coins + ' 金幣、' + (profileOf(1).points || 0) + ' 點數。每滿 ' + POINTS_PER_COIN + ' 點數會自動換成 ' + COINS_PER_TRADE + ' 金幣）',
+          '(You now have ' + profileOf(1).coins + ' coins, ' + (profileOf(1).points || 0) + ' points. Every ' + POINTS_PER_COIN + ' points automatically become ' + COINS_PER_TRADE + ' coins)') + '</div>';
       $("againBtn").textContent = L("🔁 再比一場", "🔁 Play again");
       [523, 659, 784, 1047, 1319].forEach(function (f, k) { setTimeout(function () { beep(f, 0.3, "triangle", 0.06); }, k * 150); });
     } else {
@@ -4429,6 +4450,7 @@
     if (e && e.preventDefault) e.preventDefault();
     if (intro.waiting) {
       // 第一次點：開始播片頭＋音樂
+      unlockAudio();
       intro.waiting = false; intro.t0 = performance.now() / 1000; intro.last = 0;
       intro.music = startIntroMusic();
       return;
@@ -4436,116 +4458,250 @@
     if (performance.now() / 1000 - intro.t0 < 0.5) return;
     endIntro(true);
   }
-  // ===== 🎵 片頭的緊張音樂（用程式做出來的，不用音樂檔） =====
+  // ===== 🎵 片頭音樂：世界大戰風格（從「片頭音樂試聽.html」的第 2 版搬過來的）=====
+  // 做一個「大廳的回音」：讓聲音聽起來像在很大的音樂廳
+  function makeImpulse(A, sec, decay) {
+    var len = Math.floor(A.sampleRate * sec), buf = A.createBuffer(2, len, A.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+
+  // ===== 🪖 第 2 版：世界大戰風格（磅礴、像千軍萬馬逼近）=====
+  function playWar(A, out) {
+    var m = { stopped: false };
+    var comp = A.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.3;
+    var master = A.createGain(); master.gain.value = 1.25; master.connect(comp); comp.connect(out);
+    var rev = A.createConvolver(); rev.buffer = makeImpulse(A, 4.2, 2.2);   // 超大音樂廳的回音
+    var wet = A.createGain(); wet.gain.value = 0.45; rev.connect(wet); wet.connect(master);
+    var bus = A.createGain(); bus.connect(master); bus.connect(rev);
+    m.master = master;
+    var T = A.currentTime + 0.08; m.t0 = T;
+    var nlen = A.sampleRate * 2, noiseBuf = A.createBuffer(1, nlen, A.sampleRate), nd = noiseBuf.getChannelData(0);
+    for (var i = 0; i < nlen; i++) nd[i] = Math.random() * 2 - 1;
+
+    // 聲音放在左邊還是右邊（-1 最左、1 最右）
+    function to(pan) {
+      if (!pan || !A.createStereoPanner) return bus;
+      var p = A.createStereoPanner(); p.pan.value = pan; p.connect(bus); return p;
+    }
+    function osc(type, f, at, det) { var o = A.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, T + at); o.detune.value = det || 0; return o; }
+    function voices(type, f, at, end, dets, dest, vib) {
+      dets.forEach(function (d) { var o = osc(type, f, at, d); if (vib) vib.connect(o.frequency); o.connect(dest); o.start(T + at); o.stop(T + end); });
+    }
+    function lfo(rate, depth, at, end) { var l = A.createOscillator(), g = A.createGain(); l.frequency.value = rate; g.gain.value = depth; l.connect(g); l.start(T + at); l.stop(T + end); return g; }
+
+    // 🎻 短促的弦樂
+    function spic(f, at, vol, pan) {
+      var g = A.createGain(), fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 2600;
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.exponentialRampToValueAtTime(vol, T + at + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, T + at + 0.12);
+      fl.connect(g); g.connect(to(pan)); voices("sawtooth", f, at, at + 0.14, [-8, 0, 8], fl);
+    }
+    // 🎻 顫抖的弦樂（很快的抖音，很緊張）
+    function trem(f, at, dur, vol, pan) {
+      var g = A.createGain(), tg = A.createGain(), fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 3200;
+      tg.gain.value = 0.5; lfo(15, 0.5, at, at + dur + 0.1).connect(tg.gain);
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.linearRampToValueAtTime(vol, T + at + 0.2);
+      g.gain.setValueAtTime(vol, T + at + Math.max(0.25, dur - 0.25)); g.gain.linearRampToValueAtTime(0.0001, T + at + dur);
+      fl.connect(tg); tg.connect(g); g.connect(to(pan)); voices("sawtooth", f, at, at + dur + 0.05, [-9, 0, 9], fl);
+    }
+    // 🎻 低音提琴、大提琴長音
+    function pad(f, at, dur, vol, pan) {
+      var g = A.createGain(), fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 800;
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.linearRampToValueAtTime(vol, T + at + 0.2);
+      g.gain.setValueAtTime(vol, T + at + Math.max(0.25, dur - 0.3)); g.gain.linearRampToValueAtTime(0.0001, T + at + dur);
+      fl.connect(g); g.connect(to(pan)); voices("sawtooth", f, at, at + dur + 0.05, [-10, 0, 10], fl);
+    }
+    // 🎺 低音銅管（長號、大號）：先重重一下，再慢慢「漲」起來
+    function lowBrass(f, at, dur, vol, pan, grow) {
+      var g = A.createGain(), fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.Q.value = 1.5;
+      fl.frequency.setValueAtTime(250, T + at); fl.frequency.linearRampToValueAtTime(1500, T + at + dur * 0.8);
+      g.gain.setValueAtTime(0.0001, T + at);
+      if (grow) { g.gain.linearRampToValueAtTime(vol * 0.15, T + at + 0.1); g.gain.linearRampToValueAtTime(vol, T + at + dur - 0.05); }
+      else { g.gain.linearRampToValueAtTime(vol * 0.85, T + at + 0.04); g.gain.linearRampToValueAtTime(vol * 0.4, T + at + 0.35); g.gain.linearRampToValueAtTime(vol, T + at + dur - 0.1); }
+      g.gain.linearRampToValueAtTime(0.0001, T + at + dur + 0.15);
+      fl.connect(g); g.connect(to(pan)); voices("sawtooth", f, at, at + dur + 0.2, [-6, 6], fl);
+    }
+    // 📯 法國號（溫暖的英雄旋律）、小號（亮亮的號角）
+    function horn(f, at, dur, vol, pan, bright) {
+      var g = A.createGain(), fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.Q.value = 2;
+      var top = bright ? 3800 : 2000;
+      fl.frequency.setValueAtTime(400, T + at); fl.frequency.linearRampToValueAtTime(top, T + at + 0.08); fl.frequency.linearRampToValueAtTime(top * 0.7, T + at + 0.3);
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.linearRampToValueAtTime(vol, T + at + 0.05);
+      g.gain.setValueAtTime(vol * 0.85, T + at + Math.max(0.06, dur - 0.06)); g.gain.linearRampToValueAtTime(0.0001, T + at + dur + 0.12);
+      fl.connect(g); g.connect(to(pan));
+      voices("sawtooth", f, at, at + dur + 0.2, [-5, 5], fl, dur > 0.5 ? lfo(5, f * 0.004, at, at + dur + 0.2) : null);
+    }
+    // 🎤 合唱團（vowel：a＝「啊」、o＝「喔」比較低沉）
+    function choir(f, at, dur, vol, pan, vowel) {
+      var g = A.createGain(), sum = A.createGain();
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.linearRampToValueAtTime(vol, T + at + 0.3);
+      g.gain.setValueAtTime(vol, T + at + Math.max(0.35, dur - 0.4)); g.gain.linearRampToValueAtTime(0.0001, T + at + dur);
+      var fms = vowel === "o" ? [[570, 6, 1], [840, 8, 0.45], [2410, 10, 0.2]] : [[730, 6, 1], [1090, 8, 0.5], [2440, 10, 0.28]];
+      fms.forEach(function (fm) {
+        var bp = A.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = fm[0]; bp.Q.value = fm[1];
+        var bg = A.createGain(); bg.gain.value = fm[2] * 3; sum.connect(bp); bp.connect(bg); bg.connect(g);
+      });
+      g.connect(to(pan));
+      voices("sawtooth", f, at, at + dur + 0.05, [-14, -5, 5, 14], sum, lfo(5.3, f * 0.006, at, at + dur + 0.05));
+    }
+    function noise(at, dur, vol, type, freq, q, pan, freqEnd) {
+      var src = A.createBufferSource(), g = A.createGain(), fl = A.createBiquadFilter();
+      src.buffer = noiseBuf; src.loop = true; fl.type = type; fl.frequency.setValueAtTime(freq, T + at); fl.Q.value = q || 1;
+      if (freqEnd) fl.frequency.exponentialRampToValueAtTime(freqEnd, T + at + dur);
+      g.gain.setValueAtTime(vol, T + at); g.gain.exponentialRampToValueAtTime(0.0001, T + at + dur);
+      src.connect(fl); fl.connect(g); g.connect(to(pan)); src.start(T + at); src.stop(T + at + dur + 0.05);
+    }
+    function drum(f1, f2, at, dur, vol, pan) {
+      var o = A.createOscillator(), g = A.createGain(); o.type = "sine";
+      o.frequency.setValueAtTime(f1, T + at); o.frequency.exponentialRampToValueAtTime(f2, T + at + dur * 0.4);
+      g.gain.setValueAtTime(vol, T + at); g.gain.exponentialRampToValueAtTime(0.0001, T + at + dur);
+      o.connect(g); g.connect(to(pan)); o.start(T + at); o.stop(T + at + dur + 0.05);
+    }
+    function timp(f, at, vol) { drum(f * 1.15, f, at, 1.4, vol); drum(f * 2.02, f * 2, at, 0.5, vol * 0.25); noise(at, 0.06, vol * 0.3, "lowpass", 300); }
+    function taiko(at, vol) { drum(100, 40, at, 1.0, vol); drum(62, 32, at, 1.6, vol * 0.7); noise(at, 0.18, vol * 0.5, "lowpass", 380); }
+    // 🪖 軍鼓
+    function snare(at, vol, pan) { noise(at, 0.16, vol, "bandpass", 2100, 0.9, pan); noise(at, 0.1, vol * 0.4, "highpass", 5000, 1, pan); drum(200, 170, at, 0.08, vol * 0.4, pan); }
+    function roll(at, dur, v1, v2, pan) { // 軍鼓滾奏：越滾越大聲
+      var n = Math.floor(dur / 0.05625);
+      for (var k = 0; k < n; k++) snare(at + k * 0.05625, v1 + (v2 - v1) * k / n, pan);
+    }
+    function crash(at, vol) { noise(at, 2.6, vol, "highpass", 4500, 1, -0.3); noise(at, 2.6, vol, "highpass", 4800, 1, 0.3); }
+    function swell(at, dur, vol) { // 鈸慢慢變大聲（衝進下一段）
+      var src = A.createBufferSource(), g = A.createGain(), fl = A.createBiquadFilter();
+      src.buffer = noiseBuf; src.loop = true; fl.type = "highpass"; fl.frequency.value = 3500;
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.exponentialRampToValueAtTime(vol, T + at + dur); g.gain.linearRampToValueAtTime(0.0001, T + at + dur + 0.03);
+      src.connect(fl); fl.connect(g); g.connect(bus); src.start(T + at); src.stop(T + at + dur + 0.05);
+    }
+    // 💥 遠方的大砲
+    function cannon(at, vol, pan) { drum(70, 28, at, 2.3, vol, pan); noise(at, 1.6, vol * 0.7, "lowpass", 240, 1, pan); noise(at, 0.25, vol * 0.25, "bandpass", 1100, 1, pan); }
+    function sub(at, vol) { drum(55, 28, at, 2.6, vol); }
+    function braam(root, at, vol) {
+      var g = A.createGain(), fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.Q.value = 3;
+      fl.frequency.setValueAtTime(120, T + at); fl.frequency.exponentialRampToValueAtTime(1500, T + at + 0.25); fl.frequency.exponentialRampToValueAtTime(350, T + at + 2.8);
+      g.gain.setValueAtTime(0.0001, T + at); g.gain.linearRampToValueAtTime(vol, T + at + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, T + at + 3);
+      fl.connect(g); g.connect(bus);
+      [root / 2, root, root * 1.5, root * 2].forEach(function (f) { voices("sawtooth", f, at, at + 3.1, [-8, 8], fl); });
+    }
+    function clang(at, vol) {
+      [1180, 1870, 2650, 3420, 4710].forEach(function (f, k) {
+        var o = A.createOscillator(), g = A.createGain(); o.frequency.value = f;
+        g.gain.setValueAtTime(vol, T + at); g.gain.exponentialRampToValueAtTime(0.0001, T + at + 1.3 - k * 0.15);
+        o.connect(g); g.connect(bus); o.start(T + at); o.stop(T + at + 1.4);
+      });
+      noise(at, 0.3, vol * 2, "highpass", 3000);
+    }
+
+    var N = { A1: 55, Bb1: 58.27, C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98, A2: 110, Bb2: 116.54, C3: 130.81,
+              D3: 146.83, E3: 164.81, F3: 174.61, G3: 196, A3: 220, Bb3: 233.08, C4: 261.63, Cs4: 277.18, D4: 293.66, E4: 329.63,
+              F4: 349.23, G4: 392, A4: 440, Bb4: 466.16, C5: 523.25, Cs5: 554.37, D5: 587.33, E5: 659.26, F5: 698.46, A5: 880 };
+    var B = 0.45, S = B / 4, BAR = B * 4;
+    var CH = {
+      Dm: { low: [N.D2, N.A2, N.D3], choir: [N.D3, N.A3, N.D4, N.F4, N.A4], hi: [N.A4, N.D5, N.F5] },
+      Bb: { low: [N.Bb1, N.F2, N.Bb2], choir: [N.Bb2, N.F3, N.D4, N.F4, N.Bb4], hi: [N.F4, N.Bb4, N.D5] },
+      C:  { low: [N.C2, N.G2, N.C3], choir: [N.C3, N.G3, N.E4, N.G4, N.C5], hi: [N.G4, N.C5, N.E5] },
+      A:  { low: [N.A1, N.E2, N.A2], choir: [N.A2, N.E3, N.Cs4, N.E4, N.A4], hi: [N.E4, N.A4, N.Cs5] }
+    };
+    // 🪖 行軍軍鼓的節奏（一小節 16 格，數字是音量）
+    var MARCH = [0.9, 0, 0.35, 0.45, 0.8, 0, 0.35, 0.45, 0.9, 0.3, 0.4, 0.5, 1, 0, 0.6, 0];
+    // 一大段「大步前進」：低音銅管＋弦樂＋合唱＋軍鼓＋戰鼓
+    function grandBar(at, ch, vol, len) {
+      len = len || BAR;
+      ch.low.forEach(function (f, k) { lowBrass(f, at, len, 0.05 * vol, [-0.2, 0, 0.2][k]); });
+      pad(ch.low[0], at, len + 0.05, 0.045 * vol);
+      var steps = Math.round(len / S);
+      for (var k = 0; k < steps; k++) {
+        var r = ch.low[0] * 2;
+        spic([r, r, r * 2, r][k % 4], at + k * S, (k % 4 === 0 ? 0.07 : 0.045) * vol, -0.4);
+        spic([r * 2, r * 2, r * 3, r * 2][k % 4], at + k * S, 0.03 * vol, 0.4);
+        if (MARCH[k % 16]) snare(at + k * S, 0.17 * MARCH[k % 16] * vol, 0.15);
+      }
+      ch.hi.forEach(function (f, k) { trem(f, at, len + 0.05, 0.018 * vol, [0.5, 0.3, 0.6][k]); });
+      ch.choir.forEach(function (f, k) { choir(f, at, len + 0.1, 0.042 * vol, [-0.6, -0.3, 0, 0.3, 0.6][k], k < 2 ? "o" : "a"); });
+      taiko(at, 0.6 * vol); timp(ch.low[0] * 2, at, 0.3 * vol);
+      if (len > B * 2) { taiko(at + 2 * B, 0.45 * vol); timp(ch.low[0] * 2, at + 2 * B, 0.22 * vol); }
+    }
+
+    // ① 0～1.8 秒：遠方的砲聲、衝鋒號角、軍鼓越滾越大聲
+    cannon(0, 0.55, -0.5); cannon(0.95, 0.35, 0.6);
+    [[N.D4, 0.1, 0.18], [N.D4, 0.3, 0.09], [N.D4, 0.4, 0.09], [N.A4, 0.5, 0.36], [N.D5, 0.9, 0.75]].forEach(function (n) { horn(n[0], n[1], n[2], 0.06, -0.25, true); });
+    [N.D2, N.A2, N.D3].forEach(function (f) { lowBrass(f, 0.2, 1.65, 0.06, 0, true); });
+    trem(N.D2, 0, 1.85, 0.025, -0.3); trem(N.D3, 0, 1.85, 0.02, 0.3);
+    choir(N.D3, 0.3, 1.6, 0.045, -0.4, "o"); choir(N.A3, 0.3, 1.6, 0.045, 0.4, "o");
+    timp(N.D2, 0, 0.4); timp(N.A1 * 2, 0.9, 0.3);
+    roll(0.9, 0.9, 0.03, 0.32, 0.1); swell(0.6, 1.2, 0.2);
+
+    // ② 1.8 秒：劍撞在一起！——超大的爆炸聲
+    sub(1.8, 0.8); taiko(1.8, 1); taiko(1.82, 0.6); crash(1.8, 0.45); braam(N.D2, 1.8, 0.2); clang(1.8, 0.05); timp(N.D2, 1.8, 0.6);
+    [N.D3, N.A3, N.D4, N.F4, N.A4, N.D5].forEach(function (f, k) { choir(f, 1.8, 1.2, 0.05, -0.6 + k * 0.24, "a"); });
+
+    // ③ 1.8～9 秒：千軍萬馬一路推到最高潮
+    grandBar(1.8, CH.Dm, 0.95);
+    grandBar(1.8 + BAR, CH.Bb, 1); crash(1.8 + BAR, 0.22);
+    swell(1.8 + 2 * BAR - 0.9, 0.9, 0.18);
+    grandBar(1.8 + 2 * BAR, CH.C, 1.05, BAR / 2); grandBar(1.8 + 2.5 * BAR, CH.A, 1.1, BAR / 2); crash(1.8 + 2 * BAR, 0.25);
+    roll(1.8 + 3 * BAR - 0.45, 0.45, 0.1, 0.35, 0.1); swell(1.8 + 3 * BAR - 0.9, 0.9, 0.22);
+    grandBar(1.8 + 3 * BAR, CH.Dm, 1.2); crash(1.8 + 3 * BAR, 0.38); braam(N.D2, 1.8 + 3 * BAR, 0.1); sub(1.8 + 3 * BAR, 0.5);
+    for (var b4 = 1; b4 < 4; b4++) taiko(1.8 + 3 * BAR + b4 * B, 0.6);
+    [N.D5, N.F5, N.A5].forEach(function (f, k) { choir(f, 1.8 + 3 * BAR, BAR, 0.03, [-0.4, 0, 0.4][k], "a"); });
+    // 📯 英雄主旋律：法國號（低八度一起吹），最後一句加上小號
+    var mel = [
+      [N.A4, 2.25, 0.45], [N.D5, 2.7, 0.9],
+      [N.F5, 3.6, 0.675], [N.D5, 4.275, 0.225], [N.C5, 4.5, 0.45], [N.Bb4, 4.95, 0.45],
+      [N.C5, 5.4, 0.675], [N.Bb4, 6.075, 0.225], [N.A4, 6.3, 0.45], [N.Cs5, 6.75, 0.45],
+      [N.D5, 7.2, 1.3], [N.A4, 8.5, 0.15], [N.D5, 8.65, 0.35]
+    ];
+    mel.forEach(function (n) {
+      horn(n[0], n[1], n[2], 0.06, -0.15); horn(n[0] / 2, n[1], n[2], 0.055, 0.15);
+      if (n[1] >= 7.2) horn(n[0] * 2, n[1], n[2], 0.03, 0, true);
+    });
+
+    // ④ 9 秒以後：一直循環（兩小節一組，偶爾遠方又有砲聲）
+    function loop(at) {
+      if (m.stopped) return;
+      grandBar(at, CH.Dm, 0.8); grandBar(at + BAR, CH.Bb, 0.8);
+      horn(N.A4, at, BAR, 0.035, -0.2); horn(N.Bb4, at + BAR, BAR, 0.035, -0.2);
+      cannon(at + 0.9, 0.25, Math.random() < 0.5 ? -0.6 : 0.6);
+      roll(at + 2 * BAR - 0.45, 0.45, 0.06, 0.25, 0.1);
+      var wait = (T + at + 2 * BAR - 0.9 - A.currentTime) * 1000;
+      setTimeout(function () { loop(at + 2 * BAR); }, Math.max(0, wait));
+    }
+    loop(1.8 + 4 * BAR);
+
+    m.stop = function (fade) {
+      m.stopped = true; fade = fade || 0.5;
+      var t = A.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + fade);
+      setTimeout(function () { try { master.disconnect(); } catch (e) {} }, fade * 1000 + 100);
+    };
+    return m;
+  }
+
   function startIntroMusic() {
     if (!soundOn) return null;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.resume) audioCtx.resume();
-      var A = audioCtx, T = A.currentTime + 0.05;
-      // 音樂變大聲：先經過「壓縮器」（大聲但不會破音），再放大
-      var VOL = 2.2;
-      var comp = A.createDynamicsCompressor();
-      comp.threshold.value = -20; comp.knee.value = 10; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.2;
-      var master = A.createGain(); master.gain.value = 1.4; master.connect(comp); comp.connect(A.destination);
-      var noiseBuf = A.createBuffer(1, A.sampleRate, A.sampleRate), nd = noiseBuf.getChannelData(0);
-      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-      // 一個音：頻率、開始時間、長度、波形、音量、滑到哪個頻率、濾波
-      var tone = function (f, at, dur, type, vol, slide, lp) {
-        var o = A.createOscillator(), g = A.createGain(), last = g;
-        o.type = type || "sine"; o.frequency.setValueAtTime(f, T + at);
-        if (slide) o.frequency.exponentialRampToValueAtTime(slide, T + at + dur);
-        g.gain.setValueAtTime(0.0001, T + at); g.gain.exponentialRampToValueAtTime(Math.min(0.9, vol * VOL), T + at + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, T + at + dur);
-        o.connect(g);
-        if (lp) { var fl = A.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = lp; g.connect(fl); last = fl; }
-        last.connect(master); o.start(T + at); o.stop(T + at + dur + 0.05);
+      var A = audioCtx, mus = { master: null, stopped: false, war: null };
+      // 聲音真的打開以後才開始放（手機上聲音可能要等一下才打開）
+      var go = function () {
+        if (mus.stopped || mus.master) return;
+        if (intro && !intro.waiting && performance.now() / 1000 - intro.t0 < 1.5) { intro.t0 = performance.now() / 1000; intro.last = 0; } // 畫面跟音樂一起開始
+        mus.war = playWar(A, A.destination);
+        mus.master = mus.war.master;
       };
-      var noise = function (at, dur, vol, type, freq) {
-        var src = A.createBufferSource(), g = A.createGain(), fl = A.createBiquadFilter();
-        src.buffer = noiseBuf; fl.type = type || "highpass"; fl.frequency.value = freq || 2000;
-        g.gain.setValueAtTime(Math.min(0.9, vol * VOL), T + at); g.gain.exponentialRampToValueAtTime(0.0001, T + at + dur);
-        src.connect(fl); fl.connect(g); g.connect(master); src.start(T + at); src.stop(T + at + dur + 0.05);
-      };
-      var kick = function (at, vol) { tone(150, at, 0.35, "sine", vol || 0.5, 40); };
-      // 一直持續的長音（弦樂墊底）：慢慢變大聲、維持住、最後才慢慢小聲
-      var pad = function (f, at, dur, vol, lp) {
-        var o = A.createOscillator(), g = A.createGain(), fl = A.createBiquadFilter();
-        o.type = "sawtooth"; o.frequency.value = f; o.detune.value = (Math.random() - 0.5) * 12;
-        fl.type = "lowpass"; fl.frequency.value = lp || 900;
-        var v = Math.min(0.9, vol * VOL);
-        g.gain.setValueAtTime(0.0001, T + at); g.gain.linearRampToValueAtTime(v, T + at + 0.4);
-        g.gain.setValueAtTime(v, T + at + dur - 0.4); g.gain.linearRampToValueAtTime(0.0001, T + at + dur);
-        o.connect(fl); fl.connect(g); g.connect(master); o.start(T + at); o.stop(T + at + dur + 0.05);
-      };
-      // 從頭到尾的弦樂：D 小調，標題出來後換和弦
-      [146.8, 174.6, 220].forEach(function (f) { pad(f, 0, 2.3, 0.035); });
-      [[146.8, 174.6, 220], [116.5, 146.8, 174.6], [130.8, 164.8, 196], [146.8, 185, 220]].forEach(function (ch, k) {
-        ch.forEach(function (f) { pad(f, 2.2 + k * 1.45, 1.6, 0.04); });
-      });
-      // 1. 一開始：低低的嗡嗡聲越來越大聲
-      tone(73.4, 0, 1.85, "sawtooth", 0.12, 0, 300);
-      tone(77.8, 0, 1.85, "sawtooth", 0.08, 0, 300);   // 差一點點的音，聽起來很不安
-      // 2. 心跳一樣的鼓聲，越來越快
-      [0, 0.55, 0.95, 1.22, 1.42, 1.56, 1.66, 1.73].forEach(function (at, k) { kick(at, 0.25 + k * 0.04); });
-      // 3. 緊張的小提琴：兩個很近的音一直交替，越來越高
-      for (var n = 0; n < 14; n++) {
-        var at2 = 0.2 + n * 0.11, up = Math.pow(2, n / 14);
-        tone((n % 2 ? 311 : 294) * up, at2, 0.1, "square", 0.035, 0, 1800);
-      }
-      // 4. 揮劍前：「咻～」往上衝的聲音
-      tone(200, 1.25, 0.55, "sawtooth", 0.06, 1400, 2500);
-      noise(1.4, 0.4, 0.08, "bandpass", 1500);
-      // 5. 劍撞在一起：「鏘！」金屬聲＋爆炸鼓
-      [1180, 1870, 2650, 3420, 4710].forEach(function (f, k) { tone(f, 1.8, 1.4 - k * 0.15, "sine", 0.09, 0, 0); });
-      noise(1.8, 0.35, 0.35, "highpass", 3000);
-      kick(1.8, 0.8); tone(55, 1.8, 1.2, "sine", 0.4, 30);
-      // 6. 標題出來：很有氣勢的小調和弦＋大鼓
-      [146.8, 174.6, 220, 293.7].forEach(function (f) { tone(f, 2.2, 2.6, "sawtooth", 0.07, 0, 1200); });
-      kick(2.2, 0.7); noise(2.2, 0.8, 0.12, "lowpass", 400);
-      // 7. 作者出來：亮亮的叮叮聲
-      [587, 740, 880, 1175].forEach(function (f, k) { tone(f, 3.2 + k * 0.09, 0.6, "triangle", 0.06); });
-      // 8. 後面：咚咚咚的戰鼓進行曲
-      for (var b = 0; b < 10; b++) {
-        var bt = 4.0 + b * 0.38;
-        kick(bt, 0.35);
-        if (b % 2) noise(bt, 0.12, 0.08, "highpass", 1800);
-        tone([73.4, 73.4, 87.3, 77.8][b % 4], bt, 0.33, "sawtooth", 0.07, 0, 500);
-      }
-      tone(146.8, 7.6, 0.8, "sawtooth", 0.08, 0, 900); kick(7.6, 0.6);
-      // 9. 從頭到尾不停的「噠噠噠噠」節奏（低音一直跑，不會有安靜的時候）
-      for (var q = 0; q < 46; q++) {
-        var qt = q * 0.17;
-        var root = qt < 2.2 ? 73.4 : [73.4, 73.4, 58.3, 65.4][Math.floor((qt - 2.2) / 1.36) % 4]; // D → D → Bb → C
-        tone(root * (q % 2 ? 2 : 1), qt, 0.22, "sawtooth", 0.06, 0, 700); // 音長一點，跟下一個音連在一起
-      }
-      // 10. 標題出來後：像電影小號一樣的英雄主旋律
-      var mel = [[587, 0.0, 0.34], [698, 0.34, 0.17], [880, 0.51, 0.5], [1175, 1.02, 0.68],
-                 [1047, 1.7, 0.34], [880, 2.04, 0.34], [932, 2.38, 0.5], [880, 2.89, 0.34],
-                 [784, 3.23, 0.34], [698, 3.57, 0.34], [880, 3.91, 0.9]];
-      mel.forEach(function (m) {
-        tone(m[0], 2.25 + m[1], m[2] + 0.05, "sawtooth", 0.07, 0, 2600);
-        tone(m[0] / 2, 2.25 + m[1], m[2] + 0.05, "square", 0.04, 0, 1400); // 低八度一起吹，更厚
-      });
-      var mus = { master: master, stopped: false };
-      // 8 秒後：一小段一小段一直接下去（等玩家點一下才停）
-      var loopBar = function (at) {
-        if (mus.stopped) return;
-        [[146.8, 174.6, 220], [116.5, 146.8, 174.6]].forEach(function (ch, k) { ch.forEach(function (f) { pad(f, at + k * 1.7, 1.8, 0.04); }); });
-        for (var q2 = 0; q2 < 20; q2++) {
-          var root2 = q2 < 10 ? 73.4 : 58.3;
-          tone(root2 * (q2 % 2 ? 2 : 1), at + q2 * 0.17, 0.22, "sawtooth", 0.05, 0, 650);
-          if (q2 % 4 === 0) kick(at + q2 * 0.17, 0.3);
-        }
-        var wait = (T + at + 3.4 - 0.8 - A.currentTime) * 1000;
-        setTimeout(function () { loopBar(at + 3.4); }, Math.max(0, wait));
-      };
-      loopBar(7.9);
+      mus.retry = go;
+      if (A.state === "running") go();
+      else if (A.resume) A.resume().then(go, function () {});
       return mus;
     } catch (e) { return null; }
   }
   function stopIntroMusic(m, fade) {
     m.stopped = true; // 不要再接下一段
+    if (m.war) { m.war.stop(fade); return; }
+    if (!m.master) return;
     try {
       var t = audioCtx.currentTime;
       m.master.gain.cancelScheduledValues(t);
@@ -4555,7 +4711,37 @@
     } catch (e) {}
   }
   window.addEventListener("keydown", skipIntro);
-  document.addEventListener("pointerdown", skipIntro);
+  document.addEventListener("pointerup", skipIntro);
+  // ===== 🔊 打開聲音（手機、平板一定要在點畫面的時候打開）=====
+  var silentEl = null;
+  function makeSilentWav() {
+    // 自己做一小段「沒有聲音」的聲音檔（不用網路）
+    var n = 4410, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    var w = function (o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 44100, true); v.setUint32(28, 88200, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+  function unlockAudio() {
+    if (audioCtx && audioCtx.state === "running" && silentEl && !silentEl.paused) return; // 已經打開了
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      // iPhone：就算開了靜音模式，也讓遊戲的聲音放得出來
+      if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch (e1) {} }
+      if (!silentEl) { silentEl = new Audio(makeSilentWav()); silentEl.loop = true; silentEl.setAttribute("playsinline", ""); }
+      if (silentEl.paused) { var pp = silentEl.play(); if (pp && pp.catch) pp.catch(function () {}); }
+      if (audioCtx.state !== "running" && audioCtx.resume) {
+        audioCtx.resume().then(function () { if (intro && intro.music && !intro.music.master && intro.music.retry) intro.music.retry(); }, function () {});
+      }
+      // 放一個超短的無聲音，讓手機真的把聲音打開
+      var b = audioCtx.createBuffer(1, 1, 22050), src = audioCtx.createBufferSource();
+      src.buffer = b; src.connect(audioCtx.destination); src.start(0);
+    } catch (e) {}
+  }
+  ["touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "click", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, unlockAudio, true);
+  });
   function easeOut(k) { k = Math.max(0, Math.min(1, k)); return 1 - Math.pow(1 - k, 3); }
   function drawIntro(now) {
     if (intro.waiting) {
