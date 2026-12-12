@@ -311,6 +311,16 @@
         <button id="newUserBtn" class="btn gray" data-en="🆕 I'm a new player">🆕 我是新玩家</button>
       </div>
       <div id="migrateNote" class="howto" style="display:none"></div>
+      <button id="importToggle" class="btn small gray" data-en="📥 I have an account move code">📥 我有「帳號搬家碼」</button>
+      <div id="importBox" class="howto" style="display:none;max-width:560px">
+        <p data-en="Paste your <b>account move code</b> here (or pick the saved file), then press Import:">把<b>帳號搬家碼</b>貼在這裡（或選存下來的檔案），再按「匯入」：</p>
+        <textarea id="importText" rows="3" style="width:100%;font-size:12px;border-radius:8px;padding:6px" placeholder="AVD..."></textarea>
+        <div class="row">
+          <label class="btn small gray" style="cursor:pointer"><span data-en="📂 Pick file">📂 選檔案</span><input id="importFile" type="file" accept=".txt,text/plain" style="display:none"></label>
+          <button id="importBtn" class="btn small" data-en="📥 Import">📥 匯入</button>
+        </div>
+        <p id="importMsg" class="pwError"></p>
+      </div>
       <div class="row">
         <button class="btn small gray" data-lang="zh">繁體中文</button>
         <button class="btn small gray" data-lang="en">English</button>
@@ -388,17 +398,17 @@
       </div>
       <p class="keys" id="modeDesc"></p>
       <div class="row" id="touchRow">
-        <span data-en="📱 Touch buttons:">📱 觸控按鈕：</span>
-        <button class="pick" data-touch="auto" data-en="Auto">自動</button>
-        <button class="pick" data-touch="on" data-en="On">開</button>
-        <button class="pick" data-touch="off" data-en="Off">關</button>
+        <span data-en="🎮 Version:">🎮 版本：</span>
+        <button class="pick" data-touch="off" data-en="💻 Computer (keyboard)">💻 電腦版（鍵盤）</button>
+        <button class="pick" data-touch="on" data-en="📱 Touch (phone / tablet)">📱 觸控版（手機、平板）</button>
+        <button class="pick" data-touch="auto" data-en="🔄 Auto">🔄 自動</button>
       </div>
       <div class="row" id="mountRow"><span data-en="🐴 Mount:">🐴 坐騎：</span><span id="mountPicks"></span></div>
       <p class="keys" id="mountDesc"></p>
       <div class="row" id="formRow"><span data-en="📐 Formation (Siege attack):">📐 陣型（攻防模式進攻時用）：</span></div>
       <div id="formTabs"></div>
       <div id="formWrap"><div id="formGrid"></div><div class="keys" id="formInfo" style="max-width:300px;text-align:left"></div></div>
-      <p class="keys" id="touchDesc" data-en="Auto = buttons appear on phones and tablets. On = always show (you can click them with a mouse too).">自動＝手機、平板會出現按鈕。開＝一定會出現（用滑鼠點也可以）。</p>
+      <p class="keys" id="touchDesc" data-en="💻 Computer = play with the keyboard, no buttons on screen. 📱 Touch = buttons on screen (you can click them with a mouse too). 🔄 Auto = phones and tablets get the touch version automatically.">💻 電腦版＝用鍵盤玩，畫面上沒有按鈕。📱 觸控版＝畫面上有按鈕可以按（用滑鼠點也可以）。🔄 自動＝手機、平板會自動變成觸控版。</p>
       <div class="row">
         <p data-en="Team size:">每隊人數：</p>
         <button id="minusBtn" class="btn round gray">－</button>
@@ -411,7 +421,7 @@
       <!-- 第 3 頁：新的首頁 -->
       <div id="pageHome" class="menuPage">
         <!-- 最左邊：背包、商店、融合機、花園 -->
-        <div class="sideMenu"><button class="btn small sideBtn" data-panel="bag" data-p="1" data-en="🎒 Bag">🎒 背包</button><button class="btn small sideBtn" data-panel="shop" data-p="1" data-en="🛒 Shop">🛒 商店</button><button class="btn small sideBtn" data-panel="fuse" data-p="1" data-en="🔀 Fusion">🔀 融合機</button><button class="btn small sideBtn" data-panel="garden" data-p="1" data-en="🌸 Garden">🌸 花園</button><button class="btn small sideBtn" data-panel="upgrade" data-p="1" data-en="⬆️ Upgrade">⬆️ 升級場</button></div>
+        <div class="sideMenu"><button class="btn small sideBtn" data-panel="bag" data-p="1" data-en="🎒 Bag">🎒 背包</button><button class="btn small sideBtn" data-panel="shop" data-p="1" data-en="🛒 Shop">🛒 商店</button><button class="btn small sideBtn" data-panel="fuse" data-p="1" data-en="🔀 Fusion">🔀 融合機</button><button class="btn small sideBtn" data-panel="garden" data-p="1" data-en="🌸 Garden">🌸 花園</button><button class="btn small sideBtn" data-panel="upgrade" data-p="1" data-en="⬆️ Upgrade">⬆️ 升級場</button><button class="btn small sideBtn" data-panel="achieve" data-p="1" data-en="🏅 Achievements">🏅 成就</button></div>
         <!-- 最右邊：兌換碼 -->
         <div class="codeBox">
           <div class="codeTitle" data-en="🎁 Redeem code">🎁 兌換碼</div>
@@ -433,7 +443,8 @@
           <button class="btn gray" data-panel="rank" data-p="1" data-en="🏆 Leaderboard">🏆 排行榜</button>
         </div>
         <p class="keys" data-en="Change your name or team size 👉 tap “⚙️ Setup” below　｜　Don't know how to play 👉 tap “📖 Help”">要改名字或人數 👉 點下面的「⚙️ 準備」　｜　不會玩 👉 點「📖 說明」</p>
-        <button id="logoutBtn" class="btn small gray" data-en="🚪 Log out">🚪 登出</button>
+        <div class="row"><button class="btn small" data-panel="move" data-p="1" data-en="📦 Move account to another phone">📦 帳號搬家（換手機、換新版本）</button>
+        <button id="logoutBtn" class="btn small gray" data-en="🚪 Log out">🚪 登出</button></div>
       </div>
       <!-- 最下面的選項 -->
       <div class="tabBar">
@@ -487,7 +498,7 @@
   var LANG = "zh";
   function L(zh, en) { return LANG === "en" ? en : zh; }
 
-  // ===== 九種職業 =====
+  // ===== 十四種職業 =====
   // mult：傷害倍數（正面 10、其他 5 再乘上它）
   var CLASSES = {
     warrior:   { name: "戰士",   icon: "⚔️", cd: 0.35, botCd: 0.9, mult: 1.5, dist: [45, 70],   range: 95,
@@ -516,9 +527,12 @@
                  ult: "魔法追蹤", ultDesc: "射出 5 顆會轉彎、會穿牆的追蹤光球，全部打在有 🔮 魔法記號（被你的光球打過）的敵人身上，每顆扣 15！沒有人被做記號，就追最近的敵人。" },
     earth:     { name: "地裂型", icon: "⛰️", cd: 0.6, botCd: 1.3, mult: 1, dist: [260, 400], range: 480,
                  desc: "用石頭拳頭用力打地板，前面的地板會裂開一條<b>又長又寬的大裂縫</b>，站在裂縫上的敵人都會受傷（傷害 9），裂縫還會穿過石頭！血 130、走得比較慢。子彈 5 顆，每 1 秒補 1 顆。",
-                 ult: "岩石牢籠", ultDesc: "用一圈尖尖的岩石把最近的敵人圍住 5 秒，他碰到岩石就會受傷（每次 9）！普攻的裂縫如果經過這些岩石，會變成🔥岩漿裂縫，傷害 2 倍！" }
+                 ult: "岩石牢籠", ultDesc: "用一圈尖尖的岩石把最近的敵人圍住 5 秒，他碰到岩石就會受傷（每次 9）！普攻的裂縫如果經過這些岩石，會變成🔥岩漿裂縫，傷害 2 倍！" },
+    swordmage: { name: "劍術師", icon: "⚜️", cd: 0.5, botCd: 1.2, mult: 1, dist: [260, 360], range: 450,
+                 desc: "很會用寶劍的劍術高手。普攻會在身後<b>一把一把變出 5 把飛劍</b>，再<b>一把一把依序射出去</b>（每把正面 10、其他 5），飛劍<b>很粗</b>、會<b>微微追蹤</b>敵人，打中還會把人<b>擊退一點點</b>。攻擊距離比戰士遠，但沒有到很遠。血 150。子彈 4 顆，每 2 秒補 1 顆。",
+                 ult: "萬劍圍城", ultDesc: "用 10 把劍把最近的敵人圍在中間 3 秒，他出不來！3 秒後所有的劍會合成其中一把，一起砍下去，每把劍隨機扣 1～10。被圍住的人如果在合體前猜中是哪一把（朝那把劍攻擊），劍就會少一半！" }
   };
-  var CLASS_IDS = ["warrior", "sniper", "alchemist", "medic", "tank", "assassin", "bomber", "mage", "earth"];
+  var CLASS_IDS = ["warrior", "sniper", "alchemist", "medic", "tank", "assassin", "bomber", "mage", "earth", "swordmage"];
   // 子彈：ammo = 最多幾顆、reload = 幾秒補 1 顆
   CLASSES.warrior.ammo = 4;   CLASSES.warrior.reload = 0.7;
   CLASSES.sniper.ammo = 5;    CLASSES.sniper.reload = 3;
@@ -528,6 +542,13 @@
   CLASSES.assassin.ammo = 2;  CLASSES.assassin.reload = 0.1;  CLASSES.assassin.speed = 1.6; // 刺客跑得很快、2 發子彈、每 0.1 秒補 1 顆
   CLASSES.bomber.ammo = 1;    CLASSES.bomber.reload = 3;      CLASSES.bomber.speed = 1.3; CLASSES.bomber.pctDmg = 0.75; // 炸彈客：一發扣對方 75% 的血
   CLASSES.mage.ammo = 5;      CLASSES.mage.reload = 1.5;      // 🔮 魔法師：5 顆子彈，每 1.5 秒補 1 顆
+  CLASSES.swordmage.ammo = 4; CLASSES.swordmage.reload = 2; // ⚜️ 劍術師：4 顆子彈，每 2 秒補 1 顆
+  var SCOPE_HOLD = 0.25, SCOPE_SPEED = 650; // 🎯 狙擊手長按 0.25 秒進入狙擊模式；準心每秒移動 650
+  var FSWORD_DELAY = 0.5, FSWORD_SPEED = 650, FSWORD_N = 5, FSWORD_GAP = 0.1; // 五把劍：每 0.1 秒出現一把，最後一把出現後開始依序射出
+  // 第幾把劍飄在哪裡：在劍術師身後排成一個弧形
+  function fswordHover(b) { var o = b.owner, ang = b.fa + Math.PI + (b.slot - (FSWORD_N - 1) / 2) * 0.5; return { x: o.x + Math.cos(ang) * o.r * 1.8, y: o.y + Math.sin(ang) * o.r * 1.8 - 12 }; }                 // 飛劍：0.5 秒後才飛出去
+  var FSWORD_W = 26, FSWORD_PUSH = 220, FSWORD_HOME = 1.0; // 擊退一點點；每秒最多轉 1.0（微微追蹤） // 飛劍很粗：打中的寬度是地裂型裂縫（中間到旁邊 52）的一半
+  var SWORD_RING_N = 10, SWORD_RING_R = 95, SWORD_RING_TIME = 3, SWORD_MERGE = 0.4; // 萬劍圍城：10 把劍、圍 3 秒、合體 0.4 秒
   CLASSES.earth.ammo = 5;     CLASSES.earth.reload = 1;       CLASSES.earth.speed = 0.9; CLASSES.earth.flatDmg = 9; // ⛰️ 地裂型：裂縫傷害 9
   var QUAKE_STUN = 1, QUAKE_WALL_R = 380, QUAKE_WALL_TIME = 5; // 大地震：打到的人暈 1 秒；升起一圈超大的岩石牆（半徑 380，5 秒）
   var CRACK_W = 52, CRACK_BOOST = 2; // 地裂型的裂縫很寬（中間到旁邊 52）；經過自己的岩石牢籠，傷害 ×2
@@ -541,7 +562,7 @@
   CLASSES.medic.flatDmg = 5;  CLASSES.medic.selfRegen = 3; CLASSES.medic.regenEvery = 0.5; // 傷害 5（原本 1，再加 4）、每 0.5 秒自己回 3 血
   CLASSES.medic.auraHeal = 1; var AURA_RADIUS = 170; // 身邊的隊友每秒回 1 血
   // ★1 的血量（星星越多再乘 1.5 倍）
-  CLASSES.warrior.hp = 150; CLASSES.sniper.hp = 100; CLASSES.alchemist.hp = 50; CLASSES.medic.hp = 160; CLASSES.tank.hp = 400; CLASSES.assassin.hp = 80; CLASSES.bomber.hp = 100; CLASSES.mage.hp = 90; CLASSES.earth.hp = 130;
+  CLASSES.warrior.hp = 150; CLASSES.sniper.hp = 100; CLASSES.alchemist.hp = 50; CLASSES.medic.hp = 160; CLASSES.tank.hp = 400; CLASSES.assassin.hp = 80; CLASSES.bomber.hp = 100; CLASSES.mage.hp = 90; CLASSES.earth.hp = 130; CLASSES.swordmage.hp = 150;
   function baseHp(cls) { return CLASSES[cls].hp || 100; }
   // 職業的英文
   var CLASS_EN = {
@@ -561,16 +582,57 @@
                  ult: "Lock Up", ultDesc: "Builds a ring of brick walls around the nearest enemy for 5 seconds — they can't get out or shoot out!" },
     mage:      { name: "Mage", desc: "Shoots glowing magic orbs with good damage (front 17, other 9) — each has a 50% chance to fly through rocks and brick walls (purple ones do, blue ones don't)! Enemies hit get a 🔮 magic mark. 5 bullets, +1 every 1.5 s.",
                  ult: "Magic Seekers", ultDesc: "Fires 5 homing orbs that turn and pass through walls — all of them hit enemies with a 🔮 magic mark (hit by your orbs), 15 damage each! If nobody is marked, they chase the nearest enemy." },
+    swordmage: { name: "Sword Master", desc: "A master of swords. Each attack conjures <b>5 flying swords one by one</b> behind you, then <b>fires them one by one</b> (each: front 10, other 5) — thick swords that slightly homes in and knocks enemies back a little. Longer reach than the Warrior, but not very far. 150 HP. 4 bullets, +1 every 2 s.",
+                 ult: "Sword Siege", ultDesc: "Surrounds the nearest enemy with 10 swords for 3 s — they can't get out! Then all swords merge into one of them and strike, 1–10 random damage per sword. If the trapped enemy guesses which sword they merge into (by attacking it) before then, half the swords vanish!" },
     earth:     { name: "Earthshaker", desc: "Punches the ground with stone fists: a long, wide crack splits open ahead and every enemy on it gets hurt (9 damage) — it even goes through rocks! 130 HP, a bit slow. 5 bullets, +1 every second.",
                  ult: "Rock Cage", ultDesc: "Surrounds the nearest enemy with spiky rocks for 5 seconds — touching them hurts (9 each time)! A crack that passes through these rocks becomes a 🔥 lava crack with double damage!" }
   };
+  // ===== 📚 四個學科型職業：國語、數學、社會、自然 =====
+  CLASSES.chinese = { name: "國語型", icon: "📖", cd: 0.4, botCd: 1.0, mult: 1.3, dist: [300, 450], range: 600,
+    desc: "射出會飛的<b>國字</b>！第 1 發是「<b>國</b>」、第 2 發「<b>語</b>」、第 3 發「<b>王</b>」、第 4 發「<b>道</b>」，然後再從「國」開始（正面 13、其他 7）。血 110。子彈 4 顆，每 1 秒補 1 顆。",
+    ult: "課本砸下來", ultDesc: "最近的敵人腳下出現紅圈，1 秒後一本<b>超大的國語課本從天上砸下來</b>，圈裡的敵人扣 45 還會暈 0.8 秒！" };
+  CLASSES.math = { name: "數學型", icon: "📐", cd: 0.35, botCd: 0.9, mult: 1, dist: [280, 420], range: 550,
+    desc: "射出數學符號，<b>連續打同一個人會越來越痛</b>：第 1 下扣 4；4 秒內再打中他，變成 <b>4＋4＝8</b>；再 4 秒內打中，<b>＋2＝10</b>；之後每次在 2 秒內打中都再 <b>＋1</b>（11、12、13…）。換人打、或太久沒打中，就從 4 重新開始。血 120。子彈 5 顆，每 0.8 秒補 1 顆。",
+    ult: "尺之斬", ultDesc: "拿出一把<b>超大的尺</b>當刀子，往前面用力一砍，前面一大片的敵人都扣 35！" };
+  CLASSES.social = { name: "社會型", icon: "🌏", cd: 0.6, botCd: 1.3, mult: 1.2, dist: [220, 340], range: 420,
+    desc: "叫出一大群<b>人潮</b>往前衝，人潮很寬，碰到的敵人<b>每個都會受傷</b>（正面 12、其他 6）還會被<b>擠開一點</b>，人潮不會停下來，可以一次打到好幾個人！血 140。子彈 3 顆，每 1.5 秒補 1 顆。",
+    ult: "房子砸下來", ultDesc: "最近的敵人腳下出現紅圈，1 秒後<b>一棟房子從天上砸下來</b>，圈裡的敵人扣 50、暈 1 秒，房子還會留在那裡 4 秒擋路！" };
+  CLASSES.nature = { name: "自然型", icon: "🌳", cd: 0.5, botCd: 1.2, mult: 2.3, dist: [260, 400], range: 500,
+    desc: "丟出一顆<b>種子</b>，落地馬上長出一棵<b>大樹</b>，樹旁邊一圈的敵人都會受傷（正面 23、其他 12）！種子會飛過石頭。血 130。子彈 4 顆，每 1.2 秒補 1 顆。",
+    ult: "大章魚", ultDesc: "最近的敵人旁邊冒出<b>一灘水</b>，0.8 秒後一隻<b>大章魚從水裡跳出來撞他</b>，一大圈的敵人扣 80 還會被撞飛，然後章魚<b>鑽回地面裡</b>！快跑就躲得掉！" };
+  CLASSES.chinese.ammo = 4; CLASSES.chinese.reload = 1;   CLASSES.chinese.hp = 110;
+  CLASSES.math.ammo = 5;    CLASSES.math.reload = 0.8;    CLASSES.math.hp = 120;
+  CLASSES.social.ammo = 3;  CLASSES.social.reload = 1.5;  CLASSES.social.hp = 140; CLASSES.social.speed = 0.95;
+  CLASSES.nature.ammo = 4;  CLASSES.nature.reload = 1.2;  CLASSES.nature.hp = 130;
+  CLASS_EN.chinese = { name: "Chinese", desc: "Shoots flying Chinese characters! 1st shot 國, 2nd 語, 3rd 王, 4th 道, then back to 國 (front 13, other 7). 110 HP. 4 bullets, +1 every second.",
+    ult: "Textbook Drop", ultDesc: "A red circle appears under the nearest enemy; 1 s later a giant Chinese textbook falls from the sky — 45 damage and 0.8 s stun!" };
+  CLASS_EN.math = { name: "Math", desc: "Shoots math symbols that hurt more when you keep hitting the same enemy: 1st hit 4; within 4 s it becomes 4+4=8; within 4 s more +2=10; then every hit within 2 s adds +1 (11, 12, 13…). Switch targets or wait too long and it resets to 4. 120 HP. 5 bullets, +1 every 0.8 s.",
+    ult: "Ruler Slash", ultDesc: "Pulls out a giant ruler and swings it like a sword — every enemy in front takes 35!" };
+  CLASS_EN.social = { name: "Social Studies", desc: "Sends a wide wave of people rushing forward — every enemy it touches gets hurt (front 12, other 6) and pushed a little, and the crowd keeps going! 140 HP. 3 bullets, +1 every 1.5 s.",
+    ult: "House Drop", ultDesc: "A red circle appears under the nearest enemy; 1 s later a house falls from the sky — 50 damage, 1 s stun, and the house stays there for 4 s blocking the way!" };
+  CLASS_EN.nature = { name: "Nature", desc: "Throws a seed that instantly grows into a big tree — enemies around it get hurt (front 23, other 12)! Seeds fly over rocks. 130 HP. 4 bullets, +1 every 1.2 s.",
+    ult: "Giant Octopus", ultDesc: "A puddle of water appears next to the nearest enemy; 0.8 s later a giant octopus leaps out of the water and crashes into them — 80 damage in a big circle and knockback — then burrows back into the ground. Run and you can dodge!" };
+  // 🌀 漩渦型、🔥 風火型
+  CLASSES.vortex = { name: "漩渦型", icon: "🌀", cd: 0.55, botCd: 1.2, mult: 0.8, dist: [260, 380], range: 480,
+    desc: "丟出一顆<b>水球</b>，碰到人或落地就變成一個<b>小漩渦</b>，把旁邊的敵人<b>拖到中間</b>（每 0.4 秒扣 3）！水球打中人也會扣血（正面 8、其他 4）。血 120。子彈 4 顆，每 1.2 秒補 1 顆。",
+    ult: "大漩渦", ultDesc: "在最近的敵人那裡捲起一個<b>超大的漩渦</b>，把一大圈的敵人<b>吸到中間</b> 2.5 秒（一直扣血），最後中間<b>爆炸</b>，扣 60 還會被炸飛！" };
+  CLASSES.windfire = { name: "風火型", icon: "🔥", cd: 0.5, botCd: 1.1, mult: 1.3, dist: [220, 340], range: 420,
+    desc: "往前吹出一道<b>半圓形（180 度）的火風</b>，前面、左邊、右邊都打得到，一路上碰到的人都會受傷（正面 13、其他 7）、被<b>吹開一點</b>，還會<b>燒起來</b> 2 秒！血 120。子彈 3 顆，每 1 秒補 1 顆。",
+    ult: "火焰之路", ultDesc: "往前吹出一陣<b>火焰龍捲風</b>，一路上的敵人都會燒起來，而且<b>地上會留下一排火</b> 4.5 秒，站在火裡的敵人一直扣血！" };
+  CLASSES.vortex.ammo = 4;   CLASSES.vortex.reload = 1.2;  CLASSES.vortex.hp = 120;
+  CLASSES.windfire.ammo = 3; CLASSES.windfire.reload = 1;  CLASSES.windfire.hp = 120; CLASSES.windfire.speed = 1.05;
+  CLASS_EN.vortex = { name: "Whirlpool", desc: "Throws a water ball that becomes a small whirlpool when it hits someone or lands, dragging nearby enemies into the middle (3 damage every 0.4 s)! The ball itself hurts too (front 8, other 4). 120 HP. 4 bullets, +1 every 1.2 s.",
+    ult: "Great Whirlpool", ultDesc: "A huge whirlpool at the nearest enemy sucks everyone nearby into the middle for 2.5 s, then the center explodes for 60 damage and knockback!" };
+  CLASS_EN.windfire = { name: "Wind & Fire", desc: "Blows a 180° half-circle of blazing wind — everyone in front or to the sides gets hurt (front 13, other 7), pushed back a little and set on fire for 2 s! 120 HP. 3 bullets, +1 every second.",
+    ult: "Road of Flames", ultDesc: "Blows a flaming tornado forward: every enemy in the way catches fire, and a row of fire stays on the ground for 4.5 s!" };
+  CLASS_IDS.push("chinese", "math", "social", "nature", "vortex", "windfire");
   CLASS_IDS.forEach(function (id) {
     var C = CLASSES[id];
     C.zh = { name: C.name, desc: C.desc, ult: C.ult, ultDesc: C.ultDesc };
   });
   var MAX_ULT = 3; // 大絕招最多存 3 次
   var HITS_FOR_ULT = 5; // 打中敵人 5 下得到一次大絕招
-  function ultHits(u) { if (!u.player) return BOT_ULT_HITS; return u.cls === "tank" ? 1 : HITS_FOR_ULT; } // 坦克打中 1 下就有大招；電腦一律打中 6 下
+  function ultHits(u) { if (u.cls === "swordmage") return 10; if (!u.player) return BOT_ULT_HITS; return u.cls === "tank" ? 1 : HITS_FOR_ULT; } // 劍術師要打中 10 下；坦克打中 1 下就有大招；其他電腦打中 6 下
   var SNIPE_ARROWS = 10, SNIPE_ARROW_DMG = 6; // 狙擊手大絕招：一直線 10 支箭，每支扣 6
   var ARROW_COUNT = 18, ARROW_DMG = 10; // 戰士大絕招：18 支箭，每支扣 10
   // 🧬 生化異能（戰士 ★6 以上才能買）：大招變 360 度、箭會反彈、還有毒
@@ -578,7 +640,7 @@
   function bioHitsNeed(u) { return u && u.cls === "medic" ? 7 : (u && u.cls === "bomber" ? 10 : BIO_HITS); } // 醫療兵只要 7 下、炸彈客 10 下
   // 生化模式：開啟 5 秒，跑快 25%、傷害 +25%、受到的傷害 -25%，這時候放的大招是生化版
   var BIO_TIME = 5, BIO_SPEED = 1.25, BIO_DMG = 1.25, BIO_SHIELD = 0.75;
-  var BIO_CLASSES = ["warrior", "sniper", "alchemist", "medic", "tank", "assassin", "bomber", "mage", "earth"];
+  var BIO_CLASSES = ["warrior", "sniper", "alchemist", "medic", "tank", "assassin", "bomber", "mage", "earth", "swordmage"];
   // 🔮 魔法師生化：把敵人關進很大的魔法寶珠，裡面一直被雷電打；只有魔法師打得到裡面的人
   var ORB_R = 95, ORB_ZAP = 0.4, ORB_DMG = 12, ZAP_STUN = 0.3, ORB_END_STUN = 1, orbs = []; // 雷電 12 傷害；每劈一次麻痺 0.3 秒，寶珠消失後再麻痺 1 秒
   function trappedOrb(u) { for (var i = 0; i < orbs.length; i++) if (orbs[i].target === u) return orbs[i]; return null; }
@@ -776,6 +838,34 @@
     return code;
   }
   function showPw(code) { return code.length === 6 ? code.slice(0, 3) + "-" + code.slice(3) : code; } // 舊的 6 碼密碼中間加「-」
+  // ===== 📦 帳號搬家：把帳號變成一串「搬家碼」，在別的手機或新版本貼上就能拿回來 =====
+  function bytesToB64(bytes) { var bin = ""; for (var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); return btoa(bin); }
+  function b64ToBytes(b64) { var bin = atob(b64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function packAccount(pw, a) {
+    var json = JSON.stringify({ v: 1, pw: pw, a: a, t: Date.now() });
+    var raw = new TextEncoder().encode(json);
+    if (window.CompressionStream) { // 壓縮一下，搬家碼比較短
+      var cs = new Blob([raw]).stream().pipeThrough(new CompressionStream("gzip"));
+      return new Response(cs).arrayBuffer().then(function (buf) { return "AVD2-" + bytesToB64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve("AVD1-" + bytesToB64(raw));
+  }
+  function unpackAccount(code) {
+    code = String(code || "").replace(/\s+/g, "");
+    var m = code.match(/AVD([12])-([A-Za-z0-9+/=]+)/);
+    if (!m) return Promise.reject(new Error("bad"));
+    var bytes = b64ToBytes(m[2]);
+    var got = m[1] === "2"
+      ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      : Promise.resolve(new TextDecoder().decode(bytes));
+    return got.then(function (txt) { var o = JSON.parse(txt); if (!o || !o.pw || !o.a) throw new Error("bad"); return o; });
+  }
+  var curPw = ""; // 現在登入的密碼
+  function myPw() {
+    for (var k in save.accounts) if (save.accounts[k] === acct) return k;
+    if (curPw && acct) { save.accounts[curPw] = acct; writeSave(); return curPw; } // 保險：帳號不見了就放回去
+    return curPw;
+  }
   function cleanPw(t) { return String(t).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function newAccount(name, role) {
     var a = { name: name || "", role: role || null, cls: "warrior", coins: 100, points: 0, wins: 0, kills: 0, cards: [], played: false };
@@ -818,12 +908,17 @@
   function checkRankUp() {
     if (!acct || typeof RANKS === "undefined") return;
     var tp = acct.totalPoints || 0, idx = 0;
+    if (tp >= NEVER_PTS && !(acct.achieves && acct.achieves.never)) setTimeout(function () { unlockAchieve("never"); }, 600); // 🔥 隱藏成就
     while (idx + 1 < RANKS.length && tp >= RANKS[idx + 1].at) idx++;
-    if (acct.rankIdx === undefined) { acct.rankIdx = idx; return; } // 第一次：只記住，不跳提示
+    if (acct.rankIdx === undefined) { acct.rankIdx = idx; if (idx === RANKS.length - 1) unlockAchieve("glory", true); return; } // 第一次：只記住，不跳提示
     if (idx > acct.rankIdx) {
       acct.rankIdx = idx;
       var r = rankOf(tp, acct.role || roleOf(1));
       showToast(L("🎉 地位升級！", "🎉 Rank up!") + "<br>" + L("你現在是 ", "You are now ") + r.full + "<small>" + L("總點數 " + tp, "Total points " + tp) + "</small>", 3200);
+      if (idx === RANKS.length - 1) { // 🌟 到達榮耀：解鎖成就，播結局影片
+        var gTeam = acct.role || roleOf(1);
+        setTimeout(function () { unlockAchieve("glory"); startEnding(gTeam); }, 1800);
+      }
       [523, 659, 784, 1047, 1319].forEach(function (f, k) { setTimeout(function () { beep(f, 0.18, "triangle", 0.06); }, k * 110); });
     } else if (idx < acct.rankIdx) acct.rankIdx = idx;
   }
@@ -899,6 +994,32 @@
     return got;
   }
   // ===== 🎖️ 地位：總點數越多，地位越高 =====
+  // ===== 🏅 成就 =====
+  var ACHIEVES = [
+    { id: "brother", icon: "🤝", name: "兄弟，抱歉了", en: "Sorry, Brother",
+      how: "在💀人頭模式打倒一個<b>跟你一樣</b>是天使（或惡魔）的人", howEn: "In Kill Count mode, knock out someone on <b>your own side</b> (angel or devil)" },
+    { id: "lucky", icon: "🍀", name: "你只是運氣好", en: "You Just Got Lucky",
+      how: "在🎁兌換碼打入<b>對的電話碼</b>", howEn: "Type the <b>right phone code</b> into 🎁 Redeem" },
+    { id: "glory", icon: "🌟", name: "一切都結束了嗎？", en: "Is It All Over?",
+      how: "地位升到<b>天使的榮耀</b>或<b>惡魔的榮耀</b>（會播一段結局影片）", howEn: "Reach <b>Glory of the Angels</b> or <b>Glory of the Devils</b> (plays an ending movie)" },
+    { id: "never", icon: "🔥", name: "你真的不放棄嗎？", en: "You Really Never Give Up?", hidden: true,
+      how: "看完結局以後還不放棄，一直玩到<b>總點數 10,000,000</b>！", howEn: "Never give up after the ending — keep playing until <b>10,000,000 total points</b>!" }
+  ];
+  var NEVER_PTS = 10000000; // 🔥 隱藏成就：總點數一千萬
+  var LUCKY_CODES = []; // 🍀「對的電話碼」：等你告訴我是哪一個再填進來
+  function unlockAchieve(id, quiet) {
+    if (!acct) return false;
+    acct.achieves = acct.achieves || {};
+    if (acct.achieves[id]) return false;
+    acct.achieves[id] = Date.now();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {}
+    if (!quiet) {
+      var A0 = ACHIEVES.filter(function (q) { return q.id === id; })[0];
+      showToast(L("🏅 解鎖成就！", "🏅 Achievement unlocked!") + "<br>" + A0.icon + " " + L(A0.name, A0.en), 3200);
+      [659, 880, 1175, 1568].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "triangle", 0.06); }, k * 90); });
+    }
+    return true;
+  }
   var RANKS = [
     { at: 0,     icon: "🪖", zh: "小兵", en: "Soldier" },
     { at: 100,   icon: "🎖️", zh: "小將", en: "Junior Officer" },
@@ -1067,8 +1188,29 @@
     assassin:  { col: ["#4a3d66", "#1e1428"], pants: ["#3a3050", "#140e1c"], w: 0.85 },             // 瘦瘦的黑衣＋兜帽
     bomber:    { col: ["#ff9a3c", "#c4531a"], pants: ["#d97a2a", "#8a3a10"], w: 1.05 },             // 橘色工作服＋護目鏡
     mage:      { col: ["#3f6fd8", "#1f2a6b"], pants: ["#2f55b0", "#151c4a"], w: 1.0, robe: true },  // 深藍色星星長袍＋魔法頭環＋法杖
-    earth:     { col: ["#b08a5a", "#5c3d22"], pants: ["#7a5a3a", "#3a2614"], w: 1.2 }               // 土色衣服、壯壯的、石頭拳頭
+    earth:     { col: ["#b08a5a", "#5c3d22"], pants: ["#7a5a3a", "#3a2614"], w: 1.2 },              // 土色衣服、壯壯的、石頭拳頭
+    swordmage: { col: ["#e6f0ff", "#3b3f6b"], pants: ["#9fb4d8", "#23264a"], w: 1.0, robe: true }, // 白藍色劍袍（惡魔是深藍色）
+    chinese:   { col: ["#e8463c", "#8a1c1c"], pants: ["#c23a30", "#5a1010"], w: 1.0, robe: true },  // 紅色書生袍
+    math:      { col: ["#4f8fe8", "#1f3f7a"], pants: ["#3a6fc0", "#152a55"], w: 1.0 },              // 藍色襯衫
+    social:    { col: ["#f0b43c", "#8a5a14"], pants: ["#6b8a3a", "#3a4a1a"], w: 1.1 },              // 黃色探險家衣服
+    nature:    { col: ["#58c060", "#226b2a"], pants: ["#8a6a3a", "#4a3418"], w: 1.05 },             // 綠色葉子衣服
+    vortex:    { col: ["#3fa0e8", "#1a3f7a"], pants: ["#2a7ac0", "#142a55"], w: 1.0, robe: true },  // 藍色水波長袍
+    windfire:  { col: ["#ff8a3c", "#8a1f10"], pants: ["#c45a1a", "#4a1008"], w: 1.0 }               // 橘紅色的風火衣
   };
+  // ⚜️ 畫一把飛劍：(x, y) 是劍的中間，a 是劍尖的方向，len 是長度，glow 是發光的強度
+  function drawFlySword(c, x, y, a, len, glow, thick) {
+    c.save(); c.translate(x, y); c.rotate(a);
+    c.shadowColor = "#9fd8ff"; c.shadowBlur = 10 * (glow || 0);
+    var h = len / 2, bw2 = len * 0.06 * (thick || 1);
+    c.fillStyle = "#eef6ff"; c.strokeStyle = "#5a6b8a"; c.lineWidth = Math.max(1, len * 0.03);
+    c.beginPath(); c.moveTo(h, 0); c.lineTo(h * 0.55, -bw2); c.lineTo(-h * 0.25, -bw2); c.lineTo(-h * 0.25, bw2); c.lineTo(h * 0.55, bw2); c.closePath(); c.fill(); c.stroke(); // 劍身
+    if (thick > 1) { c.strokeStyle = "rgba(90,107,138,0.6)"; c.beginPath(); c.moveTo(h * 0.6, 0); c.lineTo(-h * 0.2, 0); c.stroke(); } // 粗劍中間的線
+    c.shadowBlur = 0;
+    c.fillStyle = "#ffd60a"; c.fillRect(-h * 0.3, -Math.max(len * 0.13, bw2 * 1.5), len * 0.07, Math.max(len * 0.26, bw2 * 3)); // 護手
+    c.fillStyle = "#6b3f1f"; c.fillRect(-h * 0.75, -len * 0.04, h * 0.45, len * 0.08);                                   // 握把
+    c.fillStyle = "#ffd60a"; c.beginPath(); c.arc(-h * 0.78, 0, len * 0.05, 0, Math.PI * 2); c.fill();                  // 尾端的寶石
+    c.restore();
+  }
   function drawKid(c, team, x, y, r, t, cls) {
     var ang = team === "angel", H = headOf(x, y, r), hx = H.hx, hy = H.hy, hr = H.hr;
     var flap = Math.sin(t * 6) * 0.12, step = Math.sin(t * 8) * r * 0.05, wave = Math.sin(t * 5);
@@ -1198,6 +1340,27 @@
     } else if (cls === "assassin") {  // 紅色腰帶
       c.fillStyle = "#b3122a"; c.fillRect(x - r * 0.18, y + r * 0.15, r * 0.36, r * 0.06);
       c.beginPath(); c.moveTo(x + r * 0.1, y + r * 0.2); c.lineTo(x + r * 0.2, y + r * 0.4); c.lineTo(x + r * 0.14, y + r * 0.4); c.closePath(); c.fill();
+    } else if (cls === "vortex") {    // 衣服上的漩渦圖案
+      c.strokeStyle = "#bfe6ff"; c.lineWidth = r * 0.035; c.beginPath();
+      for (var vk = 0; vk < 26; vk++) { var va = vk * 0.5, vr = r * 0.01 + vk * r * 0.007; c.lineTo(x + Math.cos(va) * vr, y + Math.sin(va) * vr); } c.stroke();
+    } else if (cls === "windfire") {  // 胸前的火焰
+      c.fillStyle = "#ffd34d"; c.beginPath(); c.moveTo(x - r * 0.08, y + r * 0.1); c.quadraticCurveTo(x - r * 0.1, y - r * 0.08, x, y - r * 0.2); c.quadraticCurveTo(x + r * 0.12, y - r * 0.05, x + r * 0.08, y + r * 0.1); c.closePath(); c.fill();
+    } else if (cls === "chinese") {   // 胸前寫一個金色的「國」字
+      c.fillStyle = "#ffd60a"; c.font = "bold " + Math.round(r * 0.22) + "px 'Microsoft JhengHei', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("國", x, y - r * 0.02);
+    } else if (cls === "math") {      // 胸前口袋插著鉛筆，衣服上有「+」
+      c.fillStyle = "#ffffff"; c.fillRect(x - r * 0.04, y - r * 0.14, r * 0.08, r * 0.24); c.fillRect(x - r * 0.12, y - r * 0.06, r * 0.24, r * 0.08);
+      c.fillStyle = "#ffd60a"; c.fillRect(x + r * 0.12, y - r * 0.24, r * 0.04, r * 0.16);
+    } else if (cls === "social") {    // 斜背的地圖背帶
+      c.strokeStyle = "#6b3f1f"; c.lineWidth = r * 0.06; c.beginPath(); c.moveTo(x - r * 0.2, y - r * 0.2); c.lineTo(x + r * 0.2, y + r * 0.2); c.stroke();
+    } else if (cls === "nature") {    // 衣服上的葉子
+      c.fillStyle = "#a6e86a";
+      [[-0.1, -0.08], [0.1, 0.05], [-0.05, 0.16]].forEach(function (q) { c.beginPath(); c.ellipse(x + q[0] * r, y + q[1] * r, r * 0.07, r * 0.035, 0.6, 0, Math.PI * 2); c.fill(); });
+    } else if (cls === "swordmage") { // 胸前的劍徽章＋金色腰帶
+      c.fillStyle = "#ffd60a"; c.fillRect(x - r * 0.21 * bw, y + r * 0.17, r * 0.42 * bw, r * 0.05);
+      c.strokeStyle = "#5a6b8a"; c.lineWidth = r * 0.04; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x, y - r * 0.2); c.lineTo(x, y + r * 0.08); c.stroke();
+      c.beginPath(); c.moveTo(x - r * 0.07, y + r * 0.02); c.lineTo(x + r * 0.07, y + r * 0.02); c.stroke();
     } else if (cls === "earth") {     // 衣服上的裂縫＋石頭腰帶
       c.strokeStyle = ang ? "#6b4a2a" : "#2a1a0c"; c.lineWidth = r * 0.025;
       c.beginPath(); c.moveTo(x - r * 0.12, y - r * 0.18); c.lineTo(x - r * 0.02, y - r * 0.05); c.lineTo(x - r * 0.1, y + r * 0.05); c.lineTo(x + r * 0.02, y + r * 0.15);
@@ -1458,6 +1621,44 @@
       og.addColorStop(0, "rgba(255,255,255," + glowO + ")"); og.addColorStop(0.4, "rgba(180,120,255," + (0.8 * glowO) + ")"); og.addColorStop(1, "rgba(120,60,255,0)");
       c.fillStyle = og; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.72, r * 0.2, 0, Math.PI * 2); c.fill();
       c.fillStyle = "#c9a0ff"; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.72, r * 0.08, 0, Math.PI * 2); c.fill();
+    } else if (cls === "vortex") {
+      // 手上轉著一顆小水球
+      var vb = t * 6;
+      c.fillStyle = "rgba(80,180,255,0.85)"; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.2, r * 0.14, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#ffffff"; c.lineWidth = r * 0.025; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.2, r * 0.08, vb, vb + 3.5); c.stroke();
+    } else if (cls === "windfire") {
+      // 手上冒著一團火
+      var fl2 = 1 + 0.15 * Math.sin(t * 12);
+      c.fillStyle = "#ff7a1a"; c.beginPath(); c.moveTo(rx - r * 0.1, ry - r * 0.05); c.quadraticCurveTo(rx - r * 0.05, ry - r * 0.35 * fl2, rx + r * 0.05, ry - r * 0.45 * fl2); c.quadraticCurveTo(rx + r * 0.15, ry - r * 0.25, rx + r * 0.12, ry - r * 0.05); c.closePath(); c.fill();
+      c.fillStyle = "#ffe14d"; c.beginPath(); c.arc(rx + r * 0.02, ry - r * 0.12, r * 0.06, 0, Math.PI * 2); c.fill();
+    } else if (cls === "chinese") {
+      // 右手拿著一本紅色的國語課本
+      c.save(); c.translate(rx + r * 0.05, ry - r * 0.05); c.rotate(-0.2);
+      c.fillStyle = "#c23a30"; c.strokeStyle = "#1a1020"; c.lineWidth = r * 0.025;
+      c.fillRect(-r * 0.14, -r * 0.18, r * 0.28, r * 0.34); c.strokeRect(-r * 0.14, -r * 0.18, r * 0.28, r * 0.34);
+      c.fillStyle = "#fff"; c.font = "bold " + Math.round(r * 0.13) + "px 'Microsoft JhengHei', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("國語", 0, 0);
+      c.restore();
+    } else if (cls === "math") {
+      // 右手拿一把黃色的尺
+      c.save(); c.translate(rx + r * 0.05, ry - r * 0.2); c.rotate(-0.35);
+      c.fillStyle = "#ffd34d"; c.strokeStyle = "#1a1020"; c.lineWidth = r * 0.02;
+      c.fillRect(-r * 0.05, -r * 0.4, r * 0.1, r * 0.6); c.strokeRect(-r * 0.05, -r * 0.4, r * 0.1, r * 0.6);
+      c.strokeStyle = "#5a4a1a"; c.beginPath(); for (var mk = 0; mk < 6; mk++) { c.moveTo(-r * 0.05, -r * 0.35 + mk * r * 0.1); c.lineTo(-r * 0.01, -r * 0.35 + mk * r * 0.1); } c.stroke();
+      c.restore();
+    } else if (cls === "social") {
+      // 右手拿一張捲起來的地圖
+      c.fillStyle = "#f2e2b8"; c.strokeStyle = "#6b4a1a"; c.lineWidth = r * 0.025;
+      c.beginPath(); c.ellipse(rx + r * 0.05, ry - r * 0.05, r * 0.07, r * 0.2, -0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#4aa0e0"; c.beginPath(); c.arc(rx + r * 0.05, ry - r * 0.1, r * 0.04, 0, Math.PI * 2); c.fill();
+    } else if (cls === "nature") {
+      // 右手拿著一棵小樹苗
+      c.strokeStyle = "#6b4a1a"; c.lineWidth = r * 0.05; c.beginPath(); c.moveTo(rx + r * 0.05, ry + r * 0.1); c.lineTo(rx + r * 0.05, ry - r * 0.35); c.stroke();
+      c.fillStyle = "#3fbf4a"; c.beginPath(); c.arc(rx + r * 0.05, ry - r * 0.42, r * 0.14, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#7ee07e"; c.beginPath(); c.arc(rx - r * 0.02, ry - r * 0.47, r * 0.07, 0, Math.PI * 2); c.fill();
+    } else if (cls === "swordmage") {
+      // 旁邊飄著一把發光的小飛劍
+      var fy0 = ry - r * 0.25 + Math.sin(t * 4) * r * 0.06;
+      drawFlySword(c, rx + r * 0.12, fy0, -Math.PI / 2, r * 0.75, 0.6 + 0.4 * Math.sin(t * 6));
     } else if (cls === "earth") {
       // 兩隻大大的石頭拳頭
       [-1, 1].forEach(function (sd) {
@@ -1568,7 +1769,7 @@
   }
   // 說明頁的職業介紹
   function buildClassHelp() {
-    $("classHelp").innerHTML = "<b>" + L("九種職業", "Nine Classes") + "</b><br>" + CLASS_IDS.map(function (id) {
+    $("classHelp").innerHTML = "<b>" + L("十六種職業", "Sixteen Classes") + "</b><br>" + CLASS_IDS.map(function (id) {
       var C = CLASSES[id];
       return C.icon + " <b>" + C.name + "</b>：" + C.desc + "<br>　🌟 " + L("大絕招", "Ultimate") + "「" + C.ult + "」：" + C.ultDesc;
     }).join("<br>");
@@ -1905,6 +2106,9 @@
           { cls: "earth", icon: "⛰️🧬", name: L("地裂型・生化異能", "Earthshaker · Bio Power"),
             what: L("每一下普攻都變成<b>🔥 岩漿裂縫</b>（傷害 2 倍），而且會把打到的人<b>🧲 吸到你前面</b>；這時候放<b>大招</b>會變成「<b>🌋 大地震</b>」：往 <b>8 個方向</b>同時裂開岩漿裂縫，打到的人<b>傷害 2 倍、暈 1 秒</b>，還會升起一圈<b>超大的尖岩石牆</b>把附近的敵人全部關住 5 秒！",
                     "every punch makes a <b>🔥 lava crack</b> (2× damage) that <b>🧲 pulls enemies to you</b>; your <b>ultimate</b> becomes a <b>🌋 Great Earthquake</b>: lava cracks in <b>8 directions</b> at once — <b>2× damage and 1 s stun</b> — plus a <b>huge spiky rock wall</b> traps everyone nearby for 5 s!") },
+          { cls: "swordmage", icon: "⚜️🧬", name: L("劍術師・生化異能：劍之幻影", "Sword Master · Bio: Phantom Swords"),
+            what: L("這時候放<b>大招</b>，會變成「劍之幻影」：<b>天上掉下一圈幻影劍</b>，把最近的敵人圍起來！敵人<b>還是可以走出去</b>，但是<b>碰到劍會受傷</b>；如果在圈圈<b>中間待超過 1 秒</b>，地上就會<b>刺出一大堆劍</b>，造成<b>超大傷害</b>！",
+                    "your <b>ultimate</b> becomes Phantom Swords: <b>phantom swords rain down</b> in a ring around the nearest enemy! They <b>can still walk out</b>, but <b>touching a sword hurts</b>; stay in the middle <b>more than 1 s</b> and <b>a forest of swords stabs up</b> from the ground for <b>huge damage</b>!") },
           { cls: "mage", icon: "🔮🧬", name: L("魔法師・生化異能", "Mage · Bio Power"),
             what: L("這時候放<b>大招</b>，會把<b>最近的敵人關進一顆很大的魔法寶珠</b> 5 秒（有 🔮 記號的優先）：他<b>出不來</b>，在裡面<b>一直被雷電打</b>，而且會<b>麻痺</b>（不能動、不能打）！寶珠像一面牆，<b>外面的人打不到他、他也打不出來</b>，但<b>魔法師的光球會穿牆，所以你打得到他</b>！關住<b>兩個人以上</b>時，寶珠之間會有一條<b>電繩</b>，敵人碰到就會受傷！",
                     "your <b>ultimate traps the nearest enemy in a giant magic orb</b> for 5 s (marked ones first): they <b>can't get out</b> and <b>keep getting zapped and paralyzed by lightning</b>! The orb is a wall — <b>nobody can hit them and they can't hit out</b>, but <b>your magic orbs pass through walls, so you can</b>! Trap <b>two or more</b> and an <b>electric rope</b> links the orbs — enemies touching it get hurt!") },
@@ -1954,6 +2158,36 @@
       });
       if (!anyMax) html += '<p class="keys">' + L('你還沒有 ★7 的角色。先到 🔀 融合機把卡片合到 ★7 吧！', 'No ★7 characters yet. Fuse cards up to ★7 first!') + '</p>';
       html += '</div></div>';
+    } else if (panelKind === "achieve") {
+      var got0 = (acct && acct.achieves) || {}, nGot = ACHIEVES.filter(function (q) { return got0[q.id]; }).length;
+      $("panelTitle").innerHTML = L("🏅 成就", "🏅 Achievements") + "　" + nGot + " / " + ACHIEVES.length;
+      html += '<div class="section"><div class="cardGrid">';
+      ACHIEVES.forEach(function (q) {
+        var has = !!got0[q.id], secret = q.hidden && !has; // ❓ 隱藏成就：拿到以前看不到是什麼
+        html += '<div class="itemCard' + (has ? ' using' : '') + '" style="max-width:240px;' + (has ? '' : 'opacity:0.6') + '">' +
+          '<div class="big">' + (has ? q.icon : (secret ? '❓' : '🔒')) + '</div><b>' + (secret ? L('隱藏成就', 'Hidden achievement') : L(q.name, q.en)) + '</b>' +
+          '<div class="small">' + (secret ? L('？？？　（看完結局以後……）', '???　(after the ending…)') : L(q.how, q.howEn)) + '</div>' +
+          '<div class="small">' + (has ? L('✅ 已經解鎖（' + new Date(got0[q.id]).toLocaleDateString() + '）', '✅ Unlocked') : L('還沒解鎖', 'Locked')) + '</div>' +
+          (has && q.id === "glory" ? '<button class="btn small" data-ending="1">' + L('▶ 再看一次結局影片', '▶ Watch the ending again') + '</button>' : '') +
+          '</div>';
+      });
+      html += '</div></div>';
+    } else if (panelKind === "move") {
+      $("panelTitle").innerHTML = L("📦 帳號搬家", "📦 Move your account");
+      html += '<div class="section"><p class="keys">' + L(
+        '想在<b>別的手機、平板、電腦</b>玩，或是遊戲<b>換了新版本</b>，都可以用「<b>帳號搬家碼</b>」把你的帳號帶過去：金幣、點數、卡片、星星、等級、坐騎、花園、陣型……全部都在裡面！<br>' +
+        '<b>1.</b> 按「📋 複製搬家碼」或「💾 存成檔案」。<br><b>2.</b> 用 LINE、Email 或隨身碟傳到另一台（或新版本的遊戲）。<br><b>3.</b> 在那邊的登入畫面按「📥 我有帳號搬家碼」，貼上或選檔案，按「匯入」就好了！<br>' +
+        '⚠️ 搬家碼裡面有你的密碼，<b>不要給別人</b>，不然別人也能用你的帳號。玩了一陣子以後，記得再做一次新的搬家碼喔！',
+        'To play on <b>another phone, tablet or computer</b>, or after the game gets <b>a new version</b>, use your <b>account move code</b>: coins, points, cards, stars, levels, mounts, garden, formations — everything!<br>' +
+        '<b>1.</b> Press “📋 Copy code” or “💾 Save as file”.<br><b>2.</b> Send it with LINE, email or a USB stick.<br><b>3.</b> On the login screen there, press “📥 I have an account move code”, paste it or pick the file, then press Import!<br>' +
+        '⚠️ The code contains your password — <b>don\'t give it to others</b>. After playing a while, make a fresh code!') + '</p>' +
+        '<textarea id="moveCode" readonly rows="4" style="width:100%;font-size:12px;border-radius:8px;padding:6px">' + L('做搬家碼中…', 'Making code…') + '</textarea>' +
+        '<div class="row"><button class="btn small" data-move="copy">' + L('📋 複製搬家碼', '📋 Copy code') + '</button>' +
+        '<button class="btn small" data-move="file">' + L('💾 存成檔案', '💾 Save as file') + '</button></div>' +
+        '<p class="keys" id="moveMsg"></p></div>';
+      setTimeout(function () {
+        packAccount(myPw(), acct).then(function (c) { var ta = $("moveCode"); if (ta) ta.value = c; });
+      }, 0);
     } else if (panelKind === "garden") {
       var kind = roleOf(1);
       gardenOf(pr);
@@ -2249,6 +2483,11 @@
       showToast(L("😈 你被強制變成惡魔了！", "😈 You're now a devil!"), 2600);
       openMenu(currentPage); refreshHome(); refreshBadge();
       return;
+    }
+    if (LUCKY_CODES.indexOf(code) >= 0) { // 🍀 對的電話碼
+      var gotIt = unlockAchieve("lucky");
+      msg.style.color = "#7dff6a"; msg.textContent = gotIt ? L("🍀 你只是運氣好！", "🍀 You just got lucky!") : L("🍀 這個成就已經拿到了", "🍀 Already unlocked");
+      $("codeInput").value = ""; return;
     }
     if (!REDEEM_CODES[code]) { msg.style.color = "#ff8a8a"; msg.textContent = L("❌ 兌換碼不對", "❌ Wrong code"); beep(160, 0.2, "square", 0.04); return; }
     if (a.redeemed[code]) { msg.style.color = "#ffb36b"; msg.textContent = L("這個碼已經用過了", "Already used"); return; }
@@ -2978,6 +3217,7 @@
   var pendingUlt = { 1: false, 2: false };
   $("ult1").onclick = function () { this.blur(); pendingUlt[1] = true; };
   var pendingBio = false, pendingHeart = false, pendingMount = false;
+  var touchAim = null, pendingAimFire = null, AIM_DEAD = 22, AIM_FULL = 90; // 📱 觸控：拖移攻擊鍵瞄準（拖超過 22 才算瞄準；拖 90 就是最遠）
   $("bioBtn").onclick = function () { this.blur(); pendingBio = true; };
   $("heartBtn").onclick = function () { this.blur(); pendingHeart = true; };
   $("ult2").onclick = function () { this.blur(); pendingUlt[2] = true; };
@@ -3060,11 +3300,12 @@
       if (u.burnT <= 0) { u.burnT += BURN_TICK; hitUnit(u, u.x, u.y, 1, u.burnOwner, BURN_DMG, true); }
     });
     fireZones = fireZones.filter(function (z) {
+      if (z.delay > 0) { z.delay -= dt; return true; }
       z.t -= dt; z.tick -= dt;
       if (z.tick <= 0) {
         z.tick += BURN_TICK;
         units.forEach(function (e) {
-          if (e.alive && e.team !== z.team && !e.hidden && Math.hypot(e.x - z.x, e.y - z.y) < z.r) hitUnit(e, z.x, z.y, 1, z.owner, FIRE_DMG, true);
+          if (e.alive && e.team !== z.team && !e.hidden && Math.hypot(e.x - z.x, e.y - z.y) < z.r) hitUnit(e, z.x, z.y, 1, z.owner, z.dmg || FIRE_DMG, true);
         });
       }
       return z.t > 0;
@@ -3073,6 +3314,7 @@
   }
   function drawFireZones(time) {
     fireZones.forEach(function (z) {
+      if (z.delay > 0) return; // 還沒點燃
       var a = Math.min(1, z.t / 0.8);
       ctx.save(); ctx.globalAlpha = a;
       var g = ctx.createRadialGradient(z.x, z.y, 10, z.x, z.y, z.r);
@@ -3086,6 +3328,530 @@
         ctx.fillStyle = "#ffe14d"; ctx.beginPath(); ctx.moveTo(fx - 3, fy); ctx.quadraticCurveTo(fx, fy - fh * 0.5, fx + 3, fy); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
+    });
+  }
+  // 📐 數學型：連續打同一個人越來越痛（4 → 8 → 10 → 11 → 12 …）
+  function mathDamage(o, e) {
+    var now = battleTime, last = o.mathLast === undefined ? -99 : o.mathLast, n = o.mathN || 0;
+    var win = n >= 3 ? 2 : 4; // 第 2、3 下要在 4 秒內；之後要在 2 秒內
+    if (o.mathT === e && now - last <= win) n++; else n = 1;
+    var base = n === 1 ? 4 : n === 2 ? 8 : n === 3 ? 10 : 10 + (n - 3);
+    o.mathT = e; o.mathN = n; o.mathLast = now;
+    var add = n === 1 ? "" : (n === 2 ? " (+4)" : n === 3 ? " (+2)" : " (+1)");
+    floatTexts.push({ x: e.x + 24, y: e.y - e.r - 60, text: "📐 " + base + add, life: 0.8, coin: n > 1 });
+    return Math.max(1, Math.round(base * (o.pow || 1)));
+  }
+  // 🔥 風火型的半圓火風（180 度）
+  var fireWaves = [], WAVE_SPEED = 620, WAVE_W = 34;
+  function updateFireWaves(dt) {
+    fireWaves = fireWaves.filter(function (w) {
+      w.r += WAVE_SPEED * dt;
+      units.forEach(function (e) {
+        if (!e.alive || e.team === w.team || e.hidden || w.hit.indexOf(e) >= 0 || !canHit(w.owner, e)) return;
+        var dx = e.x - w.x, dy = e.y - w.y, d = Math.hypot(dx, dy);
+        if (d > w.r + e.r || d < w.r - WAVE_W - e.r) return;
+        if (Math.abs(angleDiff(Math.atan2(dy, dx), w.a)) > Math.PI / 2 + 0.1) return; // 只有前面的半圓
+        w.hit.push(e);
+        hitUnit(e, w.x, w.y, w.mult, w.owner);
+        if (e.alive) { setBurn(e, w.owner); var ka = Math.atan2(dy, dx); e.x += Math.cos(ka) * 22; e.y += Math.sin(ka) * 22; }
+        addSparks(e.x, e.y, "#ff8a3c", 6);
+      });
+      return w.r < w.maxR;
+    });
+  }
+  function drawFireWaves(time) {
+    fireWaves.forEach(function (w) {
+      var k = w.r / w.maxR, a0 = w.a - Math.PI / 2, a1 = w.a + Math.PI / 2;
+      ctx.save(); ctx.globalAlpha = 1 - k * 0.35;
+      ctx.fillStyle = "rgba(255,120,30,0.85)"; // 外面一圈火
+      ctx.beginPath(); ctx.arc(w.x, w.y, w.r, a0, a1); ctx.arc(w.x, w.y, Math.max(1, w.r - WAVE_W), a1, a0, true); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 5; // 白色的風
+      ctx.beginPath(); ctx.arc(w.x, w.y, Math.max(1, w.r - WAVE_W * 0.45), a0 + 0.05, a1 - 0.05); ctx.stroke();
+      for (var fi = 0; fi <= 12; fi++) { // 一個一個的小火苗
+        var fa = a0 + Math.PI * fi / 12, fh = 12 + 7 * Math.sin(time * 18 + fi * 1.7);
+        var fx = w.x + Math.cos(fa) * w.r, fy = w.y + Math.sin(fa) * w.r;
+        ctx.fillStyle = fi % 2 ? "#ffd34d" : "#ff5a14";
+        ctx.beginPath(); ctx.moveTo(fx - Math.sin(fa) * 5, fy + Math.cos(fa) * 5); ctx.lineTo(fx + Math.cos(fa) * fh, fy + Math.sin(fa) * fh); ctx.lineTo(fx + Math.sin(fa) * 5, fy - Math.cos(fa) * 5); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+  // 🌀 漩渦：把敵人拖到中間；大漩渦最後會爆炸
+  var vortexFx = [];
+  function spawnVortex(owner, x, y, big) {
+    if (!owner) return;
+    vortexFx.push({ owner: owner, team: owner.team, x: x, y: y, big: big, r: big ? 230 : 120, t: big ? 2.5 : 1.3, life: big ? 2.5 : 1.3, tick: 0.4,
+                    pull: big ? 320 : 230, dmg: Math.max(1, Math.round((big ? 4 : 3) * (owner.pow || 1))), boom: Math.round(60 * (owner.pow || 1)), spin: 0 });
+    addSparks(x, y, "#7fd8ff", big ? 30 : 10);
+  }
+  function updateVortex(dt) {
+    vortexFx = vortexFx.filter(function (v) {
+      if (v.exploded !== undefined) { v.exploded -= dt; return v.exploded > 0; }
+      v.t -= dt; v.tick -= dt; v.spin += dt * (v.big ? 6 : 8);
+      units.forEach(function (e) {
+        if (!e.alive || e.team === v.team || e.hidden || !canHit(v.owner, e)) return;
+        var dx = v.x - e.x, dy = v.y - e.y, d = Math.hypot(dx, dy);
+        if (d > v.r) return;
+        if (v.tick <= 0) hitUnit(e, v.x, v.y, 1, v.owner, v.dmg, true);
+        if (d < 1) return;
+        var step = Math.min(d, (v.pull * (0.4 + 0.6 * (1 - d / v.r))) * dt); // 越靠近中間吸得越快
+        e.x += dx / d * step; e.y += dy / d * step;
+      });
+      if (v.tick <= 0) v.tick += 0.4;
+      if (v.t <= 0) {
+        if (!v.big) return false;
+        v.exploded = 0.45; // 💥 大漩渦：中間爆炸
+        units.forEach(function (e) {
+          if (!e.alive || e.team === v.team || e.hidden || Math.hypot(e.x - v.x, e.y - v.y) > 150 + e.r) return;
+          hitUnit(e, v.x, v.y, 1, v.owner, v.boom);
+          var ka = Math.atan2(e.y - v.y, e.x - v.x); e.kbx = (e.kbx || 0) + Math.cos(ka) * 520; e.kby = (e.kby || 0) + Math.sin(ka) * 520;
+        });
+        addSparks(v.x, v.y, "#7fd8ff", 40); addSparks(v.x, v.y, "#ffffff", 20); screenFlash = Math.max(screenFlash, 0.2);
+        beep(60, 0.6, "sawtooth", 0.08, 30); beep(900, 0.3, "sine", 0.05, 200);
+        return true;
+      }
+      return true;
+    });
+  }
+  function drawVortex(time) {
+    vortexFx.forEach(function (v) {
+      ctx.save();
+      if (v.exploded !== undefined) { // 💥 水爆
+        var k = 1 - v.exploded / 0.45; ctx.globalAlpha = 1 - k;
+        ctx.fillStyle = "rgba(127,216,255,0.6)"; ctx.beginPath(); ctx.arc(v.x, v.y, 60 + 120 * k, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(v.x, v.y, 80 + 140 * k, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore(); return;
+      }
+      var fade = Math.min(1, v.t / 0.3, (v.life - v.t) / 0.2 + 0.2);
+      ctx.globalAlpha = fade;
+      var g = ctx.createRadialGradient(v.x, v.y, 5, v.x, v.y, v.r);
+      g.addColorStop(0, "rgba(10,40,90,0.8)"); g.addColorStop(0.5, "rgba(40,130,220,0.45)"); g.addColorStop(1, "rgba(80,180,255,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(220,245,255,0.8)"; ctx.lineWidth = v.big ? 4 : 2.5;
+      for (var arm = 0; arm < 4; arm++) { // 旋轉的水流
+        ctx.beginPath();
+        for (var k2 = 0; k2 <= 24; k2++) { var rr = v.r * (k2 / 24), aa = v.spin + arm * Math.PI / 2 + (1 - k2 / 24) * 3; var px = v.x + Math.cos(aa) * rr, py = v.y + Math.sin(aa) * rr * 0.85; if (k2) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
+        ctx.stroke();
+      }
+      if (v.big && v.t < 0.8) { ctx.fillStyle = "rgba(255,255,255," + (0.8 - v.t) + ")"; ctx.beginPath(); ctx.arc(v.x, v.y, 20 + (0.8 - v.t) * 60, 0, Math.PI * 2); ctx.fill(); } // 快爆炸了：中間越來越亮
+      ctx.restore();
+    });
+  }
+  // 🌳 種子落地：長出一棵大樹，旁邊的敵人受傷
+  var treeFx = [], TREE_R = 75;
+  function sproutTree(b) {
+    var x = b.tx, y = b.ty;
+    treeFx.push({ x: x, y: y, life: 1.4 });
+    units.forEach(function (e) {
+      if (!e.alive || e.team === b.team || !canHit(b.owner, e) || Math.hypot(e.x - x, e.y - y) > TREE_R + e.r) return;
+      hitUnit(e, x, y, b.mult, b.owner);
+      e.kbx = (e.kbx || 0) + (e.x - x) * 3; e.kby = (e.kby || 0) + (e.y - y) * 3;
+    });
+    addSparks(x, y, "#5fd06a", 16); addSparks(x, y, "#8a6a3a", 8);
+    if (b.owner && b.owner.player) beep(180, 0.2, "triangle", 0.05, 360);
+  }
+  // 📖 課本、🏠 房子從天上砸下來
+  var dropFx = [], fishFx = [];
+  // 🐙 大章魚：旁邊冒出一灘水（0.8 秒）→ 從水裡跳出來（0.55 秒）撞在敵人身上 → 停一下 → 鑽回地面裡
+  var OCTO_LOCK = 0.3, octoFx = [], OCTO_WARN = 0.8, OCTO_LEAP = 0.55, OCTO_HOLD = 0.35, OCTO_DOWN = 0.5, OCTO_R = 120, OCTO_DMG = 80;
+  function octoBody(c, hx, hy, S, time, ang) { // 畫章魚：頭在 (hx, hy)，S 是大小，ang 是身體斜的角度
+    c.save(); c.translate(hx, hy); c.rotate(ang || 0);
+    for (var tk = 0; tk < 8; tk++) { // 八隻觸手往後飄
+      var ta = Math.PI / 2 + (tk - 3.5) * 0.28, wv = Math.sin(time * 10 + tk) * 0.25;
+      var ex = Math.cos(ta + wv) * 85 * S, ey = Math.sin(ta + wv) * 85 * S, mx = Math.cos(ta - wv) * 45 * S, my = Math.sin(ta - wv) * 45 * S + 10 * S;
+      c.strokeStyle = "#7a2a9a"; c.lineWidth = 16 * S; c.lineCap = "round";
+      c.beginPath(); c.moveTo(0, 30 * S); c.quadraticCurveTo(mx, my, ex, ey); c.stroke();
+      c.strokeStyle = "#b25ad6"; c.lineWidth = 10 * S; c.stroke();
+    }
+    var hg = c.createRadialGradient(-15 * S, -20 * S, 5, 0, 0, 65 * S);
+    hg.addColorStop(0, "#d68aff"); hg.addColorStop(1, "#6a1f8a");
+    c.fillStyle = hg; c.strokeStyle = "#2a0a3a"; c.lineWidth = 3;
+    c.beginPath(); c.ellipse(0, 0, 52 * S, 60 * S, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "rgba(255,255,255,0.25)"; c.beginPath(); c.ellipse(-18 * S, -28 * S, 14 * S, 9 * S, -0.5, 0, Math.PI * 2); c.fill();
+    [-1, 1].forEach(function (sd) {
+      c.fillStyle = "#fff"; c.beginPath(); c.ellipse(sd * 19 * S, 8 * S, 12 * S, 14 * S, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#1a1020"; c.beginPath(); c.arc(sd * 17 * S, 11 * S, 6 * S, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#2a0a3a"; c.lineWidth = 4 * S; c.beginPath(); c.moveTo(sd * 8 * S, -6 * S); c.lineTo(sd * 31 * S, -12 * S); c.stroke();
+    });
+    c.restore();
+  }
+  function updateOcto(dt) {
+    octoFx = octoFx.filter(function (o) {
+      var before = o.t; o.t += dt;
+      if (before < -OCTO_LOCK && o.t >= -OCTO_LOCK) { // 跳之前 0.3 秒：決定要撞去哪裡（之後再跑開就躲得掉）
+        if (o.target && o.target.alive) { o.x = o.target.x; o.y = o.target.y; }
+        o.locked = true; beep(500, 0.1, "square", 0.03);
+      }
+      if (before < 0 && o.t >= 0) { addSparks(o.px, o.py, "#7fd8ff", 24); beep(300, 0.3, "sine", 0.05, 900); } // 從水裡跳出來
+      if (o.t >= OCTO_LEAP && !o.slammed) { // 撞到了：一大圈的敵人受傷、被撞飛
+        o.slammed = true;
+        units.forEach(function (e) {
+          if (!e.alive || e.team === o.team || Math.hypot(e.x - o.x, e.y - o.y) > OCTO_R + e.r) return;
+          hitUnit(e, o.px, o.py, 1, o.owner, o.dmg);
+          var ka = Math.atan2(e.y - o.y, e.x - o.x); e.kbx = (e.kbx || 0) + Math.cos(ka) * 480; e.kby = (e.kby || 0) + Math.sin(ka) * 480;
+        });
+        addSparks(o.x, o.y, "#7fd8ff", 24); addSparks(o.x, o.y, "#c86bff", 20); screenFlash = Math.max(screenFlash, 0.2); beep(55, 0.5, "sawtooth", 0.08, 30);
+      }
+      return o.t < OCTO_LEAP + OCTO_HOLD + OCTO_DOWN;
+    });
+  }
+  function drawOcto(time) {
+    octoFx.forEach(function (o) {
+      ctx.save();
+      var poolFade = o.t < OCTO_LEAP ? 1 : Math.max(0, 1 - (o.t - OCTO_LEAP) / 0.4);
+      // 💧 一灘水（章魚從這裡跳出來）
+      if (poolFade > 0) {
+        var wp = o.t < 0 ? 1 + o.t / OCTO_WARN : 1;
+        ctx.globalAlpha = poolFade;
+        ctx.fillStyle = "rgba(40,130,220,0.65)"; ctx.beginPath(); ctx.ellipse(o.px, o.py, 70 * wp, 26 * wp, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(190,235,255,0.8)"; ctx.lineWidth = 2;
+        for (var rk = 0; rk < 3; rk++) { var rr = ((time * 1.5 + rk / 3) % 1); ctx.beginPath(); ctx.ellipse(o.px, o.py, 70 * wp * rr, 26 * wp * rr, 0, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+      }
+      if (o.t < 0) { // 警告：要撞過來的地方畫紫色虛線圈
+        ctx.strokeStyle = "rgba(200,107,255,0.9)"; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+        var tx = !o.locked && o.target && o.target.alive ? o.target.x : o.x, ty = !o.locked && o.target && o.target.alive ? o.target.y : o.y; // 決定好以後圈圈就不再跟著跑
+        ctx.beginPath(); ctx.arc(tx, ty, OCTO_R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        // 水裡冒出觸手尖尖
+        var bob = Math.sin(time * 8) * 4;
+        ctx.strokeStyle = "#b25ad6"; ctx.lineWidth = 8; ctx.lineCap = "round";
+        [-30, 0, 30].forEach(function (dx) { ctx.beginPath(); ctx.moveTo(o.px + dx, o.py); ctx.quadraticCurveTo(o.px + dx + 8, o.py - 18 - bob, o.px + dx - 4, o.py - 28 * (1 + o.t / OCTO_WARN) - bob); ctx.stroke(); });
+        ctx.restore(); return;
+      }
+      if (o.t < OCTO_LEAP) { // 🐙 從水裡跳出來，畫一個大弧線撞過去
+        var p4 = o.t / OCTO_LEAP, x4 = o.px + (o.x - o.px) * p4, gy4 = o.py + (o.y - o.py) * p4, h4 = Math.sin(p4 * Math.PI) * 170;
+        ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.ellipse(x4, gy4, 45, 15, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(127,216,255,0.8)"; // 甩出來的水滴
+        for (var dk = 0; dk < 5; dk++) { ctx.beginPath(); ctx.arc(x4 - (o.x - o.px) * 0.08 * dk + Math.sin(dk * 3) * 15, gy4 - h4 + 40 + dk * 12, 4, 0, Math.PI * 2); ctx.fill(); }
+        octoBody(ctx, x4, gy4 - h4 - 40, 0.9, time, Math.atan2(o.y - o.py, o.x - o.px) * 0.3 + (p4 - 0.5) * 0.6);
+        ctx.restore(); return;
+      }
+      // 撞到以後：在地上壓扁一下，然後鑽回地面裡
+      var after = o.t - OCTO_LEAP, sink = after < OCTO_HOLD ? 0 : (after - OCTO_HOLD) / OCTO_DOWN;
+      ctx.fillStyle = "rgba(40,25,15,0.7)"; ctx.beginPath(); ctx.ellipse(o.x, o.y, 70, 24, 0, 0, Math.PI * 2); ctx.fill();
+      if (after < 0.25) { ctx.strokeStyle = "rgba(200,107,255," + (1 - after / 0.25) + ")"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(o.x, o.y, OCTO_R * (0.6 + after * 2), 0, Math.PI * 2); ctx.stroke(); }
+      ctx.beginPath(); ctx.rect(o.x - 200, o.y - 400, 400, 400 + 10); ctx.clip(); // 地面以下看不到（鑽進土裡）
+      octoBody(ctx, o.x, o.y - 50 + sink * 120, 0.95 + (after < 0.15 ? 0.1 : 0), time, 0);
+      ctx.restore();
+    });
+  }
+  function updateDropFx(dt) {
+    updateOcto(dt);
+    fishFx = fishFx.filter(function (f) { // 🐟 魚從地面跳出來
+      var before = f.t; f.t += dt;
+      if (before < 0 && f.t >= 0) { // 跳出地面：決定要跳去哪裡（敵人現在站的地方，跑得快就躲得掉）
+        if (f.target && f.target.alive) { f.tx = f.target.x; f.ty = f.target.y; }
+        addSparks(f.sx, f.sy, "#7fd8ff", 8); beep(900 + Math.random() * 400, 0.05, "sine", 0.02, 500);
+      }
+      if (f.t >= f.dur) { // 砸下來
+        units.forEach(function (e) {
+          if (!e.alive || e.team === f.team || Math.hypot(e.x - f.tx, e.y - f.ty) > 40 + e.r) return;
+          hitUnit(e, f.sx, f.sy, 1, f.owner, f.dmg);
+        });
+        addSparks(f.tx, f.ty, "#7fd8ff", 10);
+        return false;
+      }
+      return true;
+    });
+    treeFx = treeFx.filter(function (t) { t.life -= dt; return t.life > 0; });
+    rulerFx = rulerFx.filter(function (f) { f.life -= dt; return f.life > 0; });
+    dropFx = dropFx.filter(function (f) {
+      f.t -= dt;
+      if (f.t > 0) return true;
+      if (f.boom === undefined) {
+        f.boom = 0.4;
+        units.forEach(function (e) {
+          if (!e.alive || e.team === f.team || Math.hypot(e.x - f.x, e.y - f.y) > f.r + e.r * 0.5) return;
+          hitUnit(e, f.x, f.y, 1, f.owner, f.dmg); if (e.alive) e.stun = Math.max(e.stun || 0, f.stun);
+        });
+        if (f.kind === "house") obstacles.push({ x: f.x, y: f.y, r: 55, seed: 3, temp: 4, house: true }); // 房子留在那裡 4 秒
+        addSparks(f.x, f.y, f.kind === "house" ? "#c8a070" : "#e8463c", 30); screenFlash = Math.max(screenFlash, 0.2);
+        beep(60, 0.5, "sawtooth", 0.08, 30);
+      }
+      f.boom -= dt; return f.boom > 0;
+    });
+  }
+  var rulerFx = [], RULER_R = 200;
+  function drawHouse(c, x, y, s2) { // 一棟小房子（(x, y) 是地面中間）
+    c.fillStyle = "#f2e2b8"; c.strokeStyle = "#3a2a1a"; c.lineWidth = 3;
+    c.fillRect(x - s2 * 0.5, y - s2 * 0.6, s2, s2 * 0.6); c.strokeRect(x - s2 * 0.5, y - s2 * 0.6, s2, s2 * 0.6);
+    c.fillStyle = "#c23a30"; c.beginPath(); c.moveTo(x - s2 * 0.62, y - s2 * 0.58); c.lineTo(x, y - s2 * 1.05); c.lineTo(x + s2 * 0.62, y - s2 * 0.58); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "#8a5a2a"; c.fillRect(x - s2 * 0.1, y - s2 * 0.3, s2 * 0.2, s2 * 0.3);
+    c.fillStyle = "#7fc8ff"; c.fillRect(x - s2 * 0.38, y - s2 * 0.45, s2 * 0.18, s2 * 0.14); c.fillRect(x + s2 * 0.2, y - s2 * 0.45, s2 * 0.18, s2 * 0.14);
+  }
+  function drawBook(c, x, y, s2) { // 一本國語課本
+    c.save(); c.translate(x, y);
+    c.fillStyle = "#c23a30"; c.strokeStyle = "#3a0a0a"; c.lineWidth = 3;
+    c.fillRect(-s2 * 0.5, -s2 * 0.65, s2, s2 * 0.65); c.strokeRect(-s2 * 0.5, -s2 * 0.65, s2, s2 * 0.65);
+    c.fillStyle = "#fff8e0"; c.fillRect(-s2 * 0.5, -s2 * 0.08, s2, s2 * 0.08);
+    c.fillStyle = "#ffd60a"; c.font = "bold " + Math.round(s2 * 0.26) + "px 'Microsoft JhengHei', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("國語", 0, -s2 * 0.38);
+    c.restore();
+  }
+  function drawSubjectFx(time) {
+    treeFx.forEach(function (t) { // 🌳 大樹：長出來再慢慢消失
+      var age = 1.4 - t.life, grow = Math.min(1, age / 0.2), al = Math.min(1, t.life / 0.4);
+      ctx.save(); ctx.globalAlpha = al;
+      ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.ellipse(t.x, t.y + 6, 40, 12, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#7a5230"; ctx.fillRect(t.x - 8, t.y - 50 * grow, 16, 50 * grow);
+      ctx.fillStyle = "#2f9a3a"; ctx.beginPath(); ctx.arc(t.x, t.y - 60 * grow, 38 * grow, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#4fc95a"; ctx.beginPath(); ctx.arc(t.x - 18 * grow, t.y - 72 * grow, 22 * grow, 0, Math.PI * 2); ctx.arc(t.x + 20 * grow, t.y - 66 * grow, 20 * grow, 0, Math.PI * 2); ctx.fill();
+      if (age < 0.3) { ctx.strokeStyle = "rgba(95,208,106," + (1 - age / 0.3) + ")"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(t.x, t.y, TREE_R * (0.5 + age * 1.6), 0, Math.PI * 2); ctx.stroke(); }
+      ctx.restore();
+    });
+    dropFx.forEach(function (f) { // 📖🏠 紅圈＋從天上掉下來
+      if (f.boom === undefined) {
+        var pct = 1 - f.t;
+        ctx.save(); ctx.strokeStyle = "rgba(255,60,60,0.9)"; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(255,60,60,0.2)"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * pct, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * 0.6 * pct, f.r * 0.2 * pct, 0, 0, Math.PI * 2); ctx.fill();
+        var fy = f.y - 500 * (1 - pct * pct);
+        if (f.kind === "house") drawHouse(ctx, f.x, fy, 110); else drawBook(ctx, f.x, fy, 120);
+        ctx.restore();
+      } else {
+        ctx.save(); ctx.globalAlpha = Math.max(0, f.boom / 0.4);
+        if (f.kind === "book") drawBook(ctx, f.x, f.y, 120);
+        ctx.strokeStyle = "rgba(255,230,180,0.8)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (1.3 - f.boom), 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+    });
+    drawOcto(time);
+    fishFx.forEach(function (f) { // 🐟 地上先冒水花，魚再跳出來畫一個弧線
+      if (f.t < 0) {
+        var rp = 1 + f.t / 0.35; if (rp < 0) return;
+        ctx.save(); ctx.strokeStyle = "rgba(127,216,255," + (0.4 + 0.5 * rp) + ")"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(f.sx, f.sy, 10 + 12 * rp, 4 + 5 * rp, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(f.sx, f.sy, 4 + 6 * rp, 2 + 2 * rp, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        return;
+      }
+      var p3 = f.t / f.dur, x3 = f.sx + (f.tx - f.sx) * p3, gy = f.sy + (f.ty - f.sy) * p3, h3 = Math.sin(p3 * Math.PI) * 130;
+      var ang3 = Math.atan2((f.ty - f.sy) / f.dur - Math.cos(p3 * Math.PI) * Math.PI * 130 / f.dur, (f.tx - f.sx) / f.dur);
+      ctx.save(); ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.ellipse(x3, gy, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.translate(x3, gy - h3); ctx.rotate(ang3);
+      ctx.fillStyle = f.color; ctx.strokeStyle = "#1a1020"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 15, 7.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(-23, -7); ctx.lineTo(-23, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1a1020"; ctx.beginPath(); ctx.arc(8, -2, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    rulerFx.forEach(function (f) { // 📐 超大的尺揮過去
+      var p2 = 1 - f.life / 0.4, a2 = f.a - 1.2 + p2 * 2.4, o = f.owner;
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(a2);
+      ctx.fillStyle = "#ffd34d"; ctx.strokeStyle = "#3a2a0a"; ctx.lineWidth = 3;
+      ctx.fillRect(10, -14, RULER_R, 28); ctx.strokeRect(10, -14, RULER_R, 28);
+      ctx.strokeStyle = "#5a4a1a"; ctx.lineWidth = 2; ctx.beginPath();
+      for (var k = 0; k <= 20; k++) { var tx = 10 + k * RULER_R / 20; ctx.moveTo(tx, -14); ctx.lineTo(tx, k % 5 ? -6 : 0); }
+      ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = "rgba(255,225,77," + (0.6 * (1 - p2)) + ")"; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(o.x, o.y, RULER_R, f.a - 1.2, a2); ctx.stroke(); ctx.restore();
+    });
+  }
+  // ⚜️🧬 劍之幻影（劍術師的生化異能）
+  var phantoms = [], PH_R = 130, PH_N = 14, PH_DROP = 0.45, PH_TOUCH = 8, PH_STAY = 1, PH_ERUPT = 60;
+  var ER_UP = 0.15, ER_FLY = 0.45, ER_DOWN = 0.3, ER_STUCK = 0.2, ER_TIME = ER_UP + ER_FLY + ER_DOWN + ER_STUCK; // 刺出來 → 飛上天 → 插回地上 → 停一下
+  function swordPhantom(u) {
+    var foe = null, fd = 750;
+    units.forEach(function (e) { if (!e.alive || e.team === u.team || e.hidden || !canHit(u, e)) return; var d = Math.hypot(e.x - u.x, e.y - u.y); if (d < fd) { fd = d; foe = e; } });
+    var cx = foe ? foe.x : u.x + Math.cos(u.face) * 220, cy = foe ? foe.y : u.y + Math.sin(u.face) * 220;
+    var ph = { owner: u, x: cx, y: cy, t: BIO_TIME, drop: PH_DROP, rise: 0, track: [], erupts: [] };
+    phantoms.push(ph);
+    beep(300, 0.4, "sine", 0.05, 1200);
+    return ph;
+  }
+  function phRec(ph, e) { for (var i = 0; i < ph.track.length; i++) if (ph.track[i].u === e) return ph.track[i]; var r = { u: e, t: 0, cd: 0, done: false }; ph.track.push(r); return r; }
+  function updatePhantoms(dt) {
+    phantoms = phantoms.filter(function (ph) {
+      ph.t -= dt;
+      ph.erupts = ph.erupts.filter(function (er) {
+        er.life -= dt;
+        if (er.life <= 0) { ph.track.forEach(function (r) { r.t = 0; r.done = false; }); return false; } // 劍插回地上了：可以再刺一次
+        return true;
+      });
+      if (ph.drop > 0) {
+        ph.drop -= dt;
+        if (ph.drop <= 0) {
+          addSparks(ph.x, ph.y, "#bfe6ff", 30); screenFlash = Math.max(screenFlash, 0.1); beep(90, 0.3, "sawtooth", 0.05, 45);
+        }
+        return ph.t > 0 || ph.erupts.length > 0;
+      }
+      var pw = ph.owner.pow || 1;
+      units.forEach(function (e) {
+        if (!e.alive || e.team === ph.owner.team || e.hidden) return;
+        var rec = phRec(ph, e); if (rec.cd > 0) rec.cd -= dt;
+        // 碰到一圈的幻影劍：受傷（0.5 秒最多一次）
+        for (var k = 0; k < PH_N; k++) {
+          var a = k / PH_N * Math.PI * 2, sx = ph.x + Math.cos(a) * PH_R, sy = ph.y + Math.sin(a) * PH_R;
+          if (rec.cd <= 0 && Math.hypot(e.x - sx, e.y - sy) < e.r + 16) {
+            rec.cd = 0.5; hitUnit(e, sx, sy, 1, ph.owner, Math.max(1, Math.round(PH_TOUCH * pw))); addSparks(sx, sy, "#bfe6ff", 6); break;
+          }
+        }
+        // 在中間待超過 1 秒：整個圓圈裡的地上都刺出劍！圈裡的敵人全部受傷
+        if (Math.hypot(e.x - ph.x, e.y - ph.y) < PH_R - 12) {
+          rec.t += dt;
+          if (rec.t >= PH_STAY && !rec.done && ph.erupts.length === 0) {
+            ph.erupts.push({ x: ph.x, y: ph.y, life: ER_TIME });
+            units.forEach(function (e2) {
+              if (!e2.alive || e2.team === ph.owner.team || e2.hidden || Math.hypot(e2.x - ph.x, e2.y - ph.y) > PH_R - 6) return;
+              phRec(ph, e2).done = true;
+              hitUnit(e2, ph.x, ph.y, 1, ph.owner, Math.max(1, Math.round(PH_ERUPT * pw)));
+              addSparks(e2.x, e2.y, "#eef6ff", 20);
+            });
+            floatTexts.push({ x: ph.x, y: ph.y - PH_R - 30, text: L("⚔️ 萬劍穿地！", "⚔️ Sword Eruption!"), life: 1.3, big: true });
+            screenFlash = Math.max(screenFlash, 0.25); beep(1400, 0.25, "sawtooth", 0.06, 300); beep(90, 0.4, "sawtooth", 0.06, 45);
+          }
+        } else if (!rec.done) rec.t = 0; // 走出去就重新算
+      });
+      return ph.t > 0 || ph.erupts.length > 0;
+    });
+  }
+  // 畫一把直直插在地上的劍：(gx, gy) 是地面，tipY 是劍尖的高度（比 gy 大 = 插進土裡），up = 劍尖朝上
+  var PH_DEPTH = 0.45; // 插進土裡的長度（劍長的 45%）
+  function drawGroundSword(gx, gy, len, tipY, up, alpha, thick) {
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.beginPath(); ctx.rect(gx - 60, gy - 2000, 120, 2000); ctx.clip(); // 地面以下看不到（插進土裡了）
+    drawFlySword(ctx, gx, up ? tipY + len / 2 : tipY - len / 2, up ? -Math.PI / 2 : Math.PI / 2, len, 0.6, thick);
+    ctx.restore();
+    var buried = up ? tipY < gy && tipY + len > gy : tipY > gy && tipY - len < gy;
+    if (buried) { // 插進去的地方：一點土和裂痕
+      ctx.save(); ctx.globalAlpha = alpha * 0.8; ctx.fillStyle = "rgba(40,30,50,0.7)";
+      ctx.beginPath(); ctx.ellipse(gx, gy, len * 0.22, len * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(20,15,25,0.8)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(gx - len * 0.22, gy); ctx.lineTo(gx - len * 0.34, gy + 3); ctx.moveTo(gx + len * 0.22, gy); ctx.lineTo(gx + len * 0.34, gy - 2); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  function drawPhantoms(time) {
+    phantoms.forEach(function (ph) {
+      var fall = ph.drop > 0 ? ph.drop / PH_DROP : 0, fade = Math.min(1, Math.max(0, ph.t) / 0.5); // fall：0 = 插在地上、1 = 在天上
+      ctx.save(); ctx.globalAlpha = 0.25 * fade;
+      var g = ctx.createRadialGradient(ph.x, ph.y, 10, ph.x, ph.y, PH_R);
+      g.addColorStop(0, "rgba(160,120,255,0.9)"); g.addColorStop(1, "rgba(120,190,255,0.2)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ph.x, ph.y, PH_R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      // 一圈插在地上的幻影劍（一開始從天上掉下來）
+      for (var k = 0; k < PH_N; k++) {
+        var a = k / PH_N * Math.PI * 2, sx = ph.x + Math.cos(a) * PH_R, sy = ph.y + Math.sin(a) * PH_R;
+        // 劍尖直直往下，插進土裡 45%（掉下來的時候從天上落下）
+        drawGroundSword(sx, sy, 46, sy + 46 * PH_DEPTH - fall * 340, false, (0.7 + 0.2 * Math.sin(time * 4 + k)) * fade, 1.6);
+      }
+      // 待在中間的人：腳下的圈圈越來越紅（快要刺出來了）
+      ph.track.forEach(function (rec) {
+        if (rec.done || rec.t <= 0 || !rec.u.alive) return;
+        var pct = Math.min(1, rec.t / PH_STAY);
+        ctx.save(); ctx.strokeStyle = "rgba(255,60,60," + (0.4 + 0.6 * pct) + ")"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(rec.u.x, rec.u.y, rec.u.r + 10, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke(); ctx.restore();
+      });
+      // 中間刺出來的劍：從地上刺出來 → 往上飛到天上 → 再往下插回地上
+      ph.erupts.forEach(function (er) {
+        var el = ER_TIME - er.life, h, al = 1;
+        if (el < ER_UP) h = (el / ER_UP) * 30;                                         // 刺出來
+        else if (el < ER_UP + ER_FLY) h = 30 + ((el - ER_UP) / ER_FLY) * 300;           // 往上飛
+        else if (el < ER_UP + ER_FLY + ER_DOWN) h = 330 * (1 - (el - ER_UP - ER_FLY) / ER_DOWN); // 往下插回去
+        else { h = 0; al = Math.max(0, er.life / ER_STUCK); }                           // 插在地上，慢慢消失
+        // 整個圓圈裡都排滿劍（整齊的格子），全部直直的；每排稍微慢一點，像波浪一樣
+        if (!ph.grid) {
+          ph.grid = [];
+          for (var gy4 = -PH_R; gy4 <= PH_R; gy4 += 22) for (var gx4 = -PH_R; gx4 <= PH_R; gx4 += 26) {
+            var ox = gx4 + ((Math.round(gy4 / 22) % 2) ? 13 : 0);
+            if (Math.hypot(ox, gy4) < PH_R - 18) ph.grid.push([ox, gy4]);
+          }
+          ph.grid.sort(function (p1, p2) { return p1[1] - p2[1]; }); // 後面的先畫，前面的劍蓋在上面
+        }
+        var L2 = 42;
+        ph.grid.forEach(function (gp) {
+          var wave = Math.hypot(gp[0], gp[1]) / PH_R * 0.12, el2 = Math.max(0, el - wave);
+          var pUp = Math.min(1, el2 / ER_UP), pFly = Math.max(0, Math.min(1, (el2 - ER_UP) / ER_FLY)), pDown = Math.max(0, Math.min(1, (el2 - ER_UP - ER_FLY) / ER_DOWN));
+          var ex = er.x + gp[0], ey = er.y + gp[1], tip, up;
+          if (el2 < ER_UP) { up = true; tip = ey + L2 * PH_DEPTH - (L2 * PH_DEPTH + L2 * 0.95) * pUp; }  // 從土裡刺出來
+          else if (el2 < ER_UP + ER_FLY) { up = true; tip = ey - L2 * 0.95 - pFly * 320; }               // 往上飛到天上
+          else { up = false; tip = (ey - 330) + (330 + L2 * PH_DEPTH) * pDown; }                         // 往下插回土裡
+          drawGroundSword(ex, ey, L2, tip, up, al, 1.3);
+        });
+      });
+    });
+  }
+  // ⚜️ 萬劍圍城
+  var swordRings = [];
+  function swordPos(ring, s2) { var a = s2.a + ring.spin; return { x: ring.x + Math.cos(a) * SWORD_RING_R, y: ring.y + Math.sin(a) * SWORD_RING_R, a: a }; }
+  function swordGuess(u, ring, aimA) {
+    if (ring.guessed || ring.merge > 0) return;
+    var best = -1, bd = Infinity;
+    ring.swords.forEach(function (s2, i) {
+      if (!s2.alive) return;
+      var p2 = swordPos(ring, s2), d6 = Math.abs(angleDiff(Math.atan2(p2.y - u.y, p2.x - u.x), aimA));
+      if (d6 < bd) { bd = d6; best = i; }
+    });
+    if (best < 0 || bd > Math.PI / SWORD_RING_N + 0.05) return; // 沒有對準任何一把劍
+    ring.guessed = true;
+    var bp = swordPos(ring, ring.swords[best]);
+    if (best === ring.key) {
+      // 🎯 猜對了：劍少一半（合體的那把留著）
+      var others = ring.swords.map(function (s2, i) { return i; }).filter(function (i) { return i !== ring.key && ring.swords[i].alive; });
+      var remove = Math.ceil(ring.swords.filter(function (s2) { return s2.alive; }).length / 2);
+      for (var k = 0; k < remove && others.length; k++) {
+        var pick = others.splice(Math.floor(Math.random() * others.length), 1)[0];
+        ring.swords[pick].alive = false; var pp = swordPos(ring, ring.swords[pick]); addSparks(pp.x, pp.y, "#bfe6ff", 10);
+      }
+      ring.swords[best].right = true;
+      floatTexts.push({ x: u.x, y: u.y - u.r - 60, text: L("🎯 猜對了！劍少一半！", "🎯 Right guess! Half the swords are gone!"), life: 1.8, heal: true, big: !!u.player });
+      [784, 1047, 1319].forEach(function (f, k) { setTimeout(function () { beep(f, 0.12, "triangle", 0.05); }, k * 70); });
+    } else {
+      ring.swords[best].wrong = 1;
+      floatTexts.push({ x: u.x, y: u.y - u.r - 60, text: L("❌ 猜錯了！", "❌ Wrong sword!"), life: 1.4, big: !!u.player });
+      addSparks(bp.x, bp.y, "#ff6b6b", 8); beep(200, 0.15, "square", 0.04, 120);
+    }
+  }
+  function updateSwordRings(dt) {
+    swordRings = swordRings.filter(function (ring) {
+      var tg = ring.target;
+      ring.spin += dt * 0.6;
+      ring.swords.forEach(function (s2) { if (s2.wrong > 0) s2.wrong -= dt; });
+      if (tg.alive && ring.merge === 0) { // 被圍住：出不來
+        var dx = tg.x - ring.x, dy = tg.y - ring.y, d = Math.hypot(dx, dy), lim = SWORD_RING_R - tg.r - 6;
+        if (d > lim) { tg.x = ring.x + dx / d * lim; tg.y = ring.y + dy / d * lim; }
+        tg.kbx = 0; tg.kby = 0;
+      }
+      if (ring.merge === 0) {
+        ring.t -= dt;
+        if (ring.t <= 0) { ring.merge = SWORD_MERGE; beep(1200, 0.3, "sawtooth", 0.04, 300); }
+        return true;
+      }
+      ring.merge -= dt;
+      if (ring.merge > 0) return true;
+      // 合體了：所有還在的劍一起砍下去，每把隨機 1～10
+      var n = ring.swords.filter(function (s2) { return s2.alive; }).length, total = 0;
+      for (var k = 0; k < n; k++) total += 1 + Math.floor(Math.random() * 10);
+      var kp = swordPos(ring, ring.swords[ring.key]);
+      if (tg.alive) {
+        hitUnit(tg, kp.x, kp.y, 1, ring.owner, total);
+        floatTexts.push({ x: tg.x, y: tg.y - tg.r - 80, text: L("⚔️ " + n + " 把劍合體：-" + total, "⚔️ " + n + " swords merged: -" + total), life: 1.6, big: true });
+      }
+      slashes.push({ x: tg.x, y: tg.y, a: Math.atan2(tg.y - kp.y, tg.x - kp.x), life: 0.3, team: ring.owner.team, r: 120 });
+      addSparks(tg.x, tg.y, "#eef6ff", 30); screenFlash = Math.max(screenFlash, 0.15);
+      tg.swordTrap = null;
+      return false;
+    });
+  }
+  function drawSwordRings(time) {
+    swordRings.forEach(function (ring) {
+      // 地上一圈淡淡的光
+      ctx.save(); ctx.strokeStyle = "rgba(191,230,255,0.45)"; ctx.lineWidth = 3; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.arc(ring.x, ring.y, SWORD_RING_R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      var kp = swordPos(ring, ring.swords[ring.key]), mp = ring.merge > 0 ? 1 - ring.merge / SWORD_MERGE : 0;
+      ring.swords.forEach(function (s2, i) {
+        if (!s2.alive) return;
+        var p2 = swordPos(ring, s2), x = p2.x + (kp.x - p2.x) * mp, y = p2.y + (kp.y - p2.y) * mp; // 合體：飛到那一把劍的位置
+        drawFlySword(ctx, x, y, p2.a + Math.PI, 40 * (i === ring.key && mp > 0 ? 1 + mp : 1), 0.6 + 0.4 * Math.sin(time * 5 + i));
+        if (s2.wrong > 0) { ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("❌", x, y - 22); }
+        if (s2.right) { ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🎯", x, y - 22); }
+      });
+      // 中間顯示倒數
+      if (ring.merge === 0) {
+        ctx.font = "bold 20px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.lineWidth = 4; ctx.strokeStyle = "#000"; ctx.fillStyle = "#bfe6ff";
+        var tt = "⚔️ " + Math.ceil(ring.t); ctx.strokeText(tt, ring.x, ring.y - SWORD_RING_R - 22); ctx.fillText(tt, ring.x, ring.y - SWORD_RING_R - 22);
+      }
     });
   }
   // 🐴 天使馬：每 8 秒會「飛奔」2 秒，速度再快 1.5 倍
@@ -3473,6 +4239,32 @@
     else { var st = siegeStructFor(u); if (Math.hypot(st.x - u.x, st.y - u.y) < range + (st.r || 0)) shoot = st; }
     return { x: sp.x, y: sp.y, r: 0, move: true, shoot: shoot, form: true };
   }
+  // 🎯 狙擊模式：四周變暗、紅色雷射線、準心
+  function drawScope(time) {
+    var me = units.filter(function (q) { return q.player === 1; })[0];
+    if (me && me.alive && me.aimLine && !me.scope) { // 📱 拖移攻擊鍵：畫出要打的方向
+      var al = me.aimLine, ex = me.x + Math.cos(al.a) * al.d, ey = me.y + Math.sin(al.a) * al.d;
+      ctx.save(); ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 4; ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.moveTo(me.x, me.y); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.translate(ex, ey); ctx.rotate(al.a);
+      ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-10, -11); ctx.lineTo(-10, 11); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    if (!me || !me.alive || !me.scope) return;
+    var sx = me.scope.x, sy = me.scope.y;
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.rect(-50, -50, WW + 100, WH + 100); ctx.moveTo(sx + 110, sy); ctx.arc(sx, sy, 110, 0, Math.PI * 2); ctx.fill("evenodd"); // 外面變暗，準心附近亮亮的
+    ctx.strokeStyle = "rgba(255,40,40,0.75)"; ctx.lineWidth = 2; ctx.setLineDash([10, 6]); ctx.beginPath(); ctx.moveTo(me.x, me.y); ctx.lineTo(sx, sy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = me.scope.ult ? "#ffd34d" : "#ff3b3b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, 26, 0, Math.PI * 2); ctx.stroke(); // 大招的準心是金色的
+    ctx.beginPath(); ctx.arc(sx, sy, 108, 0, Math.PI * 2); ctx.strokeStyle = "rgba(0,0,0,0.8)"; ctx.lineWidth = 6; ctx.stroke();
+    ctx.strokeStyle = "#ff3b3b"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx - 42, sy); ctx.lineTo(sx - 10, sy); ctx.moveTo(sx + 10, sy); ctx.lineTo(sx + 42, sy); ctx.moveTo(sx, sy - 42); ctx.lineTo(sx, sy - 10); ctx.moveTo(sx, sy + 10); ctx.lineTo(sx, sy + 42); ctx.stroke();
+    ctx.fillStyle = "#ff3b3b"; ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "bold 16px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 4; ctx.strokeStyle = "#000"; ctx.fillStyle = "#fff";
+    var tip = touchAim ? L("🎯 拖到想打的地方，放開就射！", "🎯 Drag to aim, release to fire!")
+            : (me.scope.ult ? L("🌟 W A S D 移動準心，放開大招鍵射出連珠箭！", "🌟 WASD to aim, release the ultimate key!") : L("🎯 W A S D 移動準心、方向鍵移動自己，放開攻擊鍵就射！", "🎯 WASD to aim, arrows to move, release to fire!"));
+    ctx.strokeText(tip, sx, sy + 62); ctx.fillText(tip, sx, sy + 62);
+    ctx.restore();
+  }
   function drawFormSlots() {
     if (state !== "battle" || activeForm() < 0 || !iAmAttacker()) return;
     var lead = units.find(function (q) { return q.player === 1; }); if (!lead || !lead.alive) return;
@@ -3520,7 +4312,28 @@
       b.addEventListener("pointerdown", function (e) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (er) {} keys[key] = true; b.classList.add("on"); });
       ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { b.addEventListener(ev, function () { keys[key] = false; b.classList.remove("on"); }); });
     }
-    hold("tAtk", "Space"); hold("tGuard", "KeyH");
+    hold("tGuard", "KeyH");
+    // ⚔️ 攻擊鍵：按住＝一直攻擊（自動瞄準）；按住拖移＝自己瞄準，放開就往那個方向打
+    (function () {
+      var b = $("tAtk"), sx0 = 0, sy0 = 0, down = false, holdTimer = 0;
+      b.addEventListener("pointerdown", function (e) {
+        e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (er) {} down = true; sx0 = e.clientX; sy0 = e.clientY; touchAim = null; b.classList.add("on");
+        clearTimeout(holdTimer); holdTimer = setTimeout(function () { if (down && !touchAim) keys.Space = true; }, 150); // 先等一下：看是要拖移瞄準，還是按住一直打
+      });
+      b.addEventListener("pointermove", function (e) {
+        if (!down) return;
+        var dx = e.clientX - sx0, dy = e.clientY - sy0, len = Math.hypot(dx, dy);
+        if (len > AIM_DEAD) { keys.Space = false; touchAim = { a: Math.atan2(dy, dx), k: Math.min(1, (len - AIM_DEAD) / (AIM_FULL - AIM_DEAD)) }; }
+        else if (touchAim) touchAim.k = 0;
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { b.addEventListener(ev, function () {
+        if (!down) return; down = false; clearTimeout(holdTimer);
+        if (touchAim && ev === "pointerup") pendingAimFire = { a: touchAim.a, k: touchAim.k }; // 放開：往瞄準的方向打
+        else if (!keys.Space && ev === "pointerup") { keys.Space = true; setTimeout(function () { keys.Space = false; }, 60); } // 很快點一下：自動瞄準打一發
+        else keys.Space = false;
+        touchAim = null; b.classList.remove("on");
+      }); });
+    })();
     // 大招、生化異能：按一下放一次
     function tap(id, fn) {
       var b = $(id);
@@ -3700,7 +4513,7 @@
   function startTraining() {
     bossFight = null; training = true; mstat = null; killMode = false; siegeMode = false; siege = null; doors = []; ffa = false; WW = W; WH = H; camX = 0; camY = 0;
     trainStat = { dmg: 0, kills: 0 };
-    obstacles = []; bushes = []; forts = []; fireZones = [];
+    obstacles = []; bushes = []; forts = []; plates = []; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = [];
     var myTeam = roleOf(1), foeTeam = roleOf(2);
     botClasses = [];
     units = spawnTeam(myTeam, 1);           // 只有你自己（用你的職業和星星）
@@ -3759,7 +4572,7 @@
     vampire: { icon: "🩸", name: "血月鐮刀", en: "Blood Scythe",  what: "丟出一把<b>超大的紅色月牙鐮刀</b>", whatEn: "throws a <b>huge red crescent</b>" },
     shadow:  { icon: "🌑", name: "追魂暗球", en: "Soul Seeker",   what: "射出一顆<b>慢慢追著你的暗影球</b>", whatEn: "fires a <b>slow orb that chases you</b>" }
   };
-  var BOSS_WINDUP = 0.8, BOSS_ATK_CD = 1.3, BOSS_DMG_UP = 1.4; // 普通攻擊再痛 40%（蓄力一樣慢，看到 ❗ 還是躲得掉）
+  var BOSS_WINDUP = 0.8, BOSS_ATK_CD = 1.3, BOSS_DMG_UP = 2.0; // BOSS 的攻擊和大招都更痛（1.4 → 1.8 → 2.0；蓄力一樣慢，看到 ❗ 還是躲得掉）
   function bossAttack(b, me, dt) {
     if (b.atkCd > 0) b.atkCd -= dt;
     if (b.windup > 0) {
@@ -3822,7 +4635,9 @@
       setTimeout(function () { if (bossFight) floatTexts.push({ x: al.x, y: al.y - al.r - 60, text: L("🤝 隊友來幫忙了！", "🤝 A teammate joins you!"), life: 2, coin: true, big: true }); }, 300);
     }
   }
+  var MECHA_DMG_UP = 3; // 🤖 超級機甲的傷害：再 ×3（非常非常非常痛！）
   function fireMechaAttack(b, hp, a) {
+    hp *= MECHA_DMG_UP;
     var sx = b.x + Math.cos(a) * b.r, sy = b.y + Math.sin(a) * b.r;
     if (Math.random() < 0.5) { // 🚀 追蹤飛彈：4 顆
       for (var k = 0; k < 4; k++) {
@@ -3849,7 +4664,7 @@
     var me = bossMe(); if (!me || !me.alive) return;
     var pool = b.mecha ? ["meteor", "laser", "beam", "beam"] : BOSS_ULT_IDS;
     if (units.some(function (q) { return q.shadowClone && q.alive; })) pool = pool.filter(function (x) { return x !== "clones"; }); // 分身還在：不能再叫
-    var id = pool[Math.floor(Math.random() * pool.length)], U = BOSS_ULTS[id], hp = me.maxHp * BOSS_DMG_UP;
+    var id = pool[Math.floor(Math.random() * pool.length)], U = BOSS_ULTS[id], hp = me.maxHp * BOSS_DMG_UP * (b.mecha ? MECHA_DMG_UP : 1); // 機甲的大招也 ×3
     var tgU = bossPick(b) || me;
     bigBanner = { text: "👹 " + U.icon + " " + L(U.name, U.en) + "！", life: 1.6, team: b.team };
     screenFlash = Math.max(screenFlash, 0.25);
@@ -3870,7 +4685,7 @@
     } else { // 👥 叫出 1 個暗影分身（只能有一個幫手），8 秒後消失
       for (var c = 0; c < 1; c++) {
         var cl = makeUnit(b.team, b.x + (c ? 1 : -1) * 90, b.y + (c ? -70 : 70), 0);
-        setClass(cl, b.cls); cl.shadowClone = 8; cl.maxHp = Math.round(hp * 0.6); cl.hp = cl.maxHp; cl.superBoss = 1.5; cl.face = Math.PI;
+        setClass(cl, b.cls); cl.shadowClone = 8; cl.maxHp = Math.round(me.maxHp * 1.4 * 0.6); /* 分身的血不變 */ cl.hp = cl.maxHp; cl.superBoss = 1.5; cl.face = Math.PI;
         units.push(cl); addSparks(cl.x, cl.y, "#7a3cff", 24);
       }
     }
@@ -4093,14 +4908,14 @@
       ctx.restore();
     });
   }
-  function bossHpFor(cls, lv) { // BOSS 的血：你的血的 6 倍，等級越高越多
+  function bossHpFor(cls, lv) { // BOSS 的血：你的血的 13 倍（原本 10 倍），等級越高越多
     var mine = Math.round(baseHp(cls) * hpPowOf(MAX_STAR) * (1 + LV_STEP * lv));
-    return Math.round(mine * (10 + lv * 1));
+    return Math.round(mine * (13 + lv * 1.3));
   }
   function startBossFight(cls) {
     var lv = levelTotal(cls), myTeam = roleOf(1), foeTeam = roleOf(2);
     training = false; mstat = null; killMode = false; siegeMode = false; siege = null; doors = []; ffa = false; WW = W; WH = H; camX = 0; camY = 0;
-    obstacles = []; bushes = []; forts = []; fireZones = [];
+    obstacles = []; bushes = []; forts = []; plates = []; fireZones = [];
     botClasses = [];
     var keepCls = save.cls1; save.cls1 = cls;                     // 用升級場選的這個角色去打
     units = spawnTeam(myTeam, 1);
@@ -4108,7 +4923,7 @@
     var me = units[0]; me.x = 200; me.y = (TOP + H) / 2; me.face = 0; me.ult = 1; // 一開局只有 1 個大招
     var b = makeUnit(foeTeam, W - 220, (TOP + H) / 2, 0);
     setClass(b, BOSS_CLASSES[Math.floor(Math.random() * BOSS_CLASSES.length)]);
-    b.superBoss = 4.5 + lv * 0.45;                                // BOSS 的攻擊：普通人的 4.5 倍起跳，等級越高越痛
+    b.superBoss = 6.4 + lv * 0.64;                                // BOSS 的攻擊：普通人的 6.4 倍起跳，等級越高越痛
     b.element = BOSS_ELEMENT_IDS[Math.floor(Math.random() * BOSS_ELEMENT_IDS.length)]; b.blinkT = 6; // 這一場的屬性（隨機）
     b.bossMain = true; b.atkCd = 1.5; b.windup = 0;                // 用 BOSS 自己的特殊普通攻擊
     b.r = 46; b.face = Math.PI; b.maxHp = bossHpFor(cls, lv); b.hp = b.maxHp; b.ult = 1; b.bossUltT = 8;
@@ -4170,7 +4985,7 @@
     bossFight = null; training = false;
     botClasses = [];
     for (var bi = 0; bi < 10; bi++) botClasses.push(CLASS_IDS[Math.floor(Math.random() * CLASS_IDS.length)]);
-    roundCoins = { 1: 0, 2: 0 }; roundPoints = 0; siegeOrder = "charge"; defOrder = "defend"; fireZones = []; // 攻防模式一開始：大家一起衝
+    roundCoins = { 1: 0, 2: 0 }; roundPoints = 0; siegeOrder = "charge"; defOrder = "defend"; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; // 攻防模式一開始：大家一起衝
     profileOf(1).played = true; writeSave(); // 有打過仗的才會上排行榜
     // 人頭模式 = 大亂鬥：超大地圖
     ffa = save.mode === "kills"; siegeMode = save.mode === "siege";
@@ -4337,6 +5152,8 @@
       addSparks(u.x, u.y, u.team === "angel" ? "#ffffff" : "#c22", 26);
       if (u.riding && u.mount === "devilCloud") cloudLightning(u); // ⚡ 惡魔雲打一次雷
       if (u.riding && u.mount === "dragon") groundFire(u);          // 🔥 火焰飛龍：地上燒起來
+      if (killMode && !training && owner && owner.player && u !== owner && (u.look || u.team) === roleOf(1)) unlockAchieve("brother"); // 🤝 人頭模式打倒自己人
+      u.swordTrap = null;
       u.burn = 0;
       beep(u.player ? 120 : 200, 0.35, "sawtooth", 0.05, 50);
       if (u.player) floatTexts.push({ x: u.x, y: u.y, text: pname(u.player) + L(" 被打倒了！", " is down!"), life: 2, big: true });
@@ -4419,6 +5236,7 @@
   }
 
   function attack(u, target, spread) {
+    if (u.swordTrap && target) swordGuess(u, u.swordTrap, Math.atan2(target.y - u.y, target.x - u.x));
     if (target && target.isStruct && (u.cls === "warrior" || u.cls === "tank" || u.cls === "assassin")) {
       // 近戰職業打牆、打核心
       var sa0 = Math.atan2(target.y - u.y, target.x - u.x);
@@ -4526,6 +5344,60 @@
       bullets.push({ kind: "potion", owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: Math.min(dist, C.range) / sp, mult: C.mult, spin: 0 });
       if (u.player) beep(400, 0.08, "triangle", 0.03, 700);
+      return;
+    }
+    if (u.cls === "vortex") {
+      // 🌀 水球：碰到人或落地就變成小漩渦
+      var dxv = target.x - u.x, dyv = target.y - u.y, dv = Math.min(Math.hypot(dxv, dyv), C.range);
+      bullets.push({ kind: "water", owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, life: Math.max(0.15, dv / 560), mult: C.mult });
+      if (u.player) beep(500, 0.12, "sine", 0.04, 250);
+      return;
+    }
+    if (u.cls === "windfire") {
+      // 🔥 著火的風：半圓形（180 度）往前擴散，碰到的人都受傷、燒起來、被吹開
+      fireWaves.push({ owner: u, team: u.team, x: u.x, y: u.y, a: a, r: u.r, maxR: C.range, mult: C.mult, hit: [] });
+      if (u.player) beep(300, 0.2, "sawtooth", 0.03, 900);
+      return;
+    }
+    if (u.cls === "chinese") {
+      // 📖 國字：國 → 語 → 王 → 道 → 國…
+      var GW = ["國", "語", "王", "道"], gi = (u.zhIdx || 0) % 4; u.zhIdx = gi + 1;
+      bullets.push({ kind: "glyph", text: GW[gi], owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y,
+        vx: Math.cos(a) * 760, vy: Math.sin(a) * 760, life: C.range / 760, mult: C.mult });
+      if (u.player) beep([523, 587, 659, 784][gi], 0.1, "triangle", 0.04);
+      return;
+    }
+    if (u.cls === "math") {
+      // 📐 數學符號：連續打同一個人越來越痛（傷害在打中的時候算）
+      var MS = ["+", "−", "×", "÷", "=", "%"];
+      bullets.push({ kind: "math", text: MS[Math.floor(Math.random() * MS.length)], owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y,
+        vx: Math.cos(a) * 820, vy: Math.sin(a) * 820, life: C.range / 820, mult: 1 });
+      if (u.player) beep(1320, 0.06, "square", 0.03, 1760);
+      return;
+    }
+    if (u.cls === "social") {
+      // 🌏 人潮：一大群人往前衝，碰到的每個敵人都會受傷、被擠開
+      bullets.push({ kind: "crowd", crowd: true, hitSet: [], owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y, seed: Math.random() * 10,
+        vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, life: C.range / 430, mult: C.mult });
+      if (u.player) beep(220, 0.25, "sawtooth", 0.03, 330);
+      return;
+    }
+    if (u.cls === "nature") {
+      // 🌳 丟種子：落地長出大樹
+      var dx5 = target.x - u.x, dy5 = target.y - u.y, dist5 = Math.min(Math.hypot(dx5, dy5), C.range);
+      bullets.push({ kind: "seed", owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y, tx: u.x + Math.cos(a) * dist5, ty: u.y + Math.sin(a) * dist5,
+        vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, life: Math.max(0.15, dist5 / 520), mult: C.mult });
+      if (u.player) beep(660, 0.1, "sine", 0.03, 440);
+      return;
+    }
+    if (u.cls === "swordmage") {
+      // ⚜️ 五把飛劍：一把一把依序出現在身後，再一把一把依序射出去
+      for (var fk = 0; fk < FSWORD_N; fk++) {
+        var dl = FSWORD_DELAY + fk * FSWORD_GAP;
+        bullets.push({ kind: "fsword", owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y, delay: dl, delay0: dl, appearAt: fk * FSWORD_GAP, slot: fk, fa: a,
+          vx: Math.cos(a) * FSWORD_SPEED, vy: Math.sin(a) * FSWORD_SPEED, life: C.range / FSWORD_SPEED, mult: C.mult });
+      }
+      if (u.player) beep(1568, 0.1, "sine", 0.03, 2093);
       return;
     }
     if (u.cls === "mage") {
@@ -4676,6 +5548,90 @@
       foe2.kbx = 0; foe2.kby = 0; foe2.charge = null;
       addSparks(foe2.x, foe2.y, "#8b6b3a", 30); addSparks(foe2.x, foe2.y, "#c8b89a", 20);
       if (!botUlt) { bigBanner.text = pname(u.player) + L(" ⛰️ 岩石牢籠！", " ⛰️ Rock Cage!"); beep(60, 0.5, "sawtooth", 0.07, 30); }
+      return;
+    }
+    if (u.cls === "vortex") {
+      // 🌀 大漩渦：在最近的敵人那裡捲起超大漩渦，吸 2.5 秒，最後中間爆炸
+      var foeV = null, fdV = Infinity;
+      enemies.forEach(function (e) { var dV = Math.hypot(e.x - u.x, e.y - u.y); if (canHit(u, e) && dV < fdV) { fdV = dV; foeV = e; } });
+      var vx0 = foeV && fdV < 800 ? foeV.x : u.x + Math.cos(u.face) * 300, vy0 = foeV && fdV < 800 ? foeV.y : u.y + Math.sin(u.face) * 300;
+      spawnVortex(u, vx0, vy0, true);
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" 🌀 大漩渦！", " 🌀 Great Whirlpool!");
+      beep(180, 0.8, "sine", 0.06, 60);
+      return;
+    }
+    if (u.cls === "windfire") {
+      // 🔥 火焰之路：往前吹出火焰龍捲風，一路上的敵人燒起來，地上留下一排火
+      var wa = target ? Math.atan2(target.y - u.y, target.x - u.x) : u.face;
+      for (var fz = 1; fz <= 7; fz++) {
+        var fzx = u.x + Math.cos(wa) * fz * 75, fzy = u.y + Math.sin(wa) * fz * 75;
+        if (fzx < 0 || fzx > WW || fzy < TOP || fzy > WH) break;
+        fireZones.push({ x: fzx, y: fzy, r: 62, t: 4.5, tick: 0.5, owner: u, team: u.team, dmg: Math.max(1, Math.round(5 * (u.pow || 1))), delay: fz * 0.07 });
+      }
+      bullets.push({ kind: "gust", crowd: true, hitSet: [], burn: true, big: true, owner: u, team: u.team, x: u.x, y: u.y, ox: u.x, oy: u.y, vx: Math.cos(wa) * 700, vy: Math.sin(wa) * 700, life: 0.8, mult: 2, fixed: Math.round(20 * (u.pow || 1)) });
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" 🔥 火焰之路！", " 🔥 Road of Flames!");
+      beep(120, 0.6, "sawtooth", 0.07, 400);
+      return;
+    }
+    if (u.cls === "chinese" || u.cls === "social") {
+      // 📖 課本砸下來／🌏 房子砸下來：先在最近的敵人腳下畫紅圈，1 秒後從天上砸下來
+      var foe4 = null, fd4 = Infinity;
+      enemies.forEach(function (e) { var d6 = Math.hypot(e.x - u.x, e.y - u.y); if (canHit(u, e) && d6 < fd4) { fd4 = d6; foe4 = e; } });
+      if (!foe4 || fd4 > 800) { u.ult++; return; }
+      var isHouse = u.cls === "social";
+      dropFx.push({ kind: isHouse ? "house" : "book", owner: u, team: u.team, x: foe4.x, y: foe4.y, t: 1, r: isHouse ? 120 : 105,
+                    dmg: Math.round((isHouse ? 50 : 45) * (u.pow || 1)), stun: isHouse ? 1 : 0.8 });
+      if (!botUlt) bigBanner.text = pname(u.player) + (isHouse ? L(" 🏠 房子砸下來！", " 🏠 House Drop!") : L(" 📖 課本砸下來！", " 📖 Textbook Drop!"));
+      beep(400, 0.5, "sine", 0.05, 100);
+      return;
+    }
+    if (u.cls === "math") {
+      // 📐 尺之斬：拿超大的尺往前砍，前面一大片的敵人都受傷
+      var ra = target ? Math.atan2(target.y - u.y, target.x - u.x) : u.face; u.face = ra;
+      rulerFx.push({ x: u.x, y: u.y, a: ra, life: 0.4, owner: u });
+      enemies.forEach(function (e) {
+        var dx7 = e.x - u.x, dy7 = e.y - u.y;
+        if (Math.hypot(dx7, dy7) > RULER_R + e.r || Math.abs(angleDiff(Math.atan2(dy7, dx7), ra)) > 1.2 || !canHit(u, e)) return;
+        hitUnit(e, u.x, u.y, 1, u, Math.round(35 * (u.pow || 1)));
+        e.kbx = (e.kbx || 0) + Math.cos(ra) * 300; e.kby = (e.kby || 0) + Math.sin(ra) * 300;
+        addSparks(e.x, e.y, "#ffe14d", 12);
+      });
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" 📐 尺之斬！", " 📐 Ruler Slash!");
+      beep(900, 0.2, "sawtooth", 0.05, 200);
+      return;
+    }
+    if (u.cls === "nature") {
+      // 🐙 大章魚：敵人旁邊冒出一灘水，大章魚從水裡跳出來撞他，再鑽回地面裡
+      var foe8 = null, fd8 = Infinity;
+      enemies.forEach(function (e) { var d8 = Math.hypot(e.x - u.x, e.y - u.y); if (canHit(u, e) && d8 < fd8) { fd8 = d8; foe8 = e; } });
+      if (!foe8 || fd8 > 800) { u.ult++; return; }
+      var pa = Math.atan2(foe8.y - u.y, foe8.x - u.x) + (Math.random() < 0.5 ? 1 : -1) * (0.9 + Math.random() * 0.6); // 水灘在敵人旁邊
+      var px = Math.max(80, Math.min(WW - 80, foe8.x - Math.cos(pa) * 230)), py = Math.max(TOP + 60, Math.min(WH - 40, foe8.y - Math.sin(pa) * 230));
+      octoFx.push({ owner: u, team: u.team, target: foe8, x: foe8.x, y: foe8.y, px: px, py: py, t: -OCTO_WARN, slammed: false,
+                    dmg: Math.round(OCTO_DMG * (u.pow || 1)) });
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" 🐙 大章魚！", " 🐙 Giant Octopus!");
+      beep(120, 0.6, "sawtooth", 0.05, 60);
+      return;
+    }
+    if (u.cls === "swordmage" && hasBio(u) && u.bioActive > 0) {
+      // ⚜️🧬 生化模式時放大招：變成「劍之幻影」
+      swordPhantom(u);
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" ⚜️🧬 劍之幻影！", " ⚜️🧬 Phantom Swords!");
+      return;
+    }
+    if (u.cls === "swordmage") {
+      // ⚜️ 萬劍圍城：10 把劍圍住最近的敵人，3 秒後合成其中一把砍下去
+      var foe3 = null, fd3 = Infinity;
+      enemies.forEach(function (e) { var d5 = Math.hypot(e.x - u.x, e.y - u.y); if (canHit(u, e) && !e.swordTrap && d5 < fd3) { fd3 = d5; foe3 = e; } });
+      if (!foe3 || fd3 > 700) { u.ult++; return; }
+      var ring = { owner: u, target: foe3, x: foe3.x, y: foe3.y, t: SWORD_RING_TIME, merge: 0, spin: 0,
+                   swords: [], key: Math.floor(Math.random() * SWORD_RING_N), guessed: false };
+      for (var sk = 0; sk < SWORD_RING_N; sk++) ring.swords.push({ a: sk / SWORD_RING_N * Math.PI * 2, alive: true, wrong: 0 });
+      swordRings.push(ring); foe3.swordTrap = ring; foe3.kbx = 0; foe3.kby = 0; foe3.charge = null;
+      addSparks(foe3.x, foe3.y, "#bfe6ff", 30);
+      if (foe3.player) floatTexts.push({ x: foe3.x, y: foe3.y - foe3.r - 70, text: L("⚔️ 被劍圍住了！猜猜看會合成哪一把？朝它攻擊！", "⚔️ Trapped! Guess which sword they'll merge into — attack it!"), life: 2.6, big: true });
+      if (!botUlt) { bigBanner.text = pname(u.player) + L(" ⚜️ 萬劍圍城！", " ⚜️ Sword Siege!"); }
+      [1568, 1760, 2093].forEach(function (f, k) { setTimeout(function () { beep(f, 0.12, "sine", 0.04); }, k * 70); });
       return;
     }
     if (u.cls === "bomber") {
@@ -4890,6 +5846,7 @@
     }
     // 🏰 堡壘只能從正面的樓梯上去、下來，其他三面都是牆
     if (forts.length) fortWalls(u);
+    if (plates.length) unitPlates(u); // 🟨🔷 板子會擋路
     // 不能走進障礙物裡面：被推到障礙物外面
     for (var i = 0; i < obstacles.length; i++) {
       var ob = obstacles[i], dx = u.x - ob.x, dy = u.y - ob.y, d = Math.sqrt(dx * dx + dy * dy), min = ob.r + u.r;
@@ -4948,6 +5905,168 @@
       obstacles = obstacles.filter(okS); bushes = bushes.filter(okS);
     }
     makeForts();
+    makeGadgets();
+  }
+  // ===== 🟨 彈射板、🔷 散射板、🤖 自動狙擊器 =====
+  var plates = [], PLATE_LEN = 150, PLATE_T = 9, SCATTER_N = 3, SCATTER_SPREAD = 0.35, SCATTER_R = 40; // 🔷 散射板是圓形的
+  var SNIPER_R = 30, SNIPER_RANGE = 300, SNIPER_CD = 1.6, SNIPER_SHOTS = 5, SNIPER_DMG = 6;
+  function makeGadgets() {
+    plates = [];
+    if (siegeMode) return; // 攻防模式不放
+    var nB = ffa ? 6 : 2, nS = ffa ? 6 : 2, nM = ffa ? 4 : 0; // 普通模式不放自動狙擊器
+    var free = function (x, y, rr) {
+      if (obstacles.some(function (o) { return Math.hypot(o.x - x, o.y - y) < o.r + rr + 40; })) return false;
+      if (plates.some(function (p2) { return Math.hypot(p2.x - x, p2.y - y) < PLATE_LEN * 0.7 + rr; })) return false;
+      if (forts.some(function (f) { return x > f.x - rr - 40 && x < f.x + f.w + rr + 40 && y > f.y - rr - 60 && y < f.y + f.h + rr + 80; })) return false;
+      return true;
+    };
+    var edge = ffa ? 120 : 230, place = function (kind, n) {
+      for (var k = 0, got = 0; k < 600 && got < n; k++) {
+        var x = edge + Math.random() * (WW - edge * 2), y = TOP + 90 + Math.random() * (WH - TOP - 180), rr = kind === "machine" ? SNIPER_R + 30 : PLATE_LEN / 2;
+        if (k < 300 && !free(x, y, rr)) continue;
+        if (k >= 300) { // 找不到空位：把旁邊的石頭搬走
+          if (plates.some(function (p2) { return Math.hypot(p2.x - x, p2.y - y) < PLATE_LEN * 0.7 + rr; }) || obstacles.some(function (o) { return o.machine && Math.hypot(o.x - x, o.y - y) < 140; })) continue;
+          if (forts.some(function (f) { return x > f.x - rr - 40 && x < f.x + f.w + rr + 40 && y > f.y - rr - 60 && y < f.y + f.h + rr + 80; })) continue;
+          obstacles = obstacles.filter(function (o) { return o.machine || Math.hypot(o.x - x, o.y - y) > o.r + rr + 30; });
+        }
+        if (kind === "machine") obstacles.push({ x: x, y: y, r: SNIPER_R, seed: 0, machine: true, cd: 1, a: Math.random() * 6, active: 0, shooter: { team: "neutral", x: x, y: y, machine: true, alive: true, r: SNIPER_R } });
+        else plates.push({ kind: kind, x: x, y: y, a: Math.random() * Math.PI, len: PLATE_LEN, r: SCATTER_R, spin: Math.random() * 6 });
+        got++;
+      }
+    };
+    place("machine", nM); place("bounce", nB); place("scatter", nS);
+  }
+  function plateLocal(p2, x, y) { var c = Math.cos(p2.a), s2 = Math.sin(p2.a), dx = x - p2.x, dy = y - p2.y; return { along: dx * c + dy * s2, across: -dx * s2 + dy * c }; }
+  // 子彈碰到板子：回傳 "gone"（子彈消失）或 null
+  function bulletPlates(b) {
+    for (var i = 0; i < plates.length; i++) {
+      var p2 = plates[i];
+      if (p2.kind === "scatter") { // 🔷 圓形散射板：子彈碰到就往「隨機」的方向散開
+        var dd = Math.hypot(b.x - p2.x, b.y - p2.y);
+        if (dd > SCATTER_R + 5) continue;
+        if (b.fromScatter) { // 散出來的子彈不會再散：直接從圓圈彈開
+          var ox = (b.x - p2.x) / (dd || 1), oy = (b.y - p2.y) / (dd || 1), vn2 = b.vx * ox + b.vy * oy;
+          if (vn2 < 0) { b.vx -= 2 * vn2 * ox; b.vy -= 2 * vn2 * oy; }
+          b.x = p2.x + ox * (SCATTER_R + 6); b.y = p2.y + oy * (SCATTER_R + 6);
+          continue;
+        }
+        var sp0 = Math.hypot(b.vx, b.vy);
+        for (var k0 = 0; k0 < SCATTER_N; k0++) {
+          var ra = Math.random() * Math.PI * 2, nb0 = Object.assign({}, b);
+          nb0.x = p2.x + Math.cos(ra) * (SCATTER_R + 8); nb0.y = p2.y + Math.sin(ra) * (SCATTER_R + 8);
+          nb0.vx = Math.cos(ra) * sp0; nb0.vy = Math.sin(ra) * sp0; nb0.fromScatter = true; nb0.homing = false; nb0.seek = null;
+          nb0.mult = (b.mult || 1) / SCATTER_N; if (b.fixed) nb0.fixed = Math.max(1, Math.round(b.fixed / SCATTER_N));
+          nb0.life = Math.max(0.4, b.life); nb0.scatterTag = true; if (b.hitSet) nb0.hitSet = b.hitSet.slice();
+          bullets.push(nb0);
+        }
+        addSparks(p2.x, p2.y, "#7fe3ff", 12); addSparks(p2.x, p2.y, "#c99aff", 8); p2.flash = 0.2;
+        if (b.owner && b.owner.player) beep(1760, 0.08, "triangle", 0.03, 2400);
+        return "gone";
+      }
+      var lc = plateLocal(p2, b.x, b.y);
+      if (Math.abs(lc.along) > p2.len / 2 + 4 || Math.abs(lc.across) > PLATE_T + 5) continue;
+      var nx = -Math.sin(p2.a), ny = Math.cos(p2.a), side = lc.across >= 0 ? 1 : -1, vn = b.vx * nx + b.vy * ny;
+      if (vn * side > 0) continue; // 已經在往外飛了
+      // 先反彈（兩種板子都會先把子彈彈回去）
+      b.vx -= 2 * vn * nx; b.vy -= 2 * vn * ny;
+      b.x = p2.x + Math.cos(p2.a) * lc.along + nx * side * (PLATE_T + 6); b.y = p2.y + Math.sin(p2.a) * lc.along + ny * side * (PLATE_T + 6);
+      b.plateHits = (b.plateHits || 0) + 1;
+      if (b.plateHits > 8) return "gone"; // 彈太多次就消失
+      if (p2.kind === "bounce" || b.fromScatter) {
+        addSparks(b.x, b.y, "#ffe14d", 6); p2.flash = 0.15;
+        if (b.owner && b.owner.player) beep(1320, 0.05, "square", 0.025, 1760);
+        return null;
+      }
+      // 🔷 散射：變成 3 發，傷害平均分給 3 發
+      var sp = Math.hypot(b.vx, b.vy), ba = Math.atan2(b.vy, b.vx);
+      for (var k = 0; k < SCATTER_N; k++) {
+        var a2 = ba + (k - (SCATTER_N - 1) / 2) * SCATTER_SPREAD, nb = Object.assign({}, b);
+        nb.vx = Math.cos(a2) * sp; nb.vy = Math.sin(a2) * sp; nb.fromScatter = true; nb.homing = false; nb.seek = null;
+        nb.mult = (b.mult || 1) / SCATTER_N; if (b.fixed) nb.fixed = Math.max(1, Math.round(b.fixed / SCATTER_N));
+        nb.life = Math.max(0.35, b.life); nb.scatterTag = true;
+        if (b.hitSet) nb.hitSet = b.hitSet.slice();
+        bullets.push(nb);
+      }
+      addSparks(b.x, b.y, "#7fe3ff", 10); addSparks(b.x, b.y, "#c99aff", 6); p2.flash = 0.2;
+      if (b.owner && b.owner.player) beep(1760, 0.08, "triangle", 0.03, 2400);
+      return "gone";
+    }
+    return null;
+  }
+  // 角色不能穿過板子
+  function unitPlates(u) {
+    plates.forEach(function (p2) {
+      if (p2.kind === "scatter") { var dx0 = u.x - p2.x, dy0 = u.y - p2.y, d0 = Math.hypot(dx0, dy0), m0 = SCATTER_R + u.r; if (d0 < m0) { if (d0 < 0.01) { dx0 = 1; d0 = 1; } u.x = p2.x + dx0 / d0 * m0; u.y = p2.y + dy0 / d0 * m0; } return; }
+      var lc = plateLocal(p2, u.x, u.y), hl = p2.len / 2;
+      var ca = Math.max(-hl, Math.min(hl, lc.along)), dx = lc.along - ca, dy = lc.across, d = Math.hypot(dx, dy), min = u.r + PLATE_T;
+      if (d >= min) return;
+      if (d < 0.01) { dy = 1; d = 1; }
+      var na = ca + dx / d * min, nc = dy / d * min, c = Math.cos(p2.a), s2 = Math.sin(p2.a);
+      u.x = p2.x + na * c - nc * s2; u.y = p2.y + na * s2 + nc * c;
+    });
+  }
+  // 🤖 自動狙擊器：有人靠近就轉過去散射
+  function updateSnipers(dt) {
+    plates.forEach(function (p2) { if (p2.flash > 0) p2.flash -= dt; });
+    obstacles.forEach(function (m) {
+      if (!m.machine) return;
+      if (m.cd > 0) m.cd -= dt;
+      var tg = null, bd = SNIPER_RANGE;
+      units.forEach(function (q) { if (!q.alive || q.hidden) return; var d = Math.hypot(q.x - m.x, q.y - m.y); if (d < bd) { bd = d; tg = q; } });
+      m.active = tg ? Math.min(1, m.active + dt * 4) : Math.max(0, m.active - dt * 2);
+      if (!tg) { m.a += dt * 0.8; return; }
+      var want = Math.atan2(tg.y - m.y, tg.x - m.x); m.a += Math.max(-6 * dt, Math.min(6 * dt, angleDiff(want, m.a)));
+      if (m.cd <= 0 && Math.abs(angleDiff(want, m.a)) < 0.3) {
+        m.cd = SNIPER_CD;
+        for (var k = 0; k < SNIPER_SHOTS; k++) {
+          var a2 = m.a + (k - (SNIPER_SHOTS - 1) / 2) * 0.16;
+          bullets.push({ kind: "sniperBot", owner: m.shooter, team: "neutral", x: m.x + Math.cos(a2) * (SNIPER_R + 12), y: m.y + Math.sin(a2) * (SNIPER_R + 12), ox: m.x, oy: m.y,
+            vx: Math.cos(a2) * 700, vy: Math.sin(a2) * 700, life: SNIPER_RANGE / 700 + 0.15, mult: 1, fixed: SNIPER_DMG });
+        }
+        addSparks(m.x + Math.cos(m.a) * 36, m.y + Math.sin(m.a) * 36, "#ff5a5a", 8);
+        beep(900, 0.08, "square", 0.025, 300);
+      }
+    });
+  }
+  function drawPlates(time) {
+    plates.forEach(function (p2) {
+      ctx.save(); ctx.translate(p2.x, p2.y); ctx.rotate(p2.a);
+      var hl = p2.len / 2;
+      if (p2.kind === "bounce") ctx.fillStyle = "rgba(0,0,0,0.3)", ctx.fillRect(-hl + 4, -PLATE_T + 6, p2.len, PLATE_T * 2); // 影子
+      if (p2.kind === "bounce") { // 🟨 黃黃的彈射板，邊邊有黑黃條紋
+        ctx.fillStyle = p2.flash > 0 ? "#fff6b0" : "#ffd34d"; ctx.strokeStyle = "#5a4a0a"; ctx.lineWidth = 2;
+        ctx.fillRect(-hl, -PLATE_T, p2.len, PLATE_T * 2); ctx.strokeRect(-hl, -PLATE_T, p2.len, PLATE_T * 2);
+        ctx.fillStyle = "#2a2a2a";
+        for (var k = -hl + 6; k < hl - 6; k += 16) { ctx.beginPath(); ctx.moveTo(k, -PLATE_T); ctx.lineTo(k + 8, -PLATE_T); ctx.lineTo(k + 2, PLATE_T); ctx.lineTo(k - 6, PLATE_T); ctx.closePath(); ctx.fill(); }
+        ctx.fillStyle = "#ffd34d"; ctx.fillRect(-hl + 2, -3, p2.len - 4, 6);
+      }
+      ctx.restore();
+      if (p2.kind === "scatter") { // 🔷 圓形散射板：會轉的彩虹水晶圓盤
+        ctx.save(); ctx.translate(p2.x, p2.y);
+        ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(5, 8, SCATTER_R, SCATTER_R * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.rotate((p2.spin || 0) + time * 0.8);
+        var cols = ["#ff6b6b", "#ffb347", "#ffd34d", "#7ee07e", "#4fc3ff", "#c99aff"];
+        for (var k3 = 0; k3 < 6; k3++) { ctx.fillStyle = cols[k3]; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, SCATTER_R, k3 / 6 * Math.PI * 2, (k3 + 1) / 6 * Math.PI * 2); ctx.closePath(); ctx.fill(); }
+        ctx.globalAlpha = 1; ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.beginPath(); ctx.arc(0, 0, SCATTER_R * 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = p2.flash > 0 ? "#ffffff" : "#bfe6ff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, SCATTER_R, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.beginPath(); for (var k4 = 0; k4 < 8; k4++) { var sa = k4 / 8 * Math.PI * 2, rr = k4 % 2 ? 6 : 14; ctx.lineTo(Math.cos(sa) * rr, Math.sin(sa) * rr); } ctx.closePath(); ctx.fill(); // 中間的星星
+        ctx.restore();
+      }
+    });
+  }
+  function drawSniperMachine(m, time) {
+    // 範圍：有人靠近時亮紅色
+    if (m.active > 0) { ctx.save(); ctx.globalAlpha = 0.5 * m.active; ctx.strokeStyle = "#ff3b3b"; ctx.lineWidth = 2; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(m.x, m.y, SNIPER_RANGE, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+    ctx.save(); ctx.translate(m.x, m.y);
+    ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(4, 10, SNIPER_R + 4, SNIPER_R * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#5c6270"; ctx.strokeStyle = "#1a1d24"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, SNIPER_R, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); // 底座
+    ctx.fillStyle = "#3a3f4a"; for (var k = 0; k < 8; k++) { var ra = k / 8 * Math.PI * 2; ctx.beginPath(); ctx.arc(Math.cos(ra) * (SNIPER_R - 6), Math.sin(ra) * (SNIPER_R - 6), 3, 0, Math.PI * 2); ctx.fill(); } // 螺絲
+    ctx.rotate(m.a);
+    ctx.fillStyle = "#2a2d35"; [-9, 0, 9].forEach(function (oy) { ctx.fillRect(4, oy - 3, 38, 6); ctx.strokeRect(4, oy - 3, 38, 6); }); // 三根槍管
+    ctx.fillStyle = "#8a909e"; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); // 頭
+    ctx.shadowColor = "#ff2a2a"; ctx.shadowBlur = 10 + 10 * m.active; ctx.fillStyle = m.active > 0.3 ? "#ff3b3b" : "#ff9a9a";
+    ctx.beginPath(); ctx.arc(8, 0, 6, 0, Math.PI * 2); ctx.fill(); // 紅色的眼睛（看到人會變亮）
+    ctx.restore();
   }
   // ===== 🏰 堡壘：可以走上去、走下來的高台。站在上面攻擊 +20%、被下面的人打 -20% =====
   var forts = [], FORT_W = 210, FORT_H = 150, FORT_ATK = 1.2, FORT_HP = 500, CLIMB_TIME = 0.35; // 堡壘 500 滴血
@@ -5265,6 +6384,13 @@
         ctx.globalAlpha = 1;
         return;
       }
+      if (ob.machine) { drawSniperMachine(ob, time); return; } // 🤖 自動狙擊器
+      if (ob.house) { // 🏠 社會型砸下來的房子（快消失時會閃）
+        ctx.globalAlpha = ob.temp < 1 ? 0.4 + 0.6 * Math.abs(Math.sin(time * 12)) : 1;
+        drawHouse(ctx, ob.x, ob.y + ob.r * 0.6, ob.r * 1.9);
+        ctx.globalAlpha = 1;
+        return;
+      }
       if (ob.brick) {
         // 炸彈客的磚牆（快消失時會閃）
         ctx.globalAlpha = ob.temp < 1 ? 0.4 + 0.6 * Math.abs(Math.sin(time * 12)) : 1;
@@ -5436,7 +6562,19 @@
         if (u.bioActive <= 0) { u.bioActive = 0; endTankBio(u); if (u.realm) closeRealm(); floatTexts.push({ x: u.x, y: u.y - u.r - 60, text: L("🧬 生化結束", "🧬 Bio over"), life: 1, heal: true }); }
       }
       var ultKey = keys.KeyE || keys.KeyO;
-      if (((ultKey && !u.ultHeld) || pendingUlt[u.player]) && u.ult > 0 && !u.guard) useUltimate(u, target); // 防禦時不能放大招
+      if (u.cls === "sniper" && !u.manning) {
+        // 🎯 狙擊手的大招也能狙擊：按一下＝自動瞄準；長按大招鍵＝準心模式（WASD 移動準心），放開就往準心射連珠箭
+        if (pendingUlt[u.player] && u.ult > 0 && !u.guard) useUltimate(u, target); // 觸控的大招按鈕：點一下就放
+        if (ultKey && u.ult > 0 && !u.guard) {
+          u.ultHold = (u.ultHold || 0) + dt;
+          if (u.ultHold >= SCOPE_HOLD && !u.scope) { var st2 = target ? { x: target.x, y: target.y } : { x: u.x + Math.cos(u.face) * 400, y: u.y + Math.sin(u.face) * 400 }; u.scope = { x: st2.x, y: st2.y, ult: true }; beep(500, 0.1, "sine", 0.04, 1000); }
+        }
+        if (!ultKey && u.ultHeld) {
+          if (u.scope && u.scope.ult) { if (u.ult > 0 && !u.guard) useUltimate(u, { x: u.scope.x, y: u.scope.y, r: 0 }); u.scope = null; }
+          else if ((u.ultHold || 0) < SCOPE_HOLD && u.ult > 0 && !u.guard) useUltimate(u, target);
+          u.ultHold = 0;
+        }
+      } else if (((ultKey && !u.ultHeld) || pendingUlt[u.player]) && u.ult > 0 && !u.guard) useUltimate(u, target); // 防禦時不能放大招
       pendingUlt[u.player] = false;
       u.ultHeld = !!ultKey; // 按一下只放一次
       var mx = (right ? 1 : 0) - (left ? 1 : 0), my = (down ? 1 : 0) - (up ? 1 : 0);
@@ -5452,10 +6590,57 @@
       u.mountHeld = !!keys.KeyF; pendingMount = false;
       var spd = u.guard ? 0 : PLAYER_SPEED * (UC.speed || 1) * (u.bioActive > 0 ? BIO_SPEED : 1) * (u.climbT > 0 ? 0.5 : 1) * (u.riding && u.mount ? MOUNTS[u.mount].speed : 1) * updateHorseDash(u, dt) * (u.slowT > 0 ? 0.5 : 1);
       if (u.slowT > 0) u.slowT -= dt; // ❄️ 被冰霜 BOSS 打到：變慢 // 防禦時不能移動；坦克比較慢；生化模式跑快一點
+      // 📱 觸控拖移攻擊鍵瞄準：放開就往那個方向打（狙擊手：拖越遠，準心越遠）
+      var aimDist = function (k) { var R = CLASSES[u.cls].range, thrown = u.cls === "alchemist" || u.cls === "bomber" || u.cls === "nature" || u.cls === "sniper"; return thrown ? 80 + k * (Math.min(R, 1000) - 80) : R; };
+      if (touchAim && !u.manning) {
+        u.face = touchAim.a; u.aimLine = { a: touchAim.a, d: aimDist(touchAim.k) };
+        if (u.cls === "sniper") { u.scope = { x: u.x + Math.cos(touchAim.a) * u.aimLine.d, y: u.y + Math.sin(touchAim.a) * u.aimLine.d }; u.fireHeldS = false; u.fireHold = 0; mx = 0; my = 0; }
+      } else u.aimLine = null;
+      if (pendingAimFire) {
+        var pa = pendingAimFire; pendingAimFire = null;
+        if (!u.guard && u.cd <= 0 && u.ammo > 0 && !u.manning) {
+          var ad = aimDist(pa.k), apt = u.cls === "sniper" && u.scope ? { x: u.scope.x, y: u.scope.y, r: 0 } : { x: u.x + Math.cos(pa.a) * ad, y: u.y + Math.sin(pa.a) * ad, r: 0 };
+          u.face = pa.a; attack(u, apt, 0); u.cd = CLASSES[u.cls].cd; u.ammo--;
+        }
+        if (u.cls === "sniper") { u.scope = null; u.fireHeldS = false; u.fireHold = 0; }
+      }
+      // 🎯 狙擊手：按一下＝自動瞄準射擊；長按攻擊鍵＝進入狙擊模式，用方向鍵移動準心，放開才射
+      var shootNow = fire;
+      if (u.cls === "sniper" && !u.manning) {
+        shootNow = false;
+        if (fire && !u.guard) {
+          u.fireHold = (u.fireHold || 0) + dt;
+          if (!u.scope && u.fireHold >= SCOPE_HOLD && u.ammo > 0) { // 進入狙擊模式：準心從要打的人身上開始
+            var st1 = target ? { x: target.x, y: target.y } : { x: u.x + Math.cos(u.face) * 400, y: u.y + Math.sin(u.face) * 400 };
+            u.scope = { x: st1.x, y: st1.y }; beep(600, 0.08, "sine", 0.03, 900);
+          }
+        }
+        if (u.scope && !touchAim) { // 狙擊中：W A S D 移動準心，上下左右（方向鍵）移動自己
+          var wx = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), wy = (keys.KeyS ? 1 : 0) - (keys.KeyW ? 1 : 0);
+          if (wx && wy) { wx *= 0.7071; wy *= 0.7071; }
+          u.scope.x += wx * SCOPE_SPEED * dt; u.scope.y += wy * SCOPE_SPEED * dt;
+          var sdx = u.scope.x - u.x, sdy = u.scope.y - u.y, sdd = Math.hypot(sdx, sdy), smax = CLASSES.sniper.range;
+          if (sdd > smax) { u.scope.x = u.x + sdx / sdd * smax; u.scope.y = u.y + sdy / sdd * smax; }
+          u.scope.x = Math.max(10, Math.min(WW - 10, u.scope.x)); u.scope.y = Math.max(TOP + 10, Math.min(WH - 10, u.scope.y));
+          if (sdd > 1) u.face = Math.atan2(sdy, sdx);
+          mx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); my = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
+          if (mx && my) { mx *= 0.7071; my *= 0.7071; }
+          var keepFace = u.face; u.keepFace = keepFace; // 移動的時候還是面向準心
+        }
+        if (!fire && u.fireHeldS) { // 放開攻擊鍵
+          if (u.scope && !u.scope.ult) {
+            if (u.cd <= 0 && u.ammo > 0) { attack(u, { x: u.scope.x, y: u.scope.y, r: 0 }, 0); u.cd = CLASSES.sniper.cd; u.ammo--; } // 沒有偏差：瞄哪裡就打哪裡
+            u.scope = null;
+          } else if ((u.fireHold || 0) < SCOPE_HOLD) shootNow = true; // 短按：跟以前一樣自動瞄準
+          u.fireHold = 0;
+        }
+        if (u.guard) u.scope = null;
+        u.fireHeldS = fire;
+      }
       u.x += mx * spd * dt; u.y += my * spd * dt;
-      if (mx || my) u.face = Math.atan2(my, mx);
+      if ((mx || my) && !u.scope) u.face = Math.atan2(my, mx);
       // 隨時都可以攻擊（防禦時也可以）；看不到敵人就往自己面向的方向打
-      if (fire && !u.guard && u.cd <= 0 && u.ammo > 0 && !u.manning) { // 防禦時不能攻擊；沒子彈也不行；在操作炮台時攻擊鍵是開炮
+      if (shootNow && !u.guard && u.cd <= 0 && u.ammo > 0 && !u.manning) { // 防禦時不能攻擊；沒子彈也不行；在操作炮台時攻擊鍵是開炮
         var aimT = target;
         if (doors.length) {
           var nd = nearestDoor(u, 600);
@@ -5466,6 +6651,7 @@
           var st0 = siegeStructFor(u);
           if (st0 && (!target || Math.hypot(st0.x - u.x, st0.y - u.y) < Math.hypot(target.x - u.x, target.y - u.y))) aimT = st0;
         }
+        if (u.swordTrap) aimT = null; // ⚔️ 被劍圍住：往你面向的那把劍攻擊（用方向鍵轉向）
         var aim = aimT || { x: u.x + Math.cos(u.face) * 300, y: u.y + Math.sin(u.face) * 300, r: 0 };
         attack(u, aim, 0.04); u.cd = CLASSES[u.cls].cd; u.ammo--;
       }
@@ -5494,7 +6680,7 @@
           vy += by / bd * 1.3 + (bx / bd) * u.strafe * 1.2;
         }
       }
-      var clear = u.cls === "alchemist" || u.cls === "bomber" || u.cls === "mage" || u.cls === "earth" || !blocked(u.x, u.y, target.x, target.y);
+      var clear = u.cls === "alchemist" || u.cls === "bomber" || u.cls === "mage" || u.cls === "earth" || u.cls === "nature" || u.cls === "social" || u.cls === "windfire" || !blocked(u.x, u.y, target.x, target.y);
       if (siegeMode && wallUp() && !target.isStruct && u.cls !== "bomber" && (u.x - siege.wallX) * (target.x - siege.wallX) < 0) clear = false; // 隔著城牆打不到
       if (!clear) { vx += -ny * u.strafe; vy += nx * u.strafe; } // 被擋住就往旁邊走，找射擊的位置
       var vl = Math.sqrt(vx * vx + vy * vy);
@@ -5513,7 +6699,7 @@
       var sh = target.move && target.shoot;
       if (sh && !u.guard && u.cd <= 0 && u.ammo > 0) { // 📐 照陣型：站好位置，順便打附近的敵人
         var sd = Math.hypot(sh.x - u.x, sh.y - u.y);
-        var sClear = sh.isStruct || u.cls === "alchemist" || u.cls === "bomber" || u.cls === "mage" || u.cls === "earth" || !blocked(u.x, u.y, sh.x, sh.y);
+        var sClear = sh.isStruct || u.cls === "alchemist" || u.cls === "bomber" || u.cls === "mage" || u.cls === "earth" || u.cls === "nature" || u.cls === "social" || !blocked(u.x, u.y, sh.x, sh.y);
         if (sClear && sd < CLASSES[u.cls].range + (sh.r || 0)) {
           if (d < 30) u.face = Math.atan2(sh.y - u.y, sh.x - u.x);
           attack(u, sh, u.cls === "sniper" ? 0.05 : 0.14); u.ammo--;
@@ -5570,9 +6756,24 @@
             var bsp = Math.hypot(b.vx, b.vy), ba = Math.atan2(b.vy, b.vx);
             b.x = b.owner.x + Math.cos(ba) * b.owner.r; b.y = b.owner.y + Math.sin(ba) * b.owner.r;
             b.ox = b.owner.x; b.oy = b.owner.y;
-            if (b.owner.player) beep(1200, 0.04, "square", 0.025, 600);
+            if (b.kind === "fsword") { // 從飄著的地方飛出去，飛向當初瞄準的方向（不會偏掉）
+              var hp3 = fswordHover(b); b.x = hp3.x; b.y = hp3.y;
+              var tx3 = b.owner.x + Math.cos(ba) * CLASSES.swordmage.range, ty3 = b.owner.y + Math.sin(ba) * CLASSES.swordmage.range;
+              var na = Math.atan2(ty3 - b.y, tx3 - b.x); b.vx = Math.cos(na) * bsp; b.vy = Math.sin(na) * bsp;
+              b.life = Math.hypot(tx3 - b.x, ty3 - b.y) / bsp;
+            }
+            if (b.kind === "fsword") { if (b.owner.player) beep(2093, 0.1, "sine", 0.04, 1046); } // ⚜️ 飛劍射出去
+            else if (b.owner.player) beep(1200, 0.04, "square", 0.025, 600);
           } else if (b.delay <= 0) { b.life = 0; }
           if (b.delay > 0) continue;
+        }
+        if (b.kind === "fsword") { // ⚜️ 飛劍會「微微」轉向最近的敵人
+          var ft = null, fdd = 220;
+          units.forEach(function (e) { if (!e.alive || e.team === b.team || e.hidden) return; var dd2 = Math.hypot(e.x - b.x, e.y - b.y); if (dd2 < fdd) { fdd = dd2; ft = e; } });
+          if (ft) {
+            var fc = Math.atan2(b.vy, b.vx), fsp = Math.hypot(b.vx, b.vy), fturn = Math.max(-FSWORD_HOME * dt, Math.min(FSWORD_HOME * dt, angleDiff(Math.atan2(ft.y - b.y, ft.x - b.x), fc)));
+            b.vx = Math.cos(fc + fturn) * fsp; b.vy = Math.sin(fc + fturn) * fsp;
+          }
         }
         if (b.homing) {
           // 追蹤彈：慢慢轉向最近的敵人
@@ -5617,7 +6818,8 @@
             if ((b.owner === ob3.target && !inside) || (b.owner !== ob3.target && inside)) { gone = true; addSparks(b.x, b.y, "#c9a0ff", 4); break; } // 🔮 寶珠的牆擋住
           }
         }
-        if (!gone && b.kind !== "potion" && b.kind !== "bomb" && !(b.kind === "magic" && (b.ult || b.pierce))) { // 藥瓶、炸彈、會穿牆的魔法光球會飛過石頭，箭和子彈會被擋住
+        if (!gone && plates.length && b.kind !== "potion" && b.kind !== "bomb" && b.kind !== "seed" && b.kind !== "crowd" && !b.overWall && bulletPlates(b) === "gone") gone = true; // 🟨 彈射板、🔷 散射板
+        if (!gone && b.kind !== "potion" && b.kind !== "bomb" && b.kind !== "seed" && b.kind !== "crowd" && b.kind !== "gust" && !(b.kind === "magic" && (b.ult || b.pierce))) { // 藥瓶、炸彈、會穿牆的魔法光球會飛過石頭，箭和子彈會被擋住
           for (var oj = 0; oj < obstacles.length; oj++) {
             var obb = obstacles[oj];
             var odx = b.x - obb.x, ody = b.y - obb.y;
@@ -5637,14 +6839,18 @@
           }
         }
         if (gone && b.kind === "potion" && state === "battle") explodePotion(b);
+        if (gone && b.kind === "seed" && state === "battle") sproutTree(b);
+        if (gone && b.kind === "water" && state === "battle" && !b.vortexDone) { b.vortexDone = true; spawnVortex(b.owner, b.x, b.y, false); } // 🌀 水球變成小漩渦
         if (gone && b.kind === "bomb" && state === "battle") explodeBomb(b);
-        if (!gone && state === "battle" && b.kind !== "bomb") {
+        if (!gone && state === "battle" && b.kind !== "bomb" && b.kind !== "seed") {
           for (var j = 0; j < units.length; j++) {
             var u = units[j];
             if (!u.alive || u.team === b.team || !canHit(b.owner, u)) continue; // 子彈打不到另一個世界的人
+            if (b.crowd && b.hitSet.indexOf(u) >= 0) continue; // 🌏 人潮：每個人只會被撞一次
             if (b.seek && u !== b.seek) continue; // 🔮 魔法追蹤光球：只打它在追的那個人
             var dx = u.x - b.x, dy = u.y - b.y;
-            if (dx * dx + dy * dy < (u.r + 7) * (u.r + 7)) {
+            var hitR = b.kind === "fsword" ? FSWORD_W : (b.kind === "crowd" ? 42 : (b.kind === "gust" ? 36 : (b.kind === "glyph" || b.kind === "math" || b.kind === "water" ? 12 : 7))); // ⚜️ 飛劍比較粗；🌏 人潮、🔥 風很寬
+            if (dx * dx + dy * dy < (u.r + hitR) * (u.r + hitR)) {
               gone = true;
               if (b.kind === "potion") { explodePotion(b); break; }
               addSparks(b.x, b.y, b.team === "angel" ? "#fff6a0" : "#ff7a3a", 6);
@@ -5652,6 +6858,7 @@
               // 戰士的箭：貼臉射（離戰士很近）傷害變兩倍
               if (b.close && Math.hypot(b.x - b.ox, b.y - b.oy) < ARROW_CLOSE) fx = ARROW_CLOSE_DMG;
               var bm = b.mult;
+              if (b.kind === "math") fx = mathDamage(b.owner, u); // 📐 數學型：連續打同一個人越來越痛
               if (b.kind === "snipe") {
                 // 狙擊手：越遠傷害越高（很近只有一半，900 遠以上變 2 倍）
                 var far = Math.hypot(b.x - b.ox, b.y - b.oy);
@@ -5660,6 +6867,11 @@
                 if (ff >= 1.5) floatTexts.push({ x: u.x, y: u.y - u.r - 52, text: L("🎯 遠距離！", "🎯 Long shot!"), life: 0.8, coin: true });
               }
               hitUnit(u, b.x - b.vx, b.y - b.vy, bm, b.owner, fx);
+              if (b.kind === "fsword") { // ⚜️ 飛劍打中：把人往後擊退一點點
+                var ha = Math.atan2(b.vy, b.vx);
+                u.kbx = (u.kbx || 0) + Math.cos(ha) * FSWORD_PUSH; u.kby = (u.kby || 0) + Math.sin(ha) * FSWORD_PUSH;
+                beep(1760, 0.08, "triangle", 0.04, 880);
+              }
               if (b.kind === "cannon") {
                 // 💥 炮彈打到人：爆炸！
                 slashes.push({ x: b.x, y: b.y, blast: true, life: 0.45, team: b.team, r: 75 });
@@ -5669,6 +6881,13 @@
                 beep(55, 0.45, "sawtooth", 0.07, 25);
               }
               if (b.bio && !b.homing && u.alive) { u.poison = POISON_TIME; u.poisonTick = 1; u.poisonOwner = b.owner; } // 戰士的生化箭有毒
+              if (b.burn && u.alive) setBurn(u, b.owner); // 🔥 風火型：燒起來
+              if (b.kind === "water" && !b.vortexDone) { b.vortexDone = true; spawnVortex(b.owner, b.x, b.y, false); } // 🌀 水球打到人：變成小漩渦
+              if (b.crowd) { // 🌏 人潮撞到人：擠開一點，繼續往前衝
+                b.hitSet.push(u); gone = false;
+                var ca = Math.atan2(b.vy, b.vx); u.kbx = (u.kbx || 0) + Math.cos(ca) * 260; u.kby = (u.kby || 0) + Math.sin(ca) * 260;
+                continue;
+              }
               break;
             }
           }
@@ -5680,7 +6899,7 @@
           if (obstacles[ti].temp !== undefined) { obstacles[ti].temp -= dt; if (obstacles[ti].temp <= 0) { addSparks(obstacles[ti].x, obstacles[ti].y, "#d9824a", 6); obstacles.splice(ti, 1); } }
         }
       }
-      if (state === "battle") { updateForts(dt); updateOrbs(dt); updateClouds(dt); updateBurn(dt); updatePoison(dt); updateRegen(dt); updateToxic(dt); }
+      if (state === "battle") { updateForts(dt); updateOrbs(dt); updateClouds(dt); updateBurn(dt); updateSwordRings(dt); updatePhantoms(dt); updateDropFx(dt); updateSnipers(dt); updateVortex(dt); updateFireWaves(dt); updatePoison(dt); updateRegen(dt); updateToxic(dt); }
       if (screenFlash > 0) screenFlash -= dt;
       if (bigBanner) { bigBanner.life -= dt; if (bigBanner.life <= 0) bigBanner = null; }
       for (var si = slashes.length - 1; si >= 0; si--) {
@@ -6128,7 +7347,63 @@
   }
 
   function drawBullet(b) {
+    if (b.delay > 0 && b.kind === "fsword" && b.owner && b.owner.alive) {
+      // ⚜️ 準備發射：五把粗劍一把一把出現，飄在劍術師身後
+      if (b.delay0 - b.delay < b.appearAt) return; // 還沒輪到這一把出現
+      var hp4 = fswordHover(b);
+      drawFlySword(ctx, hp4.x, hp4.y, b.fa, 44, 0, 2.3);
+      return;
+    }
     if (b.delay > 0) return; // 還沒射出去的箭不畫
+    if (b.kind === "fsword") { drawFlySword(ctx, b.x, b.y, Math.atan2(b.vy, b.vx), 52, 0, 2.5); return; } // ⚜️ 飛出去：一把粗粗的劍
+    if (b.kind === "water") { // 🌀 水球
+      var wg = ctx.createRadialGradient(b.x - 4, b.y - 4, 2, b.x, b.y, 14); wg.addColorStop(0, "#ffffff"); wg.addColorStop(0.4, "#7fd8ff"); wg.addColorStop(1, "#1f6fbf");
+      ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(b.x, b.y, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(127,216,255,0.5)"; ctx.beginPath(); ctx.arc(b.x - b.vx * 0.03, b.y - b.vy * 0.03, 8, 0, Math.PI * 2); ctx.fill(); return;
+    }
+    if (b.kind === "gust") { // 🔥 著火的風：一道彎彎的白風，外面包著火焰
+      var ga = Math.atan2(b.vy, b.vx), gs = b.big ? 1.8 : 1, tt2 = performance.now() / 1000;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ga); ctx.scale(gs, gs);
+      ctx.fillStyle = "rgba(255,120,30,0.75)"; ctx.beginPath(); ctx.arc(-6, 0, 40, -1.2, 1.2); ctx.arc(-26, 0, 34, 1.05, -1.05, true); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.beginPath(); ctx.arc(-4, 0, 32, -1.1, 1.1); ctx.arc(-18, 0, 28, 0.95, -0.95, true); ctx.closePath(); ctx.fill();
+      for (var fk2 = 0; fk2 < 5; fk2++) { var fy3 = (fk2 - 2) * 14, fh3 = 10 + 6 * Math.sin(tt2 * 20 + fk2); ctx.fillStyle = fk2 % 2 ? "#ffd34d" : "#ff5a14"; ctx.beginPath(); ctx.moveTo(-30, fy3 - 4); ctx.quadraticCurveTo(-30 - fh3, fy3, -30, fy3 + 4); ctx.fill(); }
+      ctx.restore(); return;
+    }
+    if (b.kind === "glyph" || b.kind === "math") { // 📖 國字、📐 數學符號：白色方塊上寫字
+      var gs = b.kind === "glyph" ? 30 : 26;
+      ctx.save(); ctx.translate(b.x, b.y);
+      ctx.fillStyle = b.kind === "glyph" ? "#fff8e0" : "#e8f2ff"; ctx.strokeStyle = b.kind === "glyph" ? "#c23a30" : "#1f5fbf"; ctx.lineWidth = 3;
+      ctx.fillRect(-gs / 2, -gs / 2, gs, gs); ctx.strokeRect(-gs / 2, -gs / 2, gs, gs);
+      ctx.fillStyle = b.kind === "glyph" ? "#c23a30" : "#1f5fbf"; ctx.font = "bold " + (gs - 6) + "px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(b.text, 0, 1); ctx.restore(); return;
+    }
+    if (b.kind === "crowd") { // 🌏 人潮：一排小人往前跑
+      var ca2 = Math.atan2(b.vy, b.vx), px = -Math.sin(ca2), py = Math.cos(ca2), tt = performance.now() / 1000;
+      var cols2 = ["#ff6b6b", "#4fc3ff", "#ffd34d", "#7ee07e", "#c99aff", "#ff9a3c", "#ffffff"];
+      for (var k = 0; k < 7; k++) {
+        var off = (k - 3) * 12, back = (k % 2) * 10, hx = b.x + px * off - Math.cos(ca2) * back, hy = b.y + py * off - Math.sin(ca2) * back + Math.sin(tt * 20 + k) * 2;
+        ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.ellipse(hx, hy + 12, 6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cols2[(k + Math.floor(b.seed)) % 7]; ctx.fillRect(hx - 4, hy - 4, 8, 12);
+        ctx.fillStyle = "#ffd8b0"; ctx.beginPath(); ctx.arc(hx, hy - 8, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      return;
+    }
+    if (b.kind === "seed") { // 🌳 種子：拋物線飛過去
+      var tot = Math.hypot(b.tx - b.ox, b.ty - b.oy) || 1, done2 = Math.hypot(b.x - b.ox, b.y - b.oy) / tot, hgt = Math.sin(Math.min(1, done2) * Math.PI) * 60;
+      ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.ellipse(b.x, b.y, 6, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#8a5a2a"; ctx.beginPath(); ctx.ellipse(b.x, b.y - hgt, 7, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#5fd06a"; ctx.beginPath(); ctx.ellipse(b.x + 3, b.y - hgt - 9, 5, 3, -0.5, 0, Math.PI * 2); ctx.fill();
+      return;
+    }
+    if (b.kind === "fish") { // 🐟 魚
+      var fa7 = Math.atan2(b.vy, b.vx);
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(fa7);
+      ctx.fillStyle = b.color || "#ff9a3c"; ctx.strokeStyle = "#1a1020"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 14, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-22, -7); ctx.lineTo(-22, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1a1020"; ctx.beginPath(); ctx.arc(7, -2, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.restore(); return;
+    }
     if (b.kind === "bomb") {
       // 地上的紅色地標＋從天上掉下來的炸彈
       var prog = 1 - b.life / BOMB_FUSE;
@@ -6235,7 +7510,7 @@
   var HERO_SH = { x: 36, y: -308 }, HERO_ARM = 85, HERO_SWORD = 230;
   function heroHand(ang) { var ha = ang + 0.55; return { x: HERO_SH.x + Math.cos(ha) * HERO_ARM, y: HERO_SH.y + Math.sin(ha) * HERO_ARM }; }
   function heroTip(ang) { var h = heroHand(ang); return { x: h.x + Math.cos(ang) * HERO_SWORD, y: h.y + Math.sin(ang) * HERO_SWORD }; }
-  function drawHero(c, team, x, gy, s, t, ang) {
+  function drawHero(c, team, x, gy, s, t, ang, expr) {
     var ang0 = team === "angel";
     var P = ang0 ? { skin: "#f3d2b8", skinS: "#c98f6e", hair: "#f6d47c", hairS: "#b8872c", arm: "#f4f6fa", armS: "#9aa6b6", trim: "#d9a91f", cape: "#2f63c9", capeS: "#1c3c82", boot: "#7a5a32", eye: "#3a8fe0" }
                   : { skin: "#e6d3da", skinS: "#a88595", hair: "#16101c", hairS: "#000000", arm: "#3a3440", armS: "#0e0b12", trim: "#c4132e", cape: "#1a0f16", capeS: "#5e0a18", boot: "#111111", eye: "#ff2a2a" };
@@ -6356,20 +7631,48 @@
     var fg2 = c.createLinearGradient(28, 0, -18, 0); fg2.addColorStop(0, P.skin); fg2.addColorStop(1, P.skinS);
     c.fillStyle = fg2; c.fill(); c.strokeStyle = OL; c.lineWidth = 2; c.stroke();
     c.beginPath(); c.ellipse(-12, -375, 5, 8, 0, 0, Math.PI * 2); c.fillStyle = P.skinS; c.fill(); c.stroke(); // 耳朵
-    // 眼睛、眉毛、鼻子、嘴巴
+    // 眼睛、眉毛、鼻子、嘴巴（expr：表情）
+    expr = expr || "focus";
+    var browC = ang0 ? "#8a6a2a" : "#000";
     c.save();
     if (!ang0) { c.shadowColor = "#ff2a2a"; c.shadowBlur = 10; }
-    [[8, -380, 5], [21, -380, 4]].forEach(function (e) {
-      c.beginPath(); c.ellipse(e[0], e[1], e[2], 2.6, 0, 0, Math.PI * 2); c.fillStyle = ang0 ? "#ffffff" : "#ffd0d0"; c.fill();
-      c.beginPath(); c.arc(e[0] + 1, e[1], 2.2, 0, Math.PI * 2); c.fillStyle = P.eye; c.fill();
-    });
+    if (expr === "hurt") { // 痛得眼睛閉緊（> <）
+      c.strokeStyle = "#2a1a1a"; c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(4, -383); c.lineTo(11, -380); c.lineTo(4, -377); c.moveTo(25, -383); c.lineTo(18, -380); c.lineTo(25, -377); c.stroke();
+    } else if (expr === "happy") { // 笑到眼睛瞇起來（^ ^）
+      c.strokeStyle = "#2a1a1a"; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(8, -378, 4.5, Math.PI * 1.1, Math.PI * 1.9); c.moveTo(25, -378); c.arc(21, -378, 4, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+    } else {
+      var big = expr === "surprised" ? 1.8 : (expr === "shout" ? 1.25 : 1);
+      [[8, -380, 5], [21, -380, 4]].forEach(function (e) {
+        c.beginPath(); c.ellipse(e[0], e[1], e[2] * (big > 1.5 ? 0.9 : 1), 2.6 * big, 0, 0, Math.PI * 2); c.fillStyle = ang0 ? "#ffffff" : "#ffd0d0"; c.fill();
+        c.beginPath(); c.arc(e[0] + 1, e[1], big > 1.5 ? 1.6 : 2.2, 0, Math.PI * 2); c.fillStyle = P.eye; c.fill();
+      });
+    }
     c.restore();
-    c.strokeStyle = ang0 ? "#8a6a2a" : "#000"; c.lineWidth = 2.5;
-    c.beginPath(); c.moveTo(2, -390); c.lineTo(13, ang0 ? -387 : -385); c.moveTo(17, ang0 ? -387 : -385); c.lineTo(25, -390); c.stroke(); // 眉毛（皺起來很專心）
+    c.strokeStyle = browC; c.lineWidth = 2.5; c.beginPath();
+    if (expr === "angry" || expr === "shout") { c.moveTo(1, -393); c.lineTo(13, -385); c.moveTo(17, -385); c.lineTo(27, -393); }          // 生氣：眉毛往中間壓下來
+    else if (expr === "surprised") { c.moveTo(2, -393); c.quadraticCurveTo(8, -399, 14, -394); c.moveTo(17, -394); c.quadraticCurveTo(22, -399, 27, -393); } // 嚇一跳：眉毛抬高
+    else if (expr === "hurt") { c.moveTo(2, -386); c.lineTo(13, -392); c.moveTo(17, -392); c.lineTo(27, -386); }                          // 痛：眉毛八字
+    else if (expr === "smirk" || expr === "evil") { c.moveTo(2, -389); c.lineTo(13, -386); c.moveTo(17, -388); c.quadraticCurveTo(22, -396, 27, -393); } // 壞笑：一邊眉毛挑高
+    else if (expr === "happy") { c.moveTo(2, -391); c.quadraticCurveTo(8, -395, 14, -391); c.moveTo(17, -391); c.quadraticCurveTo(22, -395, 27, -391); }
+    else { c.moveTo(2, -390); c.lineTo(13, ang0 ? -387 : -385); c.moveTo(17, ang0 ? -387 : -385); c.lineTo(25, -390); }                   // 專心
+    c.stroke();
     c.strokeStyle = P.skinS; c.lineWidth = 1.8;
     c.beginPath(); c.moveTo(22, -378); c.lineTo(29, -368); c.lineTo(23, -366); c.stroke();  // 鼻子
     c.strokeStyle = "#7a3a3a"; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(12, -356); c.lineTo(22, ang0 ? -357 : -355); c.stroke();      // 嘴巴（咬緊牙）
+    if (expr === "shout") { // 大叫：嘴巴張大
+      c.beginPath(); c.ellipse(17, -354, 7, 6, 0, 0, Math.PI * 2); c.fillStyle = "#3a0a0a"; c.fill(); c.stroke();
+      c.fillStyle = "#ff6b7a"; c.beginPath(); c.ellipse(17, -351, 4, 2.5, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#fff"; c.fillRect(12, -359, 10, 2.5);
+    } else if (expr === "surprised") { c.beginPath(); c.ellipse(17, -354, 3.5, 4.5, 0, 0, Math.PI * 2); c.fillStyle = "#3a0a0a"; c.fill(); c.stroke(); } // 嘴巴「喔！」
+    else if (expr === "hurt") { c.beginPath(); c.moveTo(11, -355); c.lineTo(14, -358); c.lineTo(17, -354); c.lineTo(20, -358); c.lineTo(23, -355); c.stroke(); } // 痛得歪嘴
+    else if (expr === "happy") { c.beginPath(); c.moveTo(11, -358); c.quadraticCurveTo(17, -350, 24, -359); c.stroke(); }                       // 笑
+    else if (expr === "smirk" || expr === "evil") { // 壞笑，露出尖牙
+      c.beginPath(); c.moveTo(10, -357); c.quadraticCurveTo(18, -352, 25, -361); c.stroke();
+      c.fillStyle = "#fff"; c.beginPath(); c.moveTo(19, -355); c.lineTo(21, -350); c.lineTo(23, -357); c.closePath(); c.fill();
+    } else if (expr === "angry") { c.beginPath(); c.rect(11, -358, 12, 4); c.fillStyle = "#fff"; c.fill(); c.stroke(); c.beginPath(); c.moveTo(15, -358); c.lineTo(15, -354); c.moveTo(19, -358); c.lineTo(19, -354); c.stroke(); } // 咬牙切齒
+    else { c.beginPath(); c.moveTo(12, -356); c.lineTo(22, ang0 ? -357 : -355); c.stroke(); } // 嘴巴（咬緊牙）
     // 頭髮
     c.beginPath();
     if (ang0) { // 往後飄的金色長髮
@@ -6846,8 +8149,440 @@
     // 撞到的那一下：畫面閃白光
     if (intro.flash > 0) { ctx.fillStyle = "rgba(255,255,255," + intro.flash + ")"; ctx.fillRect(0, 0, W, H); intro.flash -= dt * 2.5; }
   }
+  // ===== 🎬 榮耀結局影片 =====
+  var ending = null, ENDING_LEN = 23;
+  function startEnding(team) {
+    var shown = ["langScreen", "loginScreen", "pwScreen", "drawScreen", "menuScreen", "endScreen", "pauseScreen", "panelScreen", "boostScreen"].filter(function (id) { return $(id).classList.contains("show"); });
+    ending = { team: team, t0: performance.now() / 1000, shown: shown, sparks: [], hit: false };
+    shown.forEach(function (id) { $(id).classList.remove("show"); });
+    $("topLeft").style.visibility = "hidden";
+    $("toast").style.visibility = "hidden"; // 播影片的時候不要讓提示擋住字幕
+    var notes = team === "angel" ? [392, 494, 587, 784] : [220, 208, 196, 147];
+    notes.forEach(function (f, k) { setTimeout(function () { beep(f, 0.5, team === "angel" ? "triangle" : "sawtooth", 0.05); }, k * 300); });
+  }
+  function endEnding() {
+    if (!ending) return;
+    var sh = ending.shown; ending = null;
+    sh.forEach(function (id) { $(id).classList.add("show"); });
+    $("topLeft").style.visibility = "";
+    $("toast").style.visibility = "";
+  }
+  // ===== 🎬 結局動畫：每一段都是不同的招式，天使和惡魔的招式不一樣，還會上天入地 =====
+  //  0.0 衝進來 → 1.4 互瞪 → 2.0 對砍 → 3.0 😇聖光斬 → 4.6 😈暗影火球 → 6.2 飛上天空中對砍
+  //  → 8.0 😇天降光柱（😈鑽進地底躲開）→ 9.6 😈地獄爪（從地底冒出來）→ 11.0 😇羽毛箭雨
+  //  → 12.4 😈黑焰旋風 → 13.6 集氣 → 15.0 最後一擊 → 15.5 倒下 → 結局
+  var END_HIT = 15.5;
+  function clamp01(k) { return Math.max(0, Math.min(1, k)); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function endingScene(t, win) {
+    var cx = W / 2, AP = 400, NEAR = 250, gy = H - 110;
+    var A = { x: cx - AP, lift: 0, ang: -1.2, expr: "focus", sink: 0, fall: 0, alpha: 1, flip: 1, glow: 0 };
+    var D = { x: cx + AP, lift: 0, ang: -1.2, expr: "smirk", sink: 0, fall: 0, alpha: 1, flip: 1, glow: 0 };
+    var fx = [], sub = null;
+    var k;
+    if (t < 1.4) { k = easeOut(t / 1.4); A.x = lerp(-200, cx - AP, k); D.x = lerp(W + 200, cx + AP, k); A.ang = D.ang = -1.75; A.expr = D.expr = "angry"; }
+    else if (t < 2.0) { A.expr = "focus"; D.expr = "smirk"; A.ang = D.ang = -1.2 + Math.sin(t * 4) * 0.08; sub = 0; }
+    else if (t < 3.0) { // ⚔️ 第一下：正面對砍
+      var c0 = 2.5;
+      if (t < c0) { k = easeOut((t - 2.0) / 0.5); A.x = lerp(cx - AP, cx - NEAR, k); D.x = lerp(cx + AP, cx + NEAR, k); A.ang = D.ang = lerp(-1.2, -2.3, k); A.expr = D.expr = "angry"; }
+      else if (t < c0 + 0.2) { A.x = cx - NEAR; D.x = cx + NEAR; A.ang = D.ang = -0.6 + Math.sin(t * 60) * 0.03; A.expr = D.expr = "shout"; }
+      else { k = easeOut((t - c0 - 0.2) / 0.3); A.x = lerp(cx - NEAR, cx - AP, k); D.x = lerp(cx + NEAR, cx + AP, k); A.ang = D.ang = lerp(-0.6, -1.2, k); A.expr = "focus"; D.expr = "smirk"; }
+      sub = 0;
+    }
+    else if (t < 4.6) { // 😇 聖光斬：天使揮出金色月牙，惡魔用劍擋住被推後退
+      sub = 1;
+      A.ang = t < 3.25 ? lerp(-1.2, -2.4, clamp01((t - 3.0) / 0.25)) : (t < 3.4 ? lerp(-2.4, 0.4, clamp01((t - 3.25) / 0.15)) : lerp(0.4, -1.2, clamp01((t - 3.6) / 0.6)));
+      A.expr = t < 3.4 ? "shout" : "focus";
+      if (t >= 3.35 && t < 3.85) { var pk = (t - 3.35) / 0.5; fx.push({ type: "crescent", x: lerp(cx - AP + 120, cx + AP - 70, pk), y: gy - 230, col: "#ffe14d" }); }
+      D.ang = t < 3.85 ? -1.3 : -1.0; D.expr = t < 3.85 ? "smirk" : "surprised";
+      if (t >= 3.85) D.x = cx + AP + 70 * Math.sin(clamp01((t - 3.85) / 0.75) * Math.PI);
+    }
+    else if (t < 6.2) { // 😈 暗影火球：惡魔丟出 3 顆黑色火球，天使一顆一顆砍掉
+      sub = 2;
+      D.expr = "evil"; A.expr = "angry";
+      [4.8, 5.15, 5.5].forEach(function (st, i) {
+        if (t >= st - 0.15 && t < st) D.ang = -2.2; // 丟之前舉手
+        if (t >= st && t < st + 0.35) {
+          var pb = (t - st) / 0.35;
+          fx.push({ type: "fireball", x: lerp(cx + AP - 130, cx - AP + 110, pb), y: gy - 250 + Math.sin(pb * Math.PI) * -60 + (i - 1) * 30 });
+          A.ang = lerp(-1.6, 0.3, clamp01((pb - 0.6) / 0.4)); // 砍火球
+        }
+      });
+      if (D.ang !== -2.2) D.ang = -1.0;
+    }
+    else if (t < 8.0) { // ☁️ 飛上天：在空中對砍兩次
+      sub = 3;
+      k = easeOut(clamp01((t - 6.2) / 0.6)); A.lift = D.lift = 230 * k;
+      fx.push({ type: "clouds", k: clamp01((t - 6.2) / 1.8) });
+      A.expr = D.expr = "angry";
+      [7.25, 7.75].forEach(function (c1) {
+        if (t >= c1 - 0.3 && t < c1 + 0.25) {
+          var kk = t < c1 ? easeOut((t - (c1 - 0.3)) / 0.3) : 1 - easeOut((t - c1) / 0.25);
+          A.x = lerp(cx - AP, cx - NEAR, kk); D.x = lerp(cx + AP, cx + NEAR, kk);
+          A.ang = D.ang = t < c1 ? lerp(-1.2, -0.6, kk) : -0.6 - (1 - kk) * 0.6; A.expr = D.expr = "shout";
+        }
+      });
+      A.flap = D.flap = true;
+    }
+    else if (t < 9.6) { // 😇 天降光柱：天使飛更高、舉劍；惡魔掉回地面「鑽進地底」躲開
+      sub = 4;
+      A.lift = lerp(230, 260, easeOut(clamp01((t - 8.0) / 0.4))); A.flap = true;
+      if (t > 9.0) A.lift = lerp(260, 0, easeOut(clamp01((t - 9.0) / 0.6)));
+      A.ang = t < 8.8 ? -2.6 : lerp(-2.6, 0.2, clamp01((t - 8.8) / 0.15)); A.expr = t < 8.8 ? "shout" : "surprised";
+      D.lift = lerp(230, 0, easeOut(clamp01((t - 8.0) / 0.4))); D.expr = t < 8.4 ? "surprised" : "smirk";
+      D.sink = clamp01((t - 8.4) / 0.4); // 鑽進地底
+      if (t >= 8.3 && t < 9.4) fx.push({ type: "portal", x: D.x, k: Math.min(1, (t - 8.3) / 0.2) * (t > 9.0 ? 1 - (t - 9.0) / 0.4 : 1) });
+      if (t >= 8.8 && t < 9.4) fx.push({ type: "pillar", x: D.x, k: (t - 8.8) / 0.6 });
+    }
+    else if (t < 11.0) { // 😈 地獄爪：地面裂開，惡魔從天使腳下冒出來，噴出火焰爪子
+      sub = 5;
+      var ex = cx - AP + 170;
+      D.sink = t < 10.1 ? 1 : 1 - easeOut(clamp01((t - 10.1) / 0.25));
+      D.x = t < 10.5 ? ex : lerp(ex, cx + AP, easeOut(clamp01((t - 10.5) / 0.5)));
+      D.expr = "evil"; D.ang = t < 10.1 ? -1.2 : (t < 10.35 ? lerp(0.3, -2.4, (t - 10.1) / 0.25) : -1.2);
+      if (t >= 9.7 && t < 10.5) fx.push({ type: "crack", x: ex, k: clamp01((t - 9.7) / 0.4) });
+      if (t >= 10.1 && t < 10.7) fx.push({ type: "claws", x: ex, k: (t - 10.1) / 0.6 });
+      A.expr = t < 9.9 ? "focus" : (t < 10.1 ? "surprised" : "hurt");
+      if (t >= 10.1) { var kj = clamp01((t - 10.1) / 0.6); A.x = cx - AP - 90 * Math.sin(kj * Math.PI * 0.5); A.lift = Math.sin(kj * Math.PI) * 90; } // 被打飛往後跳
+      if (t > 10.7) A.x = lerp(cx - AP - 90, cx - AP, clamp01((t - 10.7) / 0.3));
+    }
+    else if (t < 12.4) { // 😇 羽毛箭雨：天使飛上去射出一排發光羽毛，惡魔轉劍擋
+      sub = 6;
+      A.lift = t < 12.0 ? 180 * easeOut(clamp01((t - 11.0) / 0.4)) : lerp(180, 0, easeOut(clamp01((t - 12.0) / 0.4))); A.flap = true;
+      A.expr = "angry"; A.ang = -0.3 + Math.sin(t * 12) * 0.3;
+      for (var fi = 0; fi < 8; fi++) {
+        var fs = 11.4 + fi * 0.07;
+        if (t >= fs && t < fs + 0.35) { var pf = (t - fs) / 0.35; fx.push({ type: "feather", x: lerp(cx - AP + 80, cx + AP + (fi - 4) * 16, pf), y: lerp(gy - 180 - 300, gy - 150 - (fi % 3) * 40, pf) }); }
+      }
+      D.expr = t < 11.4 ? "smirk" : "angry"; D.ang = t >= 11.4 && t < 12.1 ? t * 25 : -1.2; // 惡魔把劍轉得飛快擋羽毛
+    }
+    else if (t < 13.6) { // 😈 黑焰旋風：惡魔轉成黑色火焰旋風衝過去，兩個人撞在一起都被彈飛
+      sub = 7;
+      var hitT = 13.1;
+      if (t < hitT) { var kr = easeOut(clamp01((t - 12.6) / 0.5)); D.x = lerp(cx + AP, cx + NEAR - 40, kr); D.flip = t > 12.6 ? Math.cos(t * 30) : 1; D.expr = "shout"; if (t > 12.6) fx.push({ type: "tornado", x: D.x }); A.expr = t > 12.8 ? "surprised" : "focus"; A.ang = -1.6; }
+      else { var kb = easeOut(clamp01((t - hitT) / 0.45)); A.x = lerp(cx - NEAR + 40, cx - AP, kb); D.x = lerp(cx + NEAR - 40, cx + AP, kb); A.expr = D.expr = "hurt"; A.ang = D.ang = -0.6; }
+    }
+    else if (t < 15.0) { // ✨ 變身！然後集氣
+      A.expr = D.expr = "shout"; A.ang = D.ang = -2.0 + Math.sin(t * 20) * 0.05;
+      if (t < 14.6) { sub = 10; var kt2 = clamp01((t - 13.6) / 0.6); fx.push({ type: "transform", x: A.x, team: "angel", k: kt2 }); fx.push({ type: "transform", x: D.x, team: "devil", k: kt2 }); A.lift = D.lift = Math.sin(clamp01((t - 13.6) / 1.0) * Math.PI) * 60; }
+      else { sub = 8; var pw2 = clamp01((t - 14.6) / 0.4); (win === "angel" ? A : D).glow = pw2; (win === "angel" ? D : A).glow = pw2 * 0.5; }
+    }
+    else { // 最後一擊 → 倒下
+      var W0 = win === "angel" ? A : D, L0 = win === "angel" ? D : A, dir = win === "angel" ? 1 : -1;
+      if (t < END_HIT) {
+        var kf = (t - 15.0) / 0.5;
+        W0.x = lerp(win === "angel" ? cx - AP : cx + AP, (win === "angel" ? cx + AP : cx - AP) - dir * 200, easeOut(kf));
+        W0.ang = lerp(-2.4, 0.4, kf * kf); W0.expr = "shout"; W0.glow = 1; L0.expr = "surprised";
+      } else {
+        W0.x = (win === "angel" ? cx + AP : cx - AP) - dir * 200; W0.ang = 0.4; W0.expr = win === "angel" ? "happy" : "evil";
+        L0.expr = "hurt"; L0.fall = clamp01((t - END_HIT) / 1.3); L0.alpha = 1 - clamp01((t - 17) / 1.5) * 0.85;
+      }
+      sub = t < END_HIT ? 8 : 9;
+    }
+    if (t >= 14.2) { A.form2 = true; D.form2 = true; } // 變身以後一直是變身的樣子
+    return { A: A, D: D, fx: fx, sub: sub };
+  }
+  // 一次性的聲音和火花（到了那個時間就放一次）
+  var END_EVENTS = [
+    [2.5, "clang", 0], [3.85, "clang", 1], [4.95, "boom", -1], [5.3, "boom", -1], [5.65, "boom", -1],
+    [7.25, "clang", 0], [7.75, "clang", 0], [8.8, "pillar", 1], [10.1, "claw", -1], [11.6, "clangD", 1], [11.9, "clangD", 1],
+    [13.1, "clash", 0], [14.2, "transform", 0], [15.5, "hit", 0]
+  ];
+  function drawHeroPose(c, team, P, gy, HS, now) {
+    c.save(); c.globalAlpha = P.alpha;
+    var footY = gy - P.lift;
+    if (P.sink > 0) { c.beginPath(); c.rect(-100, -100, W + 200, gy + 100 + 6); c.clip(); footY += P.sink * 380; } // 鑽進地底：地面以下看不到
+    if (P.glow > 0) { // 集氣的光
+      c.save(); c.globalAlpha = P.alpha * (0.3 + 0.4 * P.glow); var ag = c.createRadialGradient(P.x, footY - 170, 10, P.x, footY - 170, 190);
+      ag.addColorStop(0, team === "angel" ? "#fff6b0" : "#ff4a4a"); ag.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = ag; c.beginPath(); c.arc(P.x, footY - 170, 190, 0, Math.PI * 2); c.fill(); c.restore();
+    }
+    if (P.form2 && P.fall < 0.5) { // ✨ 變身以後：熾天使有六片發光的翅膀；魔王全身冒黑紅色火焰
+      c.save(); c.globalAlpha = P.alpha * (1 - P.fall * 2); var by = footY - 220;
+      if (team === "angel") {
+        var ag2 = c.createRadialGradient(P.x, by, 20, P.x, by, 230); ag2.addColorStop(0, "rgba(255,246,176,0.55)"); ag2.addColorStop(1, "rgba(255,246,176,0)");
+        c.fillStyle = ag2; c.beginPath(); c.arc(P.x, by, 230, 0, Math.PI * 2); c.fill();
+        c.shadowColor = "#ffe14d"; c.shadowBlur = 20;
+        [-1, 1].forEach(function (sd) { [-0.9, -0.35, 0.25].forEach(function (wa, wi) {
+          var flap = Math.sin(now * 8 + wi) * 0.12, a4 = (sd > 0 ? -Math.PI / 2 + 0.9 + wa : -Math.PI / 2 - 0.9 - wa) + flap * sd;
+          c.save(); c.translate(P.x + sd * 10, by - 40); c.rotate(a4);
+          var wg = c.createLinearGradient(0, 0, 170, 0); wg.addColorStop(0, "rgba(255,255,255,0.95)"); wg.addColorStop(1, "rgba(255,225,77,0.35)");
+          c.fillStyle = wg; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(90, -40, 175 - wi * 15, 0); c.quadraticCurveTo(90, 26, 0, 0); c.fill(); c.restore();
+        }); });
+        c.strokeStyle = "#ffd700"; c.lineWidth = 6; c.beginPath(); c.ellipse(P.x, footY - 395, 48, 12, 0, 0, Math.PI * 2); c.stroke(); // 大光環
+      } else {
+        var dg = c.createRadialGradient(P.x, by, 20, P.x, by, 230); dg.addColorStop(0, "rgba(255,40,40,0.45)"); dg.addColorStop(1, "rgba(80,0,20,0)");
+        c.fillStyle = dg; c.beginPath(); c.arc(P.x, by, 230, 0, Math.PI * 2); c.fill();
+        for (var fl = 0; fl < 14; fl++) { // 一圈往上竄的黑紅色火焰
+          var fa2 = fl / 14 * Math.PI * 2, fx2 = P.x + Math.cos(fa2) * 95, fy2 = footY - 40 - Math.abs(Math.sin(fa2)) * 30, fh2 = 70 + 35 * Math.sin(now * 9 + fl);
+          c.fillStyle = fl % 2 ? "rgba(255,70,30,0.8)" : "rgba(60,0,20,0.85)";
+          c.beginPath(); c.moveTo(fx2 - 16, fy2); c.quadraticCurveTo(fx2 - 4, fy2 - fh2 * 0.6, fx2 + Math.sin(now * 6 + fl) * 8, fy2 - fh2); c.quadraticCurveTo(fx2 + 6, fy2 - fh2 * 0.5, fx2 + 16, fy2); c.closePath(); c.fill();
+        }
+        c.strokeStyle = "rgba(255,60,60,0.8)"; c.lineWidth = 4; c.setLineDash([10, 8]); c.lineDashOffset = -now * 60; c.beginPath(); c.ellipse(P.x, footY, 120, 26, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); // 腳下的魔法陣
+      }
+      c.restore();
+    }
+    var rot = P.fall * 1.45 * (team === "angel" ? -1 : 1); // 天使往後（左）倒、惡魔往右倒
+    c.translate(P.x, footY); c.rotate(rot);
+    if (P.form2) c.scale(1.15, 1.15); // 變身以後變大
+    if (team === "devil") c.scale(-1, 1);
+    c.scale(P.flip || 1, 1);
+    drawHero(c, team, 0, 0, HS, P.flap ? now * 3 : now, P.ang + P.fall * 0.8, P.expr);
+    c.restore();
+  }
+  function drawEndingFx(f, now, gy) {
+    ctx.save();
+    if (f.type === "crescent") { // 金色月牙
+      ctx.shadowColor = f.col; ctx.shadowBlur = 25; ctx.fillStyle = f.col;
+      ctx.beginPath(); ctx.arc(f.x, f.y, 70, -1.3, 1.3); ctx.arc(f.x - 30, f.y, 62, 1.15, -1.15, true); ctx.closePath(); ctx.fill();
+    } else if (f.type === "fireball") { // 黑色火球
+      var g = ctx.createRadialGradient(f.x, f.y, 3, f.x, f.y, 34); g.addColorStop(0, "#ff9a6b"); g.addColorStop(0.35, "#8a0a2a"); g.addColorStop(1, "rgba(20,0,10,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(60,0,20,0.5)"; ctx.beginPath(); ctx.arc(f.x + 24, f.y - 4, 14, 0, Math.PI * 2); ctx.arc(f.x + 44, f.y - 8, 8, 0, Math.PI * 2); ctx.fill();
+    } else if (f.type === "clouds") { // 往下飄的雲（看起來在往上飛）
+      ctx.fillStyle = "rgba(255,255,255,0.25)";
+      for (var i = 0; i < 6; i++) { var cy = ((i * 170 + f.k * 900) % (H + 200)) - 100, cxx = (i * 233) % W; ctx.beginPath(); ctx.ellipse(cxx, cy, 110, 28, 0, 0, Math.PI * 2); ctx.ellipse(cxx + 60, cy - 12, 70, 24, 0, 0, Math.PI * 2); ctx.fill(); }
+    } else if (f.type === "portal") { // 地上的黑洞（惡魔鑽進去）
+      ctx.globalAlpha = f.k; ctx.fillStyle = "#12020a"; ctx.beginPath(); ctx.ellipse(f.x, gy, 90, 26, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#8a1424"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(f.x, gy, 90, 26, 0, 0, Math.PI * 2); ctx.stroke();
+    } else if (f.type === "pillar") { // 天降光柱
+      var a2 = 1 - f.k; ctx.globalAlpha = a2; var pg = ctx.createLinearGradient(f.x - 70, 0, f.x + 70, 0);
+      pg.addColorStop(0, "rgba(255,246,176,0)"); pg.addColorStop(0.5, "#fffbe0"); pg.addColorStop(1, "rgba(255,246,176,0)");
+      ctx.fillStyle = pg; ctx.fillRect(f.x - 70, 0, 140, gy);
+      ctx.fillStyle = "rgba(255,240,150,0.6)"; ctx.beginPath(); ctx.ellipse(f.x, gy, 140 * (0.5 + f.k), 30, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (f.type === "crack") { // 地面裂開、發紅光
+      ctx.strokeStyle = "rgba(255,80,40," + (0.5 + 0.5 * f.k) + ")"; ctx.lineWidth = 5; ctx.shadowColor = "#ff3b14"; ctx.shadowBlur = 15;
+      for (var j = 0; j < 6; j++) { var ca = j * 1.05; ctx.beginPath(); ctx.moveTo(f.x, gy); ctx.lineTo(f.x + Math.cos(ca) * 90 * f.k, gy + Math.sin(ca) * 22 * f.k); ctx.stroke(); }
+    } else if (f.type === "claws") { // 地底冒出的火焰爪子
+      var hh = Math.sin(clamp01(f.k) * Math.PI) * 220;
+      [-70, -25, 25, 70].forEach(function (dx, i2) {
+        var x0 = f.x + dx; ctx.fillStyle = i2 % 2 ? "#ff7a1a" : "#c4132e";
+        ctx.beginPath(); ctx.moveTo(x0 - 16, gy); ctx.quadraticCurveTo(x0 - 4, gy - hh * 0.6, x0 + 10 * (i2 % 2 ? 1 : -1), gy - hh); ctx.quadraticCurveTo(x0 + 6, gy - hh * 0.5, x0 + 16, gy); ctx.closePath(); ctx.fill();
+      });
+    } else if (f.type === "feather") { // 發光的羽毛箭
+      ctx.translate(f.x, f.y); ctx.rotate(0.9); ctx.shadowColor = "#fff6b0"; ctx.shadowBlur = 12;
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(0, 0, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#c8a030"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(30, 0); ctx.stroke();
+    } else if (f.type === "transform") { // ✨ 變身：一道光柱包住全身
+      var tk2 = f.k, col2 = f.team === "angel" ? "255,240,160" : "255,40,40";
+      ctx.globalAlpha = Math.sin(tk2 * Math.PI);
+      var tg3 = ctx.createLinearGradient(f.x - 110, 0, f.x + 110, 0); tg3.addColorStop(0, "rgba(" + col2 + ",0)"); tg3.addColorStop(0.5, "rgba(" + col2 + ",0.9)"); tg3.addColorStop(1, "rgba(" + col2 + ",0)");
+      ctx.fillStyle = tg3; ctx.fillRect(f.x - 110, 0, 220, gy);
+      ctx.strokeStyle = "rgba(" + col2 + ",0.9)"; ctx.lineWidth = 4;
+      for (var rr2 = 0; rr2 < 3; rr2++) { var ry2 = gy - ((tk2 * 600 + rr2 * 150) % 450); ctx.beginPath(); ctx.ellipse(f.x, ry2, 90, 20, 0, 0, Math.PI * 2); ctx.stroke(); } // 往上升的光圈
+    } else if (f.type === "tornado") { // 黑焰旋風
+      for (var r = 0; r < 6; r++) { var yy = gy - 30 - r * 55, ww = 50 + r * 18; ctx.strokeStyle = r % 2 ? "rgba(255,90,30,0.75)" : "rgba(40,0,20,0.75)"; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(f.x, yy, ww, 14, 0, now * 20 + r, now * 20 + r + 4.5); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  // 🙌 天使贏：兩邊有很多人類跑出來歡呼、撒彩帶
+  function drawCheerCrowd(now, k, gy) {
+    if (k <= 0) return;
+    ctx.save(); ctx.globalAlpha = Math.min(1, k * 1.5);
+    var skins = ["#f3d2b8", "#e0b090", "#c98f6e", "#8a5a3a"], shirts = ["#ff6b6b", "#4fc3ff", "#ffd34d", "#7ee07e", "#c99aff", "#ff9a3c", "#ffffff"];
+    for (var i = 0; i < 26; i++) {
+      var left = i < 13, j = i % 13, x = left ? 30 + j * 26 + (j % 2) * 8 : W - 30 - j * 26 - (j % 2) * 8;
+      var row = j % 3, y = gy + 22 + row * 22, hop = Math.abs(Math.sin(now * 6 + i * 1.3)) * 14, sc = 0.9 + row * 0.12;
+      if (Math.abs(x - W / 2) < 300) continue; // 不要擋到中間的天使
+      ctx.save(); ctx.translate(x, y - hop); ctx.scale(sc, sc);
+      ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.beginPath(); ctx.ellipse(0, hop / sc + 2, 10, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = skins[i % 4]; ctx.lineWidth = 4; ctx.lineCap = "round";
+      var wave2 = Math.sin(now * 10 + i) * 0.4; // 手舉高揮來揮去
+      ctx.beginPath(); ctx.moveTo(-6, -26); ctx.lineTo(-14 + wave2 * 4, -44); ctx.moveTo(6, -26); ctx.lineTo(14 - wave2 * 4, -44); ctx.stroke();
+      ctx.fillStyle = shirts[i % 7]; ctx.fillRect(-8, -28, 16, 20);
+      ctx.fillStyle = "#3a3a5a"; ctx.fillRect(-7, -8, 5, 10); ctx.fillRect(2, -8, 5, 10);
+      ctx.fillStyle = skins[i % 4]; ctx.beginPath(); ctx.arc(0, -36, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1a1020"; ctx.beginPath(); ctx.arc(-3, -37, 1.3, 0, Math.PI * 2); ctx.arc(3, -37, 1.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -34, 3, 0, Math.PI); ctx.fill(); // 張大嘴巴笑
+      if (i % 5 === 0) { ctx.strokeStyle = "#6b4a1a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(14 - wave2 * 4, -44); ctx.lineTo(14 - wave2 * 4, -70); ctx.stroke(); ctx.fillStyle = "#ffe14d"; ctx.fillRect(14 - wave2 * 4, -70, 18, 12); } // 揮旗子
+      ctx.restore();
+    }
+    // 彩帶
+    for (var c = 0; c < 40; c++) { var cx3 = (c * 137 + now * 40 * (c % 3 + 1)) % W, cy3 = ((c * 71 + now * 120) % (gy)) ; ctx.fillStyle = shirts[c % 7]; ctx.save(); ctx.translate(cx3, cy3); ctx.rotate(now * 4 + c); ctx.fillRect(-4, -2, 8, 4); ctx.restore(); }
+    // 歡呼的字
+    ctx.font = "bold 26px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    [[110, L("萬歲！", "Hooray!")], [W - 120, L("天使贏了！", "The angel won!")], [300, L("耶～！", "Yay~!")], [W - 330, L("謝謝天使！", "Thank you, angel!")]].forEach(function (b, i) {
+      var by = gy - 90 - (i >= 2 ? 40 : 0) - Math.abs(Math.sin(now * 3 + i)) * 12; // 錯開高度，字才不會擠在一起
+      ctx.lineWidth = 5; ctx.strokeStyle = "#fff"; ctx.strokeText(b[1], b[0], by); ctx.fillStyle = "#e8463c"; ctx.fillText(b[1], b[0], by);
+    });
+    ctx.restore();
+  }
+  // 🛸 惡魔贏：天上降下很多惡魔飛船，一群小惡魔降落到地球
+  function drawDevilInvasion(now, k, gy) {
+    if (k <= 0) return;
+    ctx.save();
+    var ships = [[180, 0], [470, 0.6], [W - 200, 0.3], [W - 480, 0.9], [W / 2 - 60, 1.2]];
+    ships.forEach(function (sp, i) {
+      var kk = clamp01(k * 1.6 - sp[1] * 0.4), sx = sp[0] + Math.sin(now * 1.5 + i) * 20, sy = lerp(-80, 120 + (i % 2) * 50, easeOut(kk));
+      if (kk <= 0) return;
+      // 往下照的紅色光束
+      ctx.globalAlpha = 0.35 * kk; var bg2 = ctx.createLinearGradient(0, sy, 0, gy); bg2.addColorStop(0, "rgba(255,40,40,0.9)"); bg2.addColorStop(1, "rgba(255,40,40,0)");
+      ctx.fillStyle = bg2; ctx.beginPath(); ctx.moveTo(sx - 20, sy + 10); ctx.lineTo(sx + 20, sy + 10); ctx.lineTo(sx + 70, gy); ctx.lineTo(sx - 70, gy); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      // 飛船：黑色碟子＋紅色玻璃罩＋一圈閃燈＋兩根角
+      ctx.fillStyle = "#2a0a12"; ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, sy, 70, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(255,60,60,0.8)"; ctx.beginPath(); ctx.ellipse(sx, sy - 10, 30, 20, 0, Math.PI, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#e9dcc8"; ctx.beginPath(); ctx.moveTo(sx - 18, sy - 24); ctx.lineTo(sx - 28, sy - 44); ctx.lineTo(sx - 10, sy - 28); ctx.closePath(); ctx.moveTo(sx + 18, sy - 24); ctx.lineTo(sx + 28, sy - 44); ctx.lineTo(sx + 10, sy - 28); ctx.closePath(); ctx.fill();
+      for (var l = 0; l < 7; l++) { ctx.fillStyle = (Math.floor(now * 6) + l) % 2 ? "#ffe14d" : "#ff3b3b"; ctx.beginPath(); ctx.arc(sx - 54 + l * 18, sy + 4, 4, 0, Math.PI * 2); ctx.fill(); }
+      // 小惡魔一個一個從飛船跳下來，降落到地上
+      for (var d = 0; d < 3; d++) {
+        var ph = ((now * 0.5 + d / 3 + i * 0.17) % 1), dx = sx + (d - 1) * 40;
+        var dy = lerp(sy + 20, gy + 10, Math.min(1, ph * 1.3));
+        if (kk < 0.6) continue;
+        ctx.save(); ctx.translate(dx, dy);
+        if (ph * 1.3 < 1) { ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-12, -30); ctx.lineTo(0, -10); ctx.lineTo(12, -30); ctx.stroke(); ctx.fillStyle = "#8a0a2a"; ctx.beginPath(); ctx.arc(0, -32, 16, Math.PI, Math.PI * 2); ctx.fill(); } // 降落傘
+        ctx.fillStyle = "#c4132e"; ctx.beginPath(); ctx.arc(0, -4, 7, 0, Math.PI * 2); ctx.fill(); // 頭
+        ctx.fillStyle = "#1a0a0a"; ctx.beginPath(); ctx.moveTo(-6, -9); ctx.lineTo(-8, -16); ctx.lineTo(-3, -10); ctx.moveTo(6, -9); ctx.lineTo(8, -16); ctx.lineTo(3, -10); ctx.fill(); // 小角
+        ctx.fillRect(-5, 2, 10, 10);
+        ctx.fillStyle = "#ffe14d"; ctx.fillRect(-3, -6, 2, 2); ctx.fillRect(1, -6, 2, 2);
+        ctx.restore();
+      }
+    });
+    // 地上越來越多降落好的小惡魔
+    for (var m = 0; m < Math.floor(k * 20); m++) {
+      var mx = (m * 61) % W, my = gy + 18 + (m % 3) * 18;
+      if (Math.abs(mx - W / 2) < 260) continue;
+      ctx.fillStyle = "#c4132e"; ctx.beginPath(); ctx.arc(mx, my - 14 - Math.abs(Math.sin(now * 5 + m)) * 4, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1a0a0a"; ctx.fillRect(mx - 5, my - 8, 10, 10);
+    }
+    ctx.font = "bold 26px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.globalAlpha = clamp01(k * 2 - 0.8);
+    [[170, L("哈哈哈！", "Hahaha!")], [W - 170, L("佔領地球！", "Take over Earth!")]].forEach(function (b, i) {
+      var by = gy - 60 - Math.abs(Math.sin(now * 3 + i)) * 10;
+      ctx.lineWidth = 5; ctx.strokeStyle = "#000"; ctx.strokeText(b[1], b[0], by); ctx.fillStyle = "#ff5a5a"; ctx.fillText(b[1], b[0], by);
+    });
+    ctx.restore();
+  }
+  function drawEnding(now) {
+    var e = ending, t = Math.min(ENDING_LEN, now - e.t0), dtE = Math.min(0.05, Math.max(0, t - (e.last || 0))); e.last = t;
+    var win = e.team, angelWin = win === "angel", gy = H - 110, HS = 0.85;
+    var S = endingScene(t, win);
+    // 一次性的效果
+    END_EVENTS.forEach(function (ev, i) {
+      if (t < ev[0] || e["ev" + i]) return;
+      e["ev" + i] = true;
+      var P2 = endingScene(ev[0], win), y0 = gy - 160 - (P2.A.lift + P2.D.lift) / 2, x0 = (P2.A.x + P2.D.x) / 2, kind = ev[1];
+      if (kind === "clangD") { x0 = P2.D.x - 60; y0 = gy - 220; }
+      if (kind === "boom") { x0 = P2.A.x + 110; y0 = gy - 250; }
+      if (kind === "pillar") { x0 = P2.D.x; y0 = gy - 40; }
+      if (kind === "claw") { x0 = P2.D.x; y0 = gy - 120; }
+      if (kind === "hit") { x0 = angelWin ? W / 2 + 400 - 60 : W / 2 - 400 + 60; y0 = gy - 200; }
+      if (kind === "transform") { // ✨ 兩個人同時變身：一邊金光、一邊紅光
+        [[P2.A.x, ["#fff6b0", "#ffe14d", "#ffffff"]], [P2.D.x, ["#ff3b3b", "#8a0a2a", "#ff9a3c"]]].forEach(function (pp) {
+          for (var q2 = 0; q2 < 60; q2++) { var a3 = Math.random() * Math.PI * 2, sp3 = 120 + Math.random() * 450; e.sparks.push({ x: pp[0], y: gy - 200, vx: Math.cos(a3) * sp3, vy: Math.sin(a3) * sp3, life: 0.5 + Math.random() * 0.7, c: pp[1][q2 % 3] }); }
+        });
+        e.shake = 0.4; e.flash = 0.8; beep(300, 0.6, "sawtooth", 0.06, 1200); beep(1200, 0.6, "triangle", 0.05, 300);
+        return;
+      }
+      var cols = kind === "boom" || kind === "claw" ? ["#ff7a1a", "#8a0a2a", "#ffb347"] : (kind === "pillar" ? ["#fff6b0", "#ffffff"] : ["#ffe14d", "#ffffff", "#ffb347"]);
+      var n = kind === "hit" ? 130 : (kind === "clash" ? 80 : 40);
+      for (var q = 0; q < n; q++) { var a = Math.random() * Math.PI * 2, sp = 120 + Math.random() * (kind === "hit" ? 650 : 420); e.sparks.push({ x: x0, y: y0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.4 + Math.random() * 0.6, c: cols[q % cols.length] }); }
+      e.shake = kind === "hit" ? 0.5 : (kind === "clash" || kind === "pillar" || kind === "claw" ? 0.35 : 0.2);
+      e.flash = Math.max(e.flash || 0, kind === "hit" ? 1 : (kind === "clash" || kind === "pillar" ? 0.6 : 0.3));
+      if (kind === "clang" || kind === "clangD" || kind === "clash") { e.clang = 0.45; e.clangAt = { x: x0, y: y0 }; beep(1400 + i * 60, 0.12, "square", 0.05, 600); beep(180, 0.15, "sawtooth", 0.04, 90); }
+      else beep(kind === "pillar" ? 1600 : 80, 0.4, kind === "pillar" ? "sine" : "sawtooth", 0.07, kind === "pillar" ? 400 : 35);
+      if (kind === "hit") { e.slash = 0.6; e.slashAt = { x: x0, y: y0 }; beep(2000, 0.2, "square", 0.05, 300); }
+    });
+    if (t >= 17 && !e.mus) { e.mus = true; (angelWin ? [523, 659, 784, 1047, 1319] : [196, 185, 165, 147, 98]).forEach(function (f, k) { setTimeout(function () { beep(f, 0.4, angelWin ? "triangle" : "sawtooth", 0.05); }, k * 220); }); }
+    // 天空
+    var mood = clamp01((t - 17) / 2.5);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    if (angelWin) { g.addColorStop(0, mixColor("#191435", "#6fc3ff", mood)); g.addColorStop(1, mixColor("#2a0f1f", "#e8f8ff", mood)); }
+    else { g.addColorStop(0, mixColor("#191435", "#3a0006", mood)); g.addColorStop(1, mixColor("#2a0f1f", "#ff4a14", mood)); }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (mood < 1) bgStars.forEach(function (st) { ctx.globalAlpha = (1 - mood) * (0.4 + 0.3 * Math.sin(now * 2 + st.p)); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    if (angelWin && mood > 0) {
+      ctx.globalAlpha = mood;
+      var sy = 150 + (1 - mood) * 200, sg = ctx.createRadialGradient(W - 220, sy, 10, W - 220, sy, 140); sg.addColorStop(0, "#fffbe0"); sg.addColorStop(0.4, "#ffe14d"); sg.addColorStop(1, "rgba(255,225,77,0)");
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(W - 220, sy, 140, 0, Math.PI * 2); ctx.fill();
+      ["#ff5a5a", "#ffb347", "#ffe14d", "#6ee06e", "#5ab0ff", "#9a7aff"].forEach(function (c2, k) { ctx.strokeStyle = c2; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(W / 2, H + 120, 520 - k * 14, Math.PI, Math.PI + Math.PI * mood); ctx.stroke(); });
+      for (var bk = 0; bk < 5; bk++) { var bx = (bk * 260 + now * 30) % (W + 100) - 50, by = 220 + Math.sin(now * 2 + bk) * 20; ctx.strokeStyle = "#333"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx - 12, by); ctx.quadraticCurveTo(bx - 6, by - 8 - Math.sin(now * 10 + bk) * 4, bx, by); ctx.quadraticCurveTo(bx + 6, by - 8 - Math.sin(now * 10 + bk) * 4, bx + 12, by); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    if (!angelWin && mood > 0) {
+      ctx.globalAlpha = mood; ctx.fillStyle = "#1a0505";
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(180, gy - 220); ctx.lineTo(260, gy - 210); ctx.lineTo(420, gy); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W - 460, gy); ctx.lineTo(W - 280, gy - 270); ctx.lineTo(W - 200, gy - 260); ctx.lineTo(W, gy - 50); ctx.lineTo(W, gy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ff5a14"; ctx.beginPath(); ctx.arc(220, gy - 220, 22 + Math.sin(now * 6) * 5, 0, Math.PI * 2); ctx.arc(W - 240, gy - 268, 26 + Math.sin(now * 5) * 5, 0, Math.PI * 2); ctx.fill();
+      for (var fk = 0; fk < 14; fk++) { var fxx = (fk * 97 + now * 40) % W, fh = 30 + 25 * Math.sin(now * 8 + fk); ctx.fillStyle = fk % 2 ? "#ff7a1a" : "#ffb020"; ctx.beginPath(); ctx.moveTo(fxx - 14, gy); ctx.quadraticCurveTo(fxx, gy - fh * 1.6, fxx + 14, gy); ctx.closePath(); ctx.fill(); }
+      for (var vb = 0; vb < 6; vb++) { var vx = (vb * 230 + now * 90) % (W + 100) - 50, vy = 180 + Math.sin(now * 3 + vb) * 40, wf = Math.abs(Math.sin(now * 12 + vb)) * 8; ctx.fillStyle = "#120206"; ctx.beginPath(); ctx.moveTo(vx, vy); ctx.lineTo(vx - 16, vy - 8 - wf); ctx.lineTo(vx - 8, vy + 2); ctx.lineTo(vx, vy - 4); ctx.lineTo(vx + 8, vy + 2); ctx.lineTo(vx + 16, vy - 8 - wf); ctx.closePath(); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = angelWin ? mixColor("#1c1a2a", "#4fae5a", mood) : mixColor("#1c1a2a", "#2a0a0a", mood); ctx.fillRect(0, gy, W, H - gy);
+    // 震動
+    if (e.shake > 0) e.shake -= dtE;
+    var shk = e.shake > 0 ? e.shake * 30 : 0;
+    ctx.save(); ctx.translate((Math.random() - 0.5) * shk, (Math.random() - 0.5) * shk);
+    S.fx.forEach(function (f) { if (f.type === "clouds" || f.type === "portal" || f.type === "crack") drawEndingFx(f, now, gy); }); // 在人後面的效果
+    if (angelWin) drawCheerCrowd(now, clamp01((t - 17.5) / 1.5), gy); else drawDevilInvasion(now, clamp01((t - 17.3) / 3), gy); // 🙌 人類歡呼／🛸 惡魔飛船
+    drawHeroPose(ctx, "devil", S.D, gy, HS, now);
+    drawHeroPose(ctx, "angel", S.A, gy, HS, now);
+    S.fx.forEach(function (f) { if (!(f.type === "clouds" || f.type === "portal" || f.type === "crack")) drawEndingFx(f, now, gy); }); // 在人前面的效果
+    ctx.restore();
+    var L0 = angelWin ? S.D : S.A;
+    if (L0.fall > 0 && t < 18.5) { // 輸的人冒黑煙（惡魔）或白羽毛（天使）
+      for (var pk = 0; pk < 8; pk++) { var py = gy - 40 - ((now * 60 + pk * 40) % 220), pxx = L0.x + Math.sin(now * 2 + pk) * 60; ctx.globalAlpha = 0.55 * L0.fall; ctx.fillStyle = angelWin ? "#3a2a3a" : "#ffffff"; ctx.beginPath(); ctx.ellipse(pxx, py, angelWin ? 18 : 9, angelWin ? 12 : 4, pk + now, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    e.sparks = e.sparks.filter(function (q) { q.x += q.vx * dtE; q.y += q.vy * dtE; q.vx *= 0.95; q.vy *= 0.95; q.life -= dtE; ctx.globalAlpha = Math.max(0, Math.min(1, q.life * 2)); ctx.fillStyle = q.c; ctx.fillRect(q.x - 3, q.y - 3, 6, 6); return q.life > 0; });
+    ctx.globalAlpha = 1;
+    if (e.clang > 0) {
+      e.clang -= dtE; var ck = Math.min(1, e.clang * 4);
+      ctx.save(); ctx.globalAlpha = ck; ctx.translate(e.clangAt.x, e.clangAt.y - 70); ctx.scale(1 + (0.45 - e.clang), 1 + (0.45 - e.clang)); ctx.rotate(-0.12);
+      ctx.font = "900 52px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.lineWidth = 7; ctx.strokeStyle = "#000"; ctx.strokeText(L("鏘！", "CLANG!"), 0, 0); ctx.fillStyle = "#ffe14d"; ctx.fillText(L("鏘！", "CLANG!"), 0, 0); ctx.restore();
+    }
+    if (e.slash > 0) {
+      e.slash -= dtE; var sk2 = Math.min(1, e.slash * 2);
+      ctx.save(); ctx.globalAlpha = sk2; ctx.strokeStyle = angelWin ? "#fff6b0" : "#ff3b3b"; ctx.lineWidth = 18 * sk2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(e.slashAt.x - 130, e.slashAt.y - 200); ctx.lineTo(e.slashAt.x + 130, e.slashAt.y + 80); ctx.stroke();
+      ctx.font = "900 110px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.lineWidth = 10; ctx.strokeStyle = "#000"; ctx.strokeText(L("斬！", "SLASH!"), W / 2, H / 2 - 60);
+      ctx.fillStyle = angelWin ? "#ffe27a" : "#ff3b3b"; ctx.fillText(L("斬！", "SLASH!"), W / 2, H / 2 - 60); ctx.restore();
+    }
+    if (e.flash > 0) { ctx.fillStyle = "rgba(255,255,255," + e.flash + ")"; ctx.fillRect(0, 0, W, H); e.flash -= dtE * 2.5; }
+    // 字幕（招式名稱、劇情）
+    var subs = [
+      L("最後的決戰開始了……", "The final battle begins…"),
+      L("😇 天使：「聖光斬！」", "😇 Angel: “Holy Light Slash!”"),
+      L("😈 惡魔：「暗影火球！」", "😈 Devil: “Shadow Fireballs!”"),
+      L("飛上天空，在雲裡繼續打！", "Up into the sky — the fight goes on in the clouds!"),
+      L("😇 天使：「天降光柱！」　😈 惡魔鑽進地底躲開了！", "😇 Angel: “Pillar of Light!”　😈 The devil escapes underground!"),
+      L("😈 惡魔：「地獄爪！」從地底冒出來偷襲！", "😈 Devil: “Hell Claws!” — a surprise attack from below!"),
+      L("😇 天使：「羽毛箭雨！」", "😇 Angel: “Feather Arrow Rain!”"),
+      L("😈 惡魔：「黑焰旋風！」", "😈 Devil: “Black Flame Tornado!”"),
+      angelWin ? L("天使集中了所有的力量：「神聖審判！」", "The angel gathers all its power: “Divine Judgment!”") : L("惡魔集中了所有的力量：「魔王斬！」", "The devil gathers all its power: “Demon King Slash!”"),
+      angelWin ? L("惡魔被天使打敗了。", "The devil was defeated by the angel.") : L("天使被惡魔打敗了。", "The angel was defeated by the devil."),
+      L("✨ 變身！😇 天使變成「熾天使」！😈 惡魔變成「魔王」！", "✨ Transform! 😇 The angel becomes a Seraph! 😈 The devil becomes the Demon King!")
+    ];
+    var line = S.sub !== null ? subs[S.sub] : null;
+    if (t >= 19.2) line = angelWin ? L("世界恢復了平靜。🌈", "Peace returned to the world. 🌈") : L("全世界由惡魔掌控！😈", "The devils now rule the world! 😈");
+    if (line) {
+      if (e.lastLine !== line) { e.lastLine = line; e.lineT = t; }
+      var ka = Math.min(1, (t - e.lineT) / 0.3);
+      ctx.save(); ctx.globalAlpha = ka; ctx.font = "bold 40px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.lineWidth = 8; ctx.strokeStyle = "#000"; ctx.strokeText(line, W / 2, 80); ctx.fillStyle = angelWin ? "#fff6c0" : "#ffb0b0"; ctx.fillText(line, W / 2, 80); ctx.restore();
+    }
+    if (t >= 20.2) {
+      var kt = Math.min(1, (t - 20.2) / 0.8), sc = 1.6 - 0.6 * easeOut(kt);
+      ctx.save(); ctx.globalAlpha = kt; ctx.translate(W / 2, 200); ctx.scale(sc, sc); ctx.font = "900 72px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var title = angelWin ? L("🌟 天使的榮耀 🌟", "🌟 Glory of the Angels 🌟") : L("🌟 惡魔的榮耀 🌟", "🌟 Glory of the Devils 🌟");
+      ctx.lineWidth = 10; ctx.strokeStyle = "#000"; ctx.strokeText(title, 0, 0);
+      ctx.shadowColor = angelWin ? "#ffe27a" : "#ff3b3b"; ctx.shadowBlur = 30; ctx.fillStyle = angelWin ? "#ffe27a" : "#ff5a5a"; ctx.fillText(title, 0, 0);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, 36); ctx.fillRect(0, H - 36, W, 36); // 電影的上下黑邊
+    if (t > ENDING_LEN - 0.8) { ctx.fillStyle = "rgba(0,0,0," + clamp01((t - (ENDING_LEN - 0.8)) / 0.8) + ")"; ctx.fillRect(0, 0, W, H); } // 最後慢慢變黑
+    if (t >= ENDING_LEN) setTimeout(endEnding, 0); // 🎬 播完自己跳回遊戲
+  }
+  function mixColor(a, b, k) { // 兩個顏色混在一起（k：0 = a、1 = b）
+    var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    var r = Math.round(((pa >> 16) & 255) * (1 - k) + ((pb >> 16) & 255) * k), g2 = Math.round(((pa >> 8) & 255) * (1 - k) + ((pb >> 8) & 255) * k), b2 = Math.round((pa & 255) * (1 - k) + (pb & 255) * k);
+    return "rgb(" + r + "," + g2 + "," + b2 + ")";
+  }
   function render(time) {
     if (intro) { drawIntro(time); return; }
+    if (ending) { drawEnding(time); return; }
     drawBackground(time);
     if (state === "menu" || !units.length) return;
     ctx.save();
@@ -6870,6 +8605,7 @@
       ctx.strokeRect(3, TOP + 3, WW - 6, WH - TOP - 6);
     }
     drawForts(time);
+    drawPlates(time);
     drawBushes(time);
     drawObstacles(time);
     drawDoors(time);
@@ -6903,10 +8639,15 @@
       if (seen) { ctx.save(); ctx.globalAlpha = 0.5; drawUnit(u, time); ctx.restore(); }
     });
     drawFireZones(time);
+    drawSwordRings(time);
+    drawPhantoms(time);
+    drawSubjectFx(time);
+    drawVortex(time);
+    drawFireWaves(time);
     drawOrbs(time);
     drawMountBolts(1 / 60);
     if (bossFight) drawBossFx(time);
-    drawFormSlots(); refreshOrderBar();
+    drawFormSlots(); refreshOrderBar(); drawScope(time);
     clouds.forEach(function (c) {
       ctx.globalAlpha = Math.min(1, c.time) * 0.35;
       ctx.fillStyle = "#4ddc3a";
@@ -7046,7 +8787,7 @@
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!paused) update(dt);
+    if (!paused && !ending) update(dt); // 播結局影片的時候遊戲暫停
     render(now / 1000);
     updateHudButtons();
     requestAnimationFrame(loop);
@@ -7054,7 +8795,7 @@
   requestAnimationFrame(loop);
 
   // 給測試用
-  window.__avd = { startMecha: function (b) { startMecha(b); }, get bossFx() { return bossFx; }, bossUltimate: function (b, id) { if (id) { var keep = BOSS_ULT_IDS; BOSS_ULT_IDS = [id]; bossUltimate(b); BOSS_ULT_IDS = keep; } else bossUltimate(b); }, get bossFight() { return bossFight; }, startBossFight: function (c) { startBossFight(c); }, get defOrder() { return defOrder; }, hitUnit: function () { return hitUnit.apply(null, arguments); }, get fireZones() { return fireZones; }, setBurn: function (u, o) { setBurn(u, o); }, setOrder: function (o) { setOrder(o); }, get siegeOrder() { return siegeOrder; }, formSlotPos: function (k, l) { return formSlotPos(k, l); }, cloudLightning: function (u) { return cloudLightning(u); }, get forts() { return forts; }, get orbs() { return orbs; }, showToast: function (h) { showToast(h); }, get mstat() { return mstat; }, rankOf: function (tp, team) { return rankOf(tp, team); }, refreshHome: function () { refreshHome(); refreshBadge(); }, profile: function () { return profileOf(1); }, skipIntro: function () { endIntro(false); }, get intro() { return intro; }, introSeek: function (t) { if (intro) { intro.waiting = false; intro.t0 = performance.now() / 1000 - t; intro.last = t; if (t < 1.8) intro.boomed = false; } }, touchOn: function () { return touchOn(); }, gardenOf: function () { return gardenOf(profileOf(1)); }, get state() { return state; }, get units() { return units; }, get obstacles() { return obstacles; }, get doors() { return doors; }, get siege() { return siege; }, setKillTime: function (t) { killTime = t; }, get bushes() { return bushes; }, get bullets() { return bullets; }, save: save, startBattle: startBattle, keys: keys };
+  window.__avd = { get vortexFx() { return vortexFx; }, get fireWaves() { return fireWaves; }, setTouchAim: function (a) { touchAim = a; }, aimFire: function (a) { pendingAimFire = a; }, get me() { return units.filter(function (q) { return q.player === 1; })[0]; }, get plates() { return plates; }, startEnding: function (t) { startEnding(t); }, get ending() { return ending; }, unlockAchieve: function (id) { return unlockAchieve(id); }, get octoFx() { return octoFx; }, get fishFx() { return fishFx; }, get treeFx() { return treeFx; }, get dropFx() { return dropFx; }, get phantoms() { return phantoms; }, swordPhantom: function (u) { return swordPhantom(u); }, get swordRings() { return swordRings; }, useUltimate: function (u, t) { useUltimate(u, t); }, attack: function (u, t, sp) { attack(u, t, sp || 0); }, startMecha: function (b) { startMecha(b); }, get bossFx() { return bossFx; }, bossUltimate: function (b, id) { if (id) { var keep = BOSS_ULT_IDS; BOSS_ULT_IDS = [id]; bossUltimate(b); BOSS_ULT_IDS = keep; } else bossUltimate(b); }, get bossFight() { return bossFight; }, startBossFight: function (c) { startBossFight(c); }, get defOrder() { return defOrder; }, hitUnit: function () { return hitUnit.apply(null, arguments); }, get fireZones() { return fireZones; }, setBurn: function (u, o) { setBurn(u, o); }, setOrder: function (o) { setOrder(o); }, get siegeOrder() { return siegeOrder; }, formSlotPos: function (k, l) { return formSlotPos(k, l); }, cloudLightning: function (u) { return cloudLightning(u); }, get forts() { return forts; }, get orbs() { return orbs; }, showToast: function (h) { showToast(h); }, get mstat() { return mstat; }, rankOf: function (tp, team) { return rankOf(tp, team); }, refreshHome: function () { refreshHome(); refreshBadge(); }, profile: function () { return profileOf(1); }, skipIntro: function () { endIntro(false); }, get intro() { return intro; }, introSeek: function (t) { if (intro) { intro.waiting = false; intro.t0 = performance.now() / 1000 - t; intro.last = t; if (t < 1.8) intro.boomed = false; } }, touchOn: function () { return touchOn(); }, gardenOf: function () { return gardenOf(profileOf(1)); }, get state() { return state; }, get units() { return units; }, get obstacles() { return obstacles; }, get doors() { return doors; }, get siege() { return siege; }, setKillTime: function (t) { killTime = t; }, get bushes() { return bushes; }, get bullets() { return bullets; }, save: save, startBattle: startBattle, keys: keys };
 
   // ===== 一開始 =====
   // ===== 開始：選語言 → 登入 → （新玩家）拿密碼 → 打名字、抽籤 → 首頁 =====
@@ -7071,6 +8812,51 @@
     } else mn.style.display = "none";
     show("loginScreen");
   }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-ending]") : null;
+    if (t && acct) startEnding(acct.role || roleOf(1));
+  });
+  // 📦 搬家面板的按鈕
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-move]") : null;
+    if (!t) return;
+    var ta = $("moveCode"), code = ta ? ta.value : "", msg = $("moveMsg");
+    if (code.indexOf("AVD") !== 0) return;
+    if (t.getAttribute("data-move") === "copy") {
+      var done = function () { msg.textContent = L("✅ 複製好了！到另一台的登入畫面貼上就可以了。", "✅ Copied! Paste it on the other device's login screen."); beep(880, 0.1, "triangle", 0.04); };
+      var old = function () { ta.select(); try { document.execCommand("copy"); done(); } catch (er) { msg.textContent = L("請長按上面的字，自己全選、複製。", "Please select the text above and copy it."); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, old); else old();
+    } else {
+      var a2 = document.createElement("a");
+      a2.href = URL.createObjectURL(new Blob([code], { type: "text/plain" }));
+      a2.download = L("天使大戰惡魔-帳號搬家碼-", "angel-vs-devil-account-") + (acct.name || save.name1 || "") + ".txt";
+      document.body.appendChild(a2); a2.click(); setTimeout(function () { URL.revokeObjectURL(a2.href); a2.remove(); }, 1000);
+      msg.textContent = L("✅ 存好了！把這個檔案傳到另一台，在登入畫面選它就可以了。", "✅ Saved! Send this file to the other device and pick it on the login screen.");
+    }
+  });
+  // 📥 登入畫面：匯入搬家碼
+  $("importToggle").onclick = function () { var b = $("importBox"); b.style.display = b.style.display === "none" ? "" : "none"; this.blur(); };
+  $("importText").addEventListener("keydown", function (e) { e.stopPropagation(); });
+  $("importFile").onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { $("importText").value = String(rd.result || ""); $("importMsg").textContent = L("檔案讀好了，按「匯入」吧！", "File loaded — press Import!"); }; rd.readAsText(f);
+  };
+  $("importBtn").onclick = function () {
+    var msgEl = $("importMsg");
+    unpackAccount($("importText").value).then(function (o) {
+      var pw = cleanPw(o.pw);
+      if (save.accounts[pw] && save.accounts[pw] !== o.a && !confirm(L("這台已經有這個帳號了。要用搬家碼裡的資料蓋過去嗎？（這台原本的會不見）", "This device already has this account. Replace it with the data from the code? (The data here will be lost)"))) return;
+      save.accounts[pw] = o.a; writeSave();
+      $("importText").value = ""; $("importBox").style.display = "none"; msgEl.textContent = "";
+      acct = save.accounts[pw]; curPw = pw;
+      showToast(L("📦 搬家成功！歡迎回來，你的密碼是 " + showPw(pw), "📦 Account moved! Welcome back — your password is " + showPw(pw)));
+      [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.12, "triangle", 0.05); }, k * 80); });
+      if (!acct.role) openDraw(); else openMenu("pageHome");
+    }, function () {
+      msgEl.textContent = L("❌ 這個搬家碼不對，請整串重新複製一次。", "❌ That code doesn't work — please copy the whole thing again.");
+      beep(160, 0.2, "square", 0.04);
+    });
+  };
   function doLogin() {
     var code = cleanPw($("pwInput").value);
     var a = save.accounts[code];
@@ -7079,7 +8865,7 @@
       beep(160, 0.2, "square", 0.04);
       return;
     }
-    acct = a; beep(784, 0.12, "triangle", 0.05);
+    acct = a; curPw = code; beep(784, 0.12, "triangle", 0.05);
     if (!acct.role) openDraw(); else openMenu("pageHome");
   }
   var pendingPw = "";
@@ -7088,7 +8874,7 @@
   $("newUserBtn").onclick = function () {
     pendingPw = newPassword();
     acct = newAccount();
-    save.accounts[pendingPw] = acct; writeSave();
+    save.accounts[pendingPw] = acct; curPw = pendingPw; writeSave();
     $("pwShow").textContent = showPw(pendingPw);
     show("pwScreen");
   };
