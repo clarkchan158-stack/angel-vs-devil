@@ -421,7 +421,7 @@
       <!-- 第 3 頁：新的首頁 -->
       <div id="pageHome" class="menuPage">
         <!-- 最左邊：背包、商店、融合機、花園 -->
-        <div class="sideMenu"><button class="btn small sideBtn" data-panel="bag" data-p="1" data-en="🎒 Bag">🎒 背包</button><button class="btn small sideBtn" data-panel="shop" data-p="1" data-en="🛒 Shop">🛒 商店</button><button class="btn small sideBtn" data-panel="fuse" data-p="1" data-en="🔀 Fusion">🔀 融合機</button><button class="btn small sideBtn" data-panel="garden" data-p="1" data-en="🌸 Garden">🌸 花園</button><button class="btn small sideBtn" data-panel="upgrade" data-p="1" data-en="⬆️ Upgrade">⬆️ 升級場</button><button class="btn small sideBtn" data-panel="achieve" data-p="1" data-en="🏅 Achievements">🏅 成就</button></div>
+        <div class="sideMenu"><button class="btn small sideBtn" data-panel="bag" data-p="1" data-en="🎒 Bag">🎒 背包</button><button class="btn small sideBtn" data-panel="shop" data-p="1" data-en="🛒 Shop">🛒 商店</button><button class="btn small sideBtn" data-panel="fuse" data-p="1" data-en="🔀 Fusion">🔀 融合機</button><button class="btn small sideBtn" data-panel="garden" data-p="1" data-en="🌸 Garden">🌸 花園</button><button class="btn small sideBtn" data-panel="upgrade" data-p="1" data-en="⬆️ Upgrade">⬆️ 升級場</button><button class="btn small sideBtn" data-panel="achieve" data-p="1" data-en="🏅 Achievements">🏅 成就</button><button id="adminSideBtn" class="btn small sideBtn" data-panel="admin" data-p="1" data-en="🛠️ Admin" style="display:none;background:linear-gradient(90deg,#ffd34d,#ff8a3c)">🛠️ 管理員</button></div>
         <!-- 最右邊：兌換碼 -->
         <div class="codeBox">
           <div class="codeTitle" data-en="🎁 Redeem code">🎁 兌換碼</div>
@@ -625,7 +625,14 @@
     ult: "Great Whirlpool", ultDesc: "A huge whirlpool at the nearest enemy sucks everyone nearby into the middle for 2.5 s, then the center explodes for 60 damage and knockback!" };
   CLASS_EN.windfire = { name: "Wind & Fire", desc: "Blows a 180° half-circle of blazing wind — everyone in front or to the sides gets hurt (front 13, other 7), pushed back a little and set on fire for 2 s! 120 HP. 3 bullets, +1 every second.",
     ult: "Road of Flames", ultDesc: "Blows a flaming tornado forward: every enemy in the way catches fire, and a row of fire stays on the ground for 4.5 s!" };
-  CLASS_IDS.push("chinese", "math", "social", "nature", "vortex", "windfire");
+  // ⛏️ 鑽地型
+  CLASSES.driller = { name: "鑽地型", icon: "⛏️", cd: 0.7, botCd: 1.4, mult: 2, dist: [200, 320], range: 380,
+    desc: "<b>鑽到地底下</b>，再從<b>敵人的面前鑽出來</b>，給他一記<b>上勾拳</b>（正面 20、其他 10），把他打得暈 0.5 秒！鑽在地下的時候打不到你。血很少，只有 80。子彈 3 顆，每 1.5 秒補 1 顆。",
+    ult: "地底世界", ultDesc: "整個人<b>鑽進地底世界</b> 10 秒，上面的人打不到你，你也<b>看不到上面的人</b>。上面有人<b>走來走去</b>，天花板就會<b>掉下屑屑</b>！走到屑屑那裡按普攻，就會<b>往上勾</b>，把對方<b>拖進地底</b>；在地底下你的傷害<b>多 50%</b>。被拖下去的人要 <b>30 秒</b>以後才能回到地面（如果還活著）。" };
+  CLASSES.driller.ammo = 3; CLASSES.driller.reload = 1.5; CLASSES.driller.hp = 80;
+  CLASS_EN.driller = { name: "Driller", desc: "<b>Burrows underground</b> and pops up <b>right in front of an enemy</b> with an <b>uppercut</b> (front 20, other 10) that stuns for 0.5 s! Can't be hit while underground. Very low HP (80). 3 bullets, +1 every 1.5 s.",
+    ult: "Underworld", ultDesc: "Dives into the <b>underworld</b> for 10 s — you can't see anyone above, but <b>crumbs fall</b> where someone walks! Attack under the crumbs to punch <b>up</b> and <b>drag them underground</b>, where you deal <b>+50%</b> damage. Dragged enemies come back up after <b>30 s</b> (if still alive)." };
+  CLASS_IDS.push("chinese", "math", "social", "nature", "vortex", "windfire", "driller");
   CLASS_IDS.forEach(function (id) {
     var C = CLASSES[id];
     C.zh = { name: C.name, desc: C.desc, ult: C.ult, ultDesc: C.ultDesc };
@@ -640,7 +647,7 @@
   function bioHitsNeed(u) { return u && u.cls === "medic" ? 7 : (u && u.cls === "bomber" ? 10 : BIO_HITS); } // 醫療兵只要 7 下、炸彈客 10 下
   // 生化模式：開啟 5 秒，跑快 25%、傷害 +25%、受到的傷害 -25%，這時候放的大招是生化版
   var BIO_TIME = 5, BIO_SPEED = 1.25, BIO_DMG = 1.25, BIO_SHIELD = 0.75;
-  var BIO_CLASSES = ["warrior", "sniper", "alchemist", "medic", "tank", "assassin", "bomber", "mage", "earth", "swordmage"];
+  var BIO_CLASSES = ["warrior", "sniper", "alchemist", "medic", "tank", "assassin", "bomber", "mage", "earth", "swordmage", "math"]; // 📐 數學型：青春噩夢
   // 🔮 魔法師生化：把敵人關進很大的魔法寶珠，裡面一直被雷電打；只有魔法師打得到裡面的人
   var ORB_R = 95, ORB_ZAP = 0.4, ORB_DMG = 12, ZAP_STUN = 0.3, ORB_END_STUN = 1, orbs = []; // 雷電 12 傷害；每劈一次麻痺 0.3 秒，寶珠消失後再麻痺 1 秒
   function trappedOrb(u) { for (var i = 0; i < orbs.length; i++) if (orbs[i].target === u) return orbs[i]; return null; }
@@ -775,7 +782,7 @@
   // 異世界：在同一個世界的人才看得到、打得到彼此（0 = 一般世界）
   function sameRealm(a, b) { return (a && a.realm || 0) === (b && b.realm || 0); }
   // 打不打得到：開異世界的刺客裡外都打得到；其他人只打得到同一個世界的人
-  function canHit(att, tgt) { return !att || att.realmOwner || sameRealm(att, tgt); }
+  function canHit(att, tgt) { return !att || att.realmOwner || (att.digger && att.realm === 2) || sameRealm(att, tgt); } // ⛏️ 在地底的鑽地型看得到、打得到上面的人
   var REALM_RANGE = 350;
   function openRealm(u) {
     u.realm = 1; u.realmOwner = true;
@@ -790,7 +797,7 @@
     return pulled;
   }
   function closeRealm() {
-    units.forEach(function (q) { q.realmOwner = false; if (q.realm) { q.realm = 0; addSparks(q.x, q.y, "#b388ff", 8); } });
+    units.forEach(function (q) { q.realmOwner = false; if (q.realm === 1) { q.realm = 0; addSparks(q.x, q.y, "#b388ff", 8); } }); // 只關異世界，地底世界不關
   }
   function hasBio(u) {
     if (!u || BIO_CLASSES.indexOf(u.cls) < 0) return false; // 還沒做生化異能的職業就沒有
@@ -866,6 +873,24 @@
     if (curPw && acct) { save.accounts[curPw] = acct; writeSave(); return curPw; } // 保險：帳號不見了就放回去
     return curPw;
   }
+  // 🛠️ 管理員帳號：在登入的密碼格打這 6 個數字就會進去（不要告訴別人！）
+  var ADMIN_CODE = "ADMIN", ADMIN_COINS = 99999999, ADMIN_GIFT = 200, ADMIN_WEEKS = 4;
+  function weekNo(t) { return Math.floor(((t || Date.now()) / 86400000 + 3) / 7); } // 第幾個禮拜（禮拜一開始）
+  function isAdminPw(code) { return /^\d{6}$/.test(code) && !(save.accounts[code] && !save.accounts[code].admin); } // 打任何 6 個數字（不是別人的舊帳號）就是管理員
+  function isAdmin() { return !!(acct && acct.admin); }
+  function adminGiftReady(a) { // 連續 4 個禮拜都有來，而且上次送完以後又滿 4 個禮拜
+    if (!a || !a.admin) return false;
+    var w = weekNo(), wk = a.adminWeeks || [];
+    for (var i = 0; i < ADMIN_WEEKS; i++) if (wk.indexOf(w - i) < 0) return false;
+    return (a.adminPaidWeek === undefined ? -999 : a.adminPaidWeek) <= w - ADMIN_WEEKS;
+  }
+  function tuneCode() { var t = tuneOf(), f = function (v) { var n = Math.round(v * 4); return (n < 10 ? "0" : "") + n; }; return "GT" + f(t.myAtk) + f(t.foeAtk) + f(t.foeHp); }
+  function applyTuneCode(code) { // 打「遊戲設定碼」：這台也用管理員調的強度
+    var m = /^GT(\d\d)(\d\d)(\d\d)$/.exec(code); if (!m) return false;
+    var v = [m[1], m[2], m[3]].map(function (x) { return Math.min(12, Math.max(1, +x)) / 4; });
+    save.tune = { myAtk: v[0], foeAtk: v[1], foeHp: v[2] }; writeSave(); return v;
+  }
+  function tuneOf() { var t = save.tune || {}; return { myAtk: t.myAtk || 1, foeAtk: t.foeAtk || 1, foeHp: t.foeHp || 1 }; }
   function cleanPw(t) { return String(t).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function newAccount(name, role) {
     var a = { name: name || "", role: role || null, cls: "warrior", coins: 100, points: 0, wins: 0, kills: 0, cards: [], played: false };
@@ -981,6 +1006,7 @@
     if (acct.points === undefined) acct.points = 0;
     if (acct.totalPoints === undefined) acct.totalPoints = (acct.kills || 0) * POINT_KILL; // 以前的帳號：用打倒的數量算回來
     if (acct.rewardedPts === undefined) acct.rewardedPts = 0;
+    if (acct.admin) acct.coins = ADMIN_COINS; // 🛠️ 管理員：金幣用不完
     return acct;
   }
   // ===== 🔷 總點數獎勵：每到 100、200、300…… 點，就送 50 金幣 =====
@@ -1066,6 +1092,14 @@
   // ===== 😇 天使之心／😈 惡魔之心：升到 Lv.7 才能買（天使只能買天使之心、惡魔只能買惡魔之心）=====
   var HEART_TIME = 10, HEART_CD = 5; // 變身按下去有效 10 秒，結束後冷卻 5 秒
   function heartOn(u) { return !!(u && u.heart && u.heartOn > 0); }
+  // 🎄 聖誕節大特價：到 2026 年 12 月 31 日晚上 11:59，商店裡全部半價
+  var XMAS_END = new Date(2026, 11, 31, 23, 59, 59).getTime(), XMAS_OFF = 0.5;
+  function xmasSale() { return Date.now() <= XMAS_END; }
+  function price(n) { return xmasSale() ? Math.ceil(n * XMAS_OFF) : n; }
+  function priceTag(n) { // 特價時：原價劃掉，旁邊寫特價
+    return xmasSale() ? '<s style="opacity:.6">' + n + '</s> 🎄' + price(n) : '' + n;
+  }
+  var WING_PRICE = 2000; // 🔥 火焰之翼
   var HEART_LV = 7, HEART_PRICE = 2000, HEART_HP_ADD = 100, HEART_ATK_ADD = 10, HEART_DEF = 0.9, DEVIL_STEAL = 0.1, WAVE_PCT = 0.1; // 變身：血量 +100、攻擊 +10、受到的傷害少 10%
   var HEART_INFO = {
     warrior: {
@@ -1195,6 +1229,7 @@
     social:    { col: ["#f0b43c", "#8a5a14"], pants: ["#6b8a3a", "#3a4a1a"], w: 1.1 },              // 黃色探險家衣服
     nature:    { col: ["#58c060", "#226b2a"], pants: ["#8a6a3a", "#4a3418"], w: 1.05 },             // 綠色葉子衣服
     vortex:    { col: ["#3fa0e8", "#1a3f7a"], pants: ["#2a7ac0", "#142a55"], w: 1.0, robe: true },  // 藍色水波長袍
+    driller:   { col: ["#e8a23a", "#6b3a12"], pants: ["#8a5a2a", "#3a2210"], w: 0.95 },             // 橘色工作服
     windfire:  { col: ["#ff8a3c", "#8a1f10"], pants: ["#c45a1a", "#4a1008"], w: 1.0 }               // 橘紅色的風火衣
   };
   // ⚜️ 畫一把飛劍：(x, y) 是劍的中間，a 是劍尖的方向，len 是長度，glow 是發光的強度
@@ -1211,6 +1246,40 @@
     c.fillStyle = "#ffd60a"; c.beginPath(); c.arc(-h * 0.78, 0, len * 0.05, 0, Math.PI * 2); c.fill();                  // 尾端的寶石
     c.restore();
   }
+  var KID_WING = null; // 現在要畫的翅膀造型（"fire" = 🔥 火焰之翼）
+  function drawFireWings(c, x, y, r, t) {
+    var flap = Math.sin(t * 6) * 0.14;
+    c.save(); c.globalCompositeOperation = "source-over";
+    for (var side = -1; side <= 1; side += 2) {
+      c.save(); c.translate(x + side * r * 0.12, y - r * 0.15); c.rotate(side * flap);
+      // 一根一根火焰羽毛：從裡到外越來越長，尖端會跳動
+      for (var k = 4; k >= 0; k--) {
+        var len = r * (0.8 + k * 0.2), ang = -1.05 + k * 0.36, fl = 1 + 0.12 * Math.sin(t * 14 + k * 1.9 + side);
+        var ex = side * Math.cos(ang) * len * fl, ey = Math.sin(ang) * len * fl;
+        var nx = -Math.sin(ang) * r * 0.15, ny = Math.cos(ang) * r * 0.15;
+        var g = c.createLinearGradient(0, 0, ex, ey);
+        g.addColorStop(0, "#ffef8a"); g.addColorStop(0.45, "#ff9a1f"); g.addColorStop(1, "rgba(220,30,10,0.85)");
+        c.fillStyle = g; c.shadowColor = "#ff6a00"; c.shadowBlur = r * 0.35; // 火在發光
+        c.beginPath(); c.moveTo(side * nx * 0.4, -ny * 0.4);
+        c.quadraticCurveTo(ex * 0.5 + side * nx, ey * 0.5 - ny, ex, ey);
+        c.quadraticCurveTo(ex * 0.55 - side * nx, ey * 0.55 + ny, side * -nx * 0.4, ny * 0.4);
+        c.closePath(); c.fill();
+      }
+      c.shadowBlur = 0;
+      // 翅膀中間亮亮的核心
+      c.fillStyle = "rgba(255,250,200,0.8)"; c.beginPath(); c.ellipse(side * r * 0.22, -r * 0.12, r * 0.16, r * 0.07, side * -0.5, 0, Math.PI * 2); c.fill();
+      // 飄起來的小火花
+      for (var sp = 0; sp < 4; sp++) {
+        var ph = (t * 1.3 + sp * 0.25 + (side > 0 ? 0.12 : 0)) % 1;
+        var sx2 = side * r * (0.4 + 0.9 * ((sp * 37) % 10) / 10), sy2 = -r * 0.3 - ph * r * 0.9;
+        c.globalAlpha = 1 - ph; c.fillStyle = sp % 2 ? "#ffd34d" : "#ff5a14";
+        c.beginPath(); c.arc(sx2, sy2, r * 0.035 * (1 - ph * 0.5), 0, Math.PI * 2); c.fill();
+      }
+      c.globalAlpha = 1;
+      c.restore();
+    }
+    c.restore();
+  }
   function drawKid(c, team, x, y, r, t, cls) {
     var ang = team === "angel", H = headOf(x, y, r), hx = H.hx, hy = H.hy, hr = H.hr;
     var flap = Math.sin(t * 6) * 0.12, step = Math.sin(t * 8) * r * 0.05, wave = Math.sin(t * 5);
@@ -1223,9 +1292,10 @@
     c.save(); c.lineJoin = "round"; c.lineCap = "round";
 
     // ---------- 背後 ----------
+    if (KID_WING === "fire") drawFireWings(c, x, y, r, t); // 🔥 火焰之翼（換掉原本的翅膀）
     if (ang) {
       // 大大的羽毛翅膀（三層）
-      for (var side = -1; side <= 1; side += 2) {
+      for (var side = -1; side <= 1 && KID_WING !== "fire"; side += 2) {
         c.save(); c.translate(x + side * r * 0.12, y - r * 0.12); c.rotate(side * flap);
         for (var k = 3; k >= 0; k--) {
           c.beginPath();
@@ -1244,7 +1314,7 @@
       c.closePath(); c.fill(); ol(r * 0.025);
     } else {
       // 大蝙蝠翅膀
-      for (var s1 = -1; s1 <= 1; s1 += 2) {
+      for (var s1 = -1; s1 <= 1 && KID_WING !== "fire"; s1 += 2) {
         c.save(); c.translate(x + s1 * r * 0.15, y - r * 0.18); c.rotate(s1 * flap);
         c.beginPath();
         c.moveTo(0, -r * 0.05); c.lineTo(s1 * r * 0.35, -r * 0.45); c.lineTo(s1 * r * 0.85, -r * 0.4);
@@ -1340,6 +1410,10 @@
     } else if (cls === "assassin") {  // 紅色腰帶
       c.fillStyle = "#b3122a"; c.fillRect(x - r * 0.18, y + r * 0.15, r * 0.36, r * 0.06);
       c.beginPath(); c.moveTo(x + r * 0.1, y + r * 0.2); c.lineTo(x + r * 0.2, y + r * 0.4); c.lineTo(x + r * 0.14, y + r * 0.4); c.closePath(); c.fill();
+    } else if (cls === "driller") {   // 工作服上的吊帶和口袋
+      c.strokeStyle = "#5a3412"; c.lineWidth = r * 0.04;
+      c.beginPath(); c.moveTo(x - r * 0.14, y - r * 0.25); c.lineTo(x - r * 0.1, y + r * 0.15); c.moveTo(x + r * 0.14, y - r * 0.25); c.lineTo(x + r * 0.1, y + r * 0.15); c.stroke();
+      c.fillStyle = "#c9822a"; c.fillRect(x - r * 0.1, y + r * 0.02, r * 0.2, r * 0.12);
     } else if (cls === "vortex") {    // 衣服上的漩渦圖案
       c.strokeStyle = "#bfe6ff"; c.lineWidth = r * 0.035; c.beginPath();
       for (var vk = 0; vk < 26; vk++) { var va = vk * 0.5, vr = r * 0.01 + vk * r * 0.007; c.lineTo(x + Math.cos(va) * vr, y + Math.sin(va) * vr); } c.stroke();
@@ -1621,6 +1695,18 @@
       og.addColorStop(0, "rgba(255,255,255," + glowO + ")"); og.addColorStop(0.4, "rgba(180,120,255," + (0.8 * glowO) + ")"); og.addColorStop(1, "rgba(120,60,255,0)");
       c.fillStyle = og; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.72, r * 0.2, 0, Math.PI * 2); c.fill();
       c.fillStyle = "#c9a0ff"; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.72, r * 0.08, 0, Math.PI * 2); c.fill();
+    } else if (cls === "driller") {
+      // 頭上戴著有燈的安全帽，手上拿著會轉的鑽頭
+      c.fillStyle = "#ffd34d"; c.beginPath(); c.arc(hx, hy - hr * 0.35, hr * 0.92, Math.PI, 0); c.closePath(); c.fill(); c.strokeStyle = "#1a1020"; c.lineWidth = r * 0.025; c.stroke();
+      c.fillRect(hx - hr * 1.05, hy - hr * 0.4, hr * 2.1, hr * 0.16);
+      c.fillStyle = "#fffbe0"; c.beginPath(); c.arc(hx, hy - hr * 0.85, hr * 0.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "rgba(255,225,90,0.4)"; c.beginPath(); c.moveTo(hx, hy - hr * 0.85); c.lineTo(hx + hr * 2.2, hy - hr * 1.5); c.lineTo(hx + hr * 2.2, hy - hr * 0.2); c.closePath(); c.fill();
+      var dx0 = rx + r * 0.05, dy0 = ry - r * 0.1, dl = r * 0.5, spin = t * 25;
+      c.fillStyle = "#4a4a55"; c.fillRect(dx0 - r * 0.08, dy0 - r * 0.07, r * 0.16, r * 0.14); // 把手
+      c.fillStyle = "#b8c0cc"; c.beginPath(); c.moveTo(dx0 + r * 0.08, dy0 - r * 0.1); c.lineTo(dx0 + dl, dy0); c.lineTo(dx0 + r * 0.08, dy0 + r * 0.1); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = "#6a7280"; c.lineWidth = r * 0.02; c.beginPath(); // 鑽頭上轉動的螺紋
+      for (var dk = 0; dk < 4; dk++) { var fx2 = dx0 + r * 0.1 + ((dk / 4 + spin * 0.05) % 1) * (dl - r * 0.12), hh2 = r * 0.1 * (1 - (fx2 - dx0) / dl); c.moveTo(fx2, dy0 - hh2); c.lineTo(fx2 + r * 0.05, dy0 + hh2); }
+      c.stroke();
     } else if (cls === "vortex") {
       // 手上轉著一顆小水球
       var vb = t * 6;
@@ -1769,7 +1855,7 @@
   }
   // 說明頁的職業介紹
   function buildClassHelp() {
-    $("classHelp").innerHTML = "<b>" + L("十六種職業", "Sixteen Classes") + "</b><br>" + CLASS_IDS.map(function (id) {
+    $("classHelp").innerHTML = "<b>" + L("十七種職業", "Seventeen Classes") + "</b><br>" + CLASS_IDS.map(function (id) {
       var C = CLASSES[id];
       return C.icon + " <b>" + C.name + "</b>：" + C.desc + "<br>　🌟 " + L("大絕招", "Ultimate") + "「" + C.ult + "」：" + C.ultDesc;
     }).join("<br>");
@@ -2031,10 +2117,16 @@
         html += '<div class="section textSec"><h3>' + L('🔁 點數自動換金幣', '🔁 Points turn into coins automatically') + '</h3><p>' +
           L('現在有 🔷 <b>' + pts + '</b> 點數。每滿 <b>' + POINTS_PER_COIN + '</b> 點數，就會<b>自動</b>換成 <b>' + COINS_PER_TRADE + '</b> 金幣，不用按按鈕！（打倒一個敵人得 ' + POINT_KILL + ' 點數；再 ' + (POINTS_PER_COIN - pts) + ' 點數就會換）',
             'You have 🔷 <b>' + pts + '</b> points. Every <b>' + POINTS_PER_COIN + '</b> points <b>automatically</b> become <b>' + COINS_PER_TRADE + '</b> coins! (each knockout gives ' + POINT_KILL + ' points; ' + (POINTS_PER_COIN - pts) + ' more to go)') + '</p></div>';
-        html += '<div class="section cardsSec"><h3>' + L('🃏 買卡片（每張 ' + CARD_PRICE + ' 金幣）', '🃏 Buy cards (' + CARD_PRICE + ' coins each)') + '</h3><div class="cardGrid">';
+        if (xmasSale()) { // 🎄 聖誕節大特價的大看板
+          var xDays = Math.max(0, Math.ceil((XMAS_END - Date.now()) / 86400000));
+          html += '<div class="section textSec" style="background:linear-gradient(90deg,#b3122a,#1f7a3a);color:#fff;text-align:center;border:3px solid #ffd34d">' +
+            '<h3 style="color:#fff">' + L('🎄🎅 聖誕節大特價！商店裡全部 <b>半價</b>！🎁', '🎄🎅 Christmas Sale! Everything in the shop is <b>half price</b>! 🎁') + '</h3><p>' +
+            L('只到 <b>12 月 31 日</b>，還剩 <b>' + xDays + '</b> 天，快來買！', 'Only until <b>December 31</b> — <b>' + xDays + '</b> days left!') + '</p></div>';
+        }
+        html += '<div class="section cardsSec"><h3>' + L('🃏 買卡片（每張 ' + priceTag(CARD_PRICE) + ' 金幣）', '🃏 Buy cards (' + priceTag(CARD_PRICE) + ' coins each)') + '</h3><div class="cardGrid">';
         CLASS_IDS.forEach(function (id) {
           html += '<div class="itemCard">' + cardHtml(id, 1, '<button class="btn small" data-buy="' + id + '"' +
-            (pr.coins < CARD_PRICE ? " disabled" : "") + '>💰 ' + CARD_PRICE + L(' 購買', ' Buy') + '</button>') + '</div>';
+            (pr.coins < price(CARD_PRICE) ? " disabled" : "") + '>💰 ' + priceTag(CARD_PRICE) + L(' 購買', ' Buy') + '</button>') + '</div>';
         });
         html += '</div></div>';
       }
@@ -2084,11 +2176,25 @@
             '<b>' + mm.icon + ' ' + L(mm.name, mm.en) + '</b><div class="small">' + L(mm.desc, mm.descEn) + '</div>' +
             '<div class="small">' + L('🏃 速度 ×' + mm.speed, '🏃 Speed ×' + mm.speed) + '</div>' +
             (have ? '<div class="small">' + L('✅ 已經擁有', '✅ Owned') + '</div>'
-                  : '<button class="btn small" data-buymount="' + mid + '"' + (pr.coins < mm.price ? ' disabled' : '') + '>💰 ' + mm.price + L(' 購買', ' Buy') + '</button>') +
+                  : '<button class="btn small" data-buymount="' + mid + '"' + (pr.coins < price(mm.price) ? ' disabled' : '') + '>💰 ' + priceTag(mm.price) + L(' 購買', ' Buy') + '</button>') +
             '</div>';
         });
         html += '</div></div>';
         setTimeout(drawMountPics, 0);
+        // 🔥 造型：火焰之翼
+        var haveW = pr.wings && pr.wings.fire, wearW = pr.wing === "fire";
+        html += '<div class="section"><h3>' + L('🔥 造型', '🔥 Looks') + '</h3><div class="cardGrid">' +
+          '<div class="itemCard' + (wearW ? ' using' : '') + '" style="max-width:220px"><canvas class="mountPic" id="wingPic" width="150" height="130"></canvas>' +
+          '<b>' + L('🔥 火焰之翼', '🔥 Wings of Fire') + '</b><div class="small">' +
+          L('把背後的翅膀換成<b>一對熊熊燃燒的火焰翅膀</b>，會一直冒火花！天使、惡魔都可以穿（只是好看，不會變強）。', 'Swap your wings for a pair of <b>blazing fire wings</b> that throw sparks! Angels and devils can both wear them (just for looks).') + '</div>' +
+          (haveW ? '<button class="btn small" data-wing="' + (wearW ? 'off' : 'fire') + '">' + (wearW ? L('✅ 穿著中（按一下脫下）', '✅ Wearing (tap to remove)') : L('穿上', 'Wear')) + '</button>'
+                 : '<button class="btn small" data-buywing="fire"' + (pr.coins < price(WING_PRICE) ? ' disabled' : '') + '>💰 ' + priceTag(WING_PRICE) + L(' 購買', ' Buy') + '</button>') +
+          '</div></div></div>';
+        setTimeout(function () { // 畫出穿上火焰之翼的樣子
+          var wc = document.getElementById("wingPic"); if (!wc) return;
+          var g2 = wc.getContext("2d"); g2.clearRect(0, 0, wc.width, wc.height);
+          KID_WING = "fire"; drawChar(g2, roleOf(1), 75, 74, 40, performance.now() / 1000, save.cls1); KID_WING = null;
+        }, 0);
         // 🧬 生化異能（戰士、狙擊手）
         var bioList = [
           { cls: "warrior", icon: "⚔️🧬", name: L("戰士・生化異能", "Warrior · Bio Power"),
@@ -2109,6 +2215,9 @@
           { cls: "swordmage", icon: "⚜️🧬", name: L("劍術師・生化異能：劍之幻影", "Sword Master · Bio: Phantom Swords"),
             what: L("這時候放<b>大招</b>，會變成「劍之幻影」：<b>天上掉下一圈幻影劍</b>，把最近的敵人圍起來！敵人<b>還是可以走出去</b>，但是<b>碰到劍會受傷</b>；如果在圈圈<b>中間待超過 1 秒</b>，地上就會<b>刺出一大堆劍</b>，造成<b>超大傷害</b>！",
                     "your <b>ultimate</b> becomes Phantom Swords: <b>phantom swords rain down</b> in a ring around the nearest enemy! They <b>can still walk out</b>, but <b>touching a sword hurts</b>; stay in the middle <b>more than 1 s</b> and <b>a forest of swords stabs up</b> from the ground for <b>huge damage</b>!") },
+          { cls: "math", icon: "📐🧬", name: L("數學型・生化異能：青春噩夢", "Math · Bio: Youth Nightmare"),
+            what: L("這時候放<b>大招</b>，會變成「青春噩夢」：最近的敵人那裡，<b>一大堆考卷從天上掉下來</b> 4 秒（每秒 20 張）！考卷上都是紅筆寫的爛分數，被砸到的人<b>每張扣 9</b>，還會<b>頭暈一下下</b>！",
+                    "your <b>ultimate</b> becomes Youth Nightmare: <b>a storm of exam papers falls from the sky</b> on the nearest enemy for 4 s (20 per second)! Each paper that hits deals <b>9 damage</b> and makes them <b>dizzy</b> for a moment!") },
           { cls: "mage", icon: "🔮🧬", name: L("魔法師・生化異能", "Mage · Bio Power"),
             what: L("這時候放<b>大招</b>，會把<b>最近的敵人關進一顆很大的魔法寶珠</b> 5 秒（有 🔮 記號的優先）：他<b>出不來</b>，在裡面<b>一直被雷電打</b>，而且會<b>麻痺</b>（不能動、不能打）！寶珠像一面牆，<b>外面的人打不到他、他也打不出來</b>，但<b>魔法師的光球會穿牆，所以你打得到他</b>！關住<b>兩個人以上</b>時，寶珠之間會有一條<b>電繩</b>，敵人碰到就會受傷！",
                     "your <b>ultimate traps the nearest enemy in a giant magic orb</b> for 5 s (marked ones first): they <b>can't get out</b> and <b>keep getting zapped and paralyzed by lightning</b>! The orb is a wall — <b>nobody can hit them and they can't hit out</b>, but <b>your magic orbs pass through walls, so you can</b>! Trap <b>two or more</b> and an <b>electric rope</b> links the orbs — enemies touching it get hurt!") },
@@ -2126,7 +2235,7 @@
             '<div class="small">' + L('需要：' + CLASSES[bi.cls].icon + ' ' + CLASSES[bi.cls].name + ' ★' + BIO_NEED_STAR + ' 以上（你現在 ★' + bStar + '）',
                                       'Needs: ' + CLASSES[bi.cls].icon + ' ' + CLASSES[bi.cls].name + ' ★' + BIO_NEED_STAR + '+ (you have ★' + bStar + ')') + '</div>' +
             (owned ? '<div class="small">' + L('✅ 已經擁有', '✅ Owned') + '</div>'
-                   : '<button class="btn small" data-bio="' + bi.cls + '"' + (bStar < BIO_NEED_STAR || pr.coins < BIO_PRICE ? ' disabled' : '') + '>💰 ' + BIO_PRICE + L(' 購買', ' Buy') + '</button>') +
+                   : '<button class="btn small" data-bio="' + bi.cls + '"' + (bStar < BIO_NEED_STAR || pr.coins < price(BIO_PRICE) ? ' disabled' : '') + '>💰 ' + priceTag(BIO_PRICE) + L(' 購買', ' Buy') + '</button>') +
             '</div>';
         });
         html += '</div></div>';
@@ -2148,7 +2257,7 @@
         else if (owned) heartHtml = '<div class="small">✅ ' + L('已經擁有', 'Owned: ') + heartName(myTeam) + L('（變身「' + hi.name + '」）', ' (' + hi.en + ')') + '</div>';
         else if (lv < HEART_LV) heartHtml = '<div class="small">🔒 ' + L('升到 Lv.' + HEART_LV + ' 才能買' + heartName(myTeam) + '（變身「' + hi.name + '」）', 'Reach Lv.' + HEART_LV + ' to buy the ' + heartName(myTeam) + ' (' + hi.en + ')') + '</div>';
         else heartHtml = '<div class="small">' + L('變身「<b>' + hi.name + '</b>」：' + hi.what, 'Transform into <b>' + hi.en + '</b>: ' + hi.whatEn) + '</div>' +
-          '<button class="btn small" data-heart="' + cid + '"' + (pr.coins < HEART_PRICE ? ' disabled' : '') + '>' + L('買', 'Buy ') + heartName(myTeam) + '（💰' + HEART_PRICE + '）</button>';
+          '<button class="btn small" data-heart="' + cid + '"' + (pr.coins < price(HEART_PRICE) ? ' disabled' : '') + '>' + L('買', 'Buy ') + heartName(myTeam) + '（💰' + priceTag(HEART_PRICE) + '）</button>';
         html += '<div class="itemCard" style="min-width:240px;max-width:300px">' + cardHtml(cid, MAX_STAR, '') +
           '<div><b>Lv.' + lv + '</b> / ' + LV_MAX + '</div>' +
           '<div class="small">❤️ ⚔️ 🛡️ ' + L('都是', 'all') + ' ×' + mul + '</div>' +
@@ -2158,6 +2267,32 @@
       });
       if (!anyMax) html += '<p class="keys">' + L('你還沒有 ★7 的角色。先到 🔀 融合機把卡片合到 ★7 吧！', 'No ★7 characters yet. Fuse cards up to ★7 first!') + '</p>';
       html += '</div></div>';
+    } else if (panelKind === "admin" && isAdmin()) {
+      var tn = tuneOf(), wkA = acct.adminWeeks || [], wNow = weekNo(), streak = 0;
+      while (wkA.indexOf(wNow - streak) >= 0) streak++;
+      $("panelTitle").innerHTML = L("🛠️ 管理員", "🛠️ Admin");
+      html += '<div class="fuseMsg">' + fuseMsg + '</div>';
+      html += '<div class="section textSec"><h3>' + L('💰 金幣用不完', '💰 Unlimited coins') + '</h3><p>' +
+        L('管理員的金幣永遠是 ' + ADMIN_COINS + '，怎麼買都不會少。到 🛒 商店<b>長按「購買」</b>卡片，就會一直買、一直買，放開才停！', 'Admin coins never run out. In 🛒 Shop, <b>hold a card\'s Buy button</b> to keep buying until you let go!') + '</p></div>';
+      var sl = function (key, name, val) {
+        return '<div class="row" style="align-items:center;gap:10px"><b style="min-width:150px">' + name + '</b>' +
+          '<input type="range" min="0.25" max="3" step="0.25" value="' + val + '" data-tune="' + key + '" style="width:220px">' +
+          '<b id="tuneVal_' + key + '">×' + val + '</b></div>';
+      };
+      html += '<div class="section"><h3>' + L('🎚️ 調整遊戲強度', '🎚️ Game strength') + '</h3><p class="keys">' +
+        L('拉一拉就會改，<b>這台電腦上所有人</b>玩的時候都會照這個（×1 是原本的樣子）。', 'Drag to change. It applies to <b>everyone on this device</b> (×1 = normal).') + '</p>' +
+        sl("myAtk", L('⚔️ 我們打人的傷害', '⚔️ Our damage'), tn.myAtk) +
+        sl("foeAtk", L('👿 敵人打人的傷害', '👿 Enemy damage'), tn.foeAtk) +
+        sl("foeHp", L('❤️ 敵人的血量', '❤️ Enemy HP'), tn.foeHp) +
+        '<div class="row"><button class="btn small gray" data-tunereset="1">' + L('↩️ 全部變回 ×1', '↩️ Reset all to ×1') + '</button></div>' +
+        '<p class="keys">' + L('📲 <b>讓別的手機、平板、電腦（不管哪個版本）也一樣</b>：在那一台首頁的 <b>🎁 兌換碼</b> 打這個「遊戲設定碼」：', '📲 <b>To use the same strength on other devices</b>, type this code into <b>🎁 Redeem</b> there:') +
+        ' <b id="tuneCodeShow" style="font-size:22px;color:#ffd34d;letter-spacing:2px">' + tuneCode() + '</b></p></div>';
+      var ready = adminGiftReady(acct);
+      html += '<div class="section textSec"><h3>' + L('📅 每個禮拜都來管理', '📅 Come every week') + '</h3><p>' +
+        L('已經連續 <b>' + streak + '</b> 個禮拜有來（要連續 ' + ADMIN_WEEKS + ' 個禮拜，大約一個月）。', 'You came <b>' + streak + '</b> weeks in a row (need ' + ADMIN_WEEKS + ', about a month).') + '</p>' +
+        (ready ? '<p>' + L('🎁 <b>可以領獎了！</b>打你自己另一個帳號的密碼，送它 <b>' + ADMIN_GIFT + ' 金幣</b>：', '🎁 <b>Reward ready!</b> Type the password of one of your own accounts to send it <b>' + ADMIN_GIFT + ' coins</b>:') + '</p>' +
+                 '<div class="row"><input id="adminGiftPw" class="nameBox" maxlength="9" style="width:140px" inputmode="numeric" placeholder="' + L('帳號密碼', 'Password') + '"><button class="btn small" data-admingift="1">' + L('🎁 送 ' + ADMIN_GIFT + ' 金幣', '🎁 Send ' + ADMIN_GIFT) + '</button></div>'
+               : '<p class="keys">' + L('連續來滿 ' + ADMIN_WEEKS + ' 個禮拜，這裡就會通知你，可以送自己一個帳號 ' + ADMIN_GIFT + ' 金幣（送完以後要再來滿 ' + ADMIN_WEEKS + ' 個禮拜）。', 'After ' + ADMIN_WEEKS + ' weeks in a row you can send ' + ADMIN_GIFT + ' coins to one of your accounts.') + '</p>') + '</div>';
     } else if (panelKind === "achieve") {
       var got0 = (acct && acct.achieves) || {}, nGot = ACHIEVES.filter(function (q) { return got0[q.id]; }).length;
       $("panelTitle").innerHTML = L("🏅 成就", "🏅 Achievements") + "　" + nGot + " / " + ACHIEVES.length;
@@ -2358,8 +2493,8 @@
     var p = panelP, pr = profileOf(p);
     if (t.getAttribute("data-heart")) {
       var hc = t.getAttribute("data-heart"), hinfo = HEART_INFO[hc] && HEART_INFO[hc][roleOf(1)];
-      if (hinfo && levelTotal(hc) >= HEART_LV && pr.coins >= HEART_PRICE && !(pr.hearts && pr.hearts[hc])) {
-        pr.coins -= HEART_PRICE; pr.hearts = pr.hearts || {}; pr.hearts[hc] = true; writeSave();
+      if (hinfo && levelTotal(hc) >= HEART_LV && pr.coins >= price(HEART_PRICE) && !(pr.hearts && pr.hearts[hc])) {
+        pr.coins -= price(HEART_PRICE); pr.hearts = pr.hearts || {}; pr.hearts[hc] = true; writeSave();
         fuseMsg = L("✨ 買到了" + heartName(roleOf(1)) + "！" + CLASSES[hc].icon + " " + CLASSES[hc].name + " 變身成「" + hinfo.name + "」！",
                     "✨ Got the " + heartName(roleOf(1)) + "! " + CLASSES[hc].icon + " " + CLASSES[hc].name + " becomes " + hinfo.en + "!");
         [523, 659, 784, 1047, 1319].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "triangle", 0.06); }, k * 90); });
@@ -2384,10 +2519,36 @@
       renderPanel();
       return;
     }
+    if (t.getAttribute("data-tunereset")) { save.tune = {}; writeSave(); fuseMsg = L("↩️ 全部變回 ×1 了", "↩️ Back to ×1"); renderPanel(); return; }
+    if (t.getAttribute("data-admingift")) {
+      var gpw = cleanPw(($("adminGiftPw") || {}).value || ""), ga2 = save.accounts[gpw];
+      if (!adminGiftReady(acct)) fuseMsg = L("還不能領喔", "Not ready yet");
+      else if (!ga2 || ga2.admin) fuseMsg = L("❌ 找不到這個帳號（不能送給管理員自己）", "❌ Account not found (can't be the admin)");
+      else {
+        ga2.coins = (ga2.coins || 0) + ADMIN_GIFT; acct.adminPaidWeek = weekNo(); writeSave();
+        fuseMsg = L("🎁 送出 " + ADMIN_GIFT + " 金幣給「" + esc(ga2.name || showPw(gpw)) + "」了！", "🎁 Sent " + ADMIN_GIFT + " coins!");
+        [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.12, "triangle", 0.05); }, k * 80); });
+      }
+      renderPanel(); return;
+    }
+    if (t.getAttribute("data-buywing")) {
+      if (pr.coins >= price(WING_PRICE) && !(pr.wings && pr.wings.fire)) {
+        pr.coins -= price(WING_PRICE); pr.wings = pr.wings || {}; pr.wings.fire = true; pr.wing = "fire"; writeSave();
+        fuseMsg = L("🔥 買到火焰之翼！已經幫你穿上了，下一場戰鬥就看得到！", "🔥 You got the Wings of Fire! You're wearing them now.");
+        [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "triangle", 0.05); }, k * 80); });
+      }
+      renderPanel();
+      return;
+    }
+    if (t.getAttribute("data-wing")) {
+      if (pr.wings && pr.wings.fire) { pr.wing = t.getAttribute("data-wing") === "fire" ? "fire" : null; writeSave(); }
+      renderPanel();
+      return;
+    }
     if (t.getAttribute("data-buymount")) {
       var bm = t.getAttribute("data-buymount"), mInfo = MOUNTS[bm], ownL = mountsOwned();
-      if (mInfo && mInfo.price && mountOk(bm) && pr.coins >= mInfo.price && ownL.indexOf(bm) < 0) {
-        pr.coins -= mInfo.price; ownL.push(bm); pr.mount = bm; writeSave();
+      if (mInfo && mInfo.price && mountOk(bm) && pr.coins >= price(mInfo.price) && ownL.indexOf(bm) < 0) {
+        pr.coins -= price(mInfo.price); ownL.push(bm); pr.mount = bm; writeSave();
         fuseMsg = L("🎉 買到" + mInfo.icon + " " + mInfo.name + "！已經幫你換上了，下一場戰鬥就會騎著它！", "🎉 You got the " + mInfo.icon + " " + mInfo.en + "! It's now your mount.");
         [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "triangle", 0.05); }, k * 80); });
       }
@@ -2396,8 +2557,8 @@
     }
     if (t.getAttribute("data-bio")) {
       var bc = t.getAttribute("data-bio");
-      if (bestStar(p, bc) >= BIO_NEED_STAR && pr.coins >= BIO_PRICE && !(pr.bio && pr.bio[bc])) {
-        pr.coins -= BIO_PRICE; pr.bio = pr.bio || {}; pr.bio[bc] = true; writeSave();
+      if (bestStar(p, bc) >= BIO_NEED_STAR && pr.coins >= price(BIO_PRICE) && !(pr.bio && pr.bio[bc])) {
+        pr.coins -= price(BIO_PRICE); pr.bio = pr.bio || {}; pr.bio[bc] = true; writeSave();
         fuseMsg = L("🧬 得到" + CLASSES[bc].name + "的生化異能！", "🧬 Bio Power unlocked for the " + CLASSES[bc].name + "!");
         [392, 523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "square", 0.05); }, k * 70); });
       }
@@ -2443,8 +2604,9 @@
     if (t.getAttribute("data-use")) {
       save["cls" + p] = t.getAttribute("data-use"); writeSave(); beep(660, 0.08, "triangle", 0.04);
     } else if (t.getAttribute("data-buy")) {
-      if (pr.coins >= CARD_PRICE) {
-        pr.coins -= CARD_PRICE; pr.cards.push({ cls: t.getAttribute("data-buy"), star: 1 }); writeSave();
+      if (adminHeldBuy) { adminHeldBuy = false; return; } // 長按已經買過了，放開時不要再多買一張
+      if (pr.coins >= price(CARD_PRICE)) {
+        pr.coins -= price(CARD_PRICE); pr.cards.push({ cls: t.getAttribute("data-buy"), star: 1 }); writeSave();
         fuseMsg = L("買到了 ", "Bought ") + CLASSES[t.getAttribute("data-buy")].icon + " " + CLASSES[t.getAttribute("data-buy")].name + " ★！";
         beep(880, 0.1, "triangle", 0.05);
       }
@@ -2473,6 +2635,11 @@
   function doRedeem() {
     var code = String($("codeInput").value).trim().toUpperCase(), a = profileOf(1), msg = $("codeMsg");
     a.redeemed = a.redeemed || {};
+    var tv = applyTuneCode(code.replace(/[^A-Z0-9]/g, ""));
+    if (tv) { // 🎚️ 遊戲設定碼（可以一直用）
+      msg.style.color = "#7dff6a"; msg.textContent = L("🎚️ 遊戲強度更新了！我們的傷害 ×" + tv[0] + "、敵人傷害 ×" + tv[1] + "、敵人血量 ×" + tv[2], "🎚️ Game strength updated!");
+      $("codeInput").value = ""; beep(880, 0.12, "triangle", 0.05); return;
+    }
     if (code === "CLARK") {
       // 😈 特別的兌換碼：強制變成惡魔
       if (roleOf(1) === "devil") { msg.style.color = "#ffb36b"; msg.textContent = L("你已經是惡魔了！😈", "You're already a devil! 😈"); return; }
@@ -2506,6 +2673,7 @@
     setTimeout(refreshBadge, 0);
     state = "menu"; training = false; bossFight = null;
     showPage(page || "pageHome");
+    if ($("adminSideBtn")) $("adminSideBtn").style.display = isAdmin() ? "" : "none";
     buildPicks(1);
     $("menuName1").value = save.name1;
     drawIcon("menuIcon1", roleOf(1), save.cls1);
@@ -3340,6 +3508,161 @@
     var add = n === 1 ? "" : (n === 2 ? " (+4)" : n === 3 ? " (+2)" : " (+1)");
     floatTexts.push({ x: e.x + 24, y: e.y - e.r - 60, text: "📐 " + base + add, life: 0.8, coin: n > 1 });
     return Math.max(1, Math.round(base * (o.pow || 1)));
+  }
+  // 🛠️ 管理員：拉桿調整遊戲強度
+  document.addEventListener("input", function (e) {
+    var k = e.target && e.target.getAttribute && e.target.getAttribute("data-tune");
+    if (!k || !isAdmin()) return;
+    save.tune = save.tune || {}; save.tune[k] = +e.target.value; writeSave();
+    var lab = document.getElementById("tuneVal_" + k); if (lab) lab.textContent = "×" + e.target.value;
+    var tcs = document.getElementById("tuneCodeShow"); if (tcs) tcs.textContent = tuneCode();
+  });
+  // 🛠️ 管理員：在商店長按「購買」卡片，就一直買
+  var adminHold = null, adminHeldBuy = false;
+  document.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-buy]") : null;
+    if (!b || !isAdmin()) return;
+    var cls = b.getAttribute("data-buy"), n = 0;
+    adminHold = { start: setTimeout(function () {
+      adminHold.iv = setInterval(function () {
+        acct.cards.push({ cls: cls, star: 1 }); n++; adminHeldBuy = true;
+        var fm = document.querySelector("#panelBody .fuseMsg"); if (fm) fm.textContent = L("🛠️ 一直買 " + CLASSES[cls].name + "……已經買了 " + n + " 張！", "🛠️ Buying… " + n + " cards!");
+        if (n % 5 === 0) beep(700 + (n % 40) * 10, 0.04, "square", 0.03);
+      }, 50);
+    }, 350), iv: 0, n: function () { return n; } };
+  });
+  function adminHoldEnd() {
+    if (!adminHold) return;
+    clearTimeout(adminHold.start); clearInterval(adminHold.iv);
+    var n = adminHold.n(); adminHold = null;
+    if (n > 0) { writeSave(); fuseMsg = L("🛠️ 一共買了 " + n + " 張卡！", "🛠️ Bought " + n + " cards!"); renderPanel(); }
+  }
+  document.addEventListener("pointerup", adminHoldEnd);
+  document.addEventListener("pointercancel", adminHoldEnd);
+  // 📐🧬 青春噩夢：考卷雨
+  var EXAM_R = 300, EXAM_TIME = 4, EXAM_DMG = 9, EXAM_HIT_R = 40, EXAM_FALL = 0.6, EXAM_STUN = 0.25;
+  var examRains = [], examPapers = [];
+  var EXAM_MARKS = ["0", "12", "38", "59", "F", "?!", "×"];
+  function updateExam(dt) {
+    examRains = examRains.filter(function (R) {
+      R.t -= dt; R.spawn -= dt;
+      while (R.spawn <= 0 && R.t > 0) {
+        R.spawn += 0.05; // 每秒 20 張
+        var px, py, foes = units.filter(function (e) { return e.alive && e.team !== R.team && !e.hidden && canHit(R.owner, e) && Math.hypot(e.x - R.x, e.y - R.y) < R.R; });
+        if (foes.length && Math.random() < 0.35) { var f = foes[Math.floor(Math.random() * foes.length)]; px = f.x + (Math.random() - 0.5) * 50; py = f.y + (Math.random() - 0.5) * 50; } // 有些直接朝人掉
+        else { var ra = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * R.R; px = R.x + Math.cos(ra) * rr; py = R.y + Math.sin(ra) * rr; }
+        examPapers.push({ owner: R.owner, team: R.team, x: px, y: py, t: EXAM_FALL, rot: Math.random() * 6, spin: (Math.random() - 0.5) * 12, mark: EXAM_MARKS[Math.floor(Math.random() * EXAM_MARKS.length)], dmg: R.dmg, ground: 0 });
+      }
+      return R.t > 0;
+    });
+    examPapers = examPapers.filter(function (P) {
+      if (P.ground > 0) { P.ground -= dt; return P.ground > 0; } // 掉在地上的考卷，慢慢不見
+      P.t -= dt; P.rot += P.spin * dt;
+      if (P.t <= 0) { // 砸到地上
+        P.ground = 1.2;
+        units.forEach(function (e) {
+          if (!e.alive || e.team === P.team || e.hidden || !canHit(P.owner, e) || Math.hypot(e.x - P.x, e.y - P.y) > EXAM_HIT_R + e.r * 0.5) return;
+          hitUnit(e, P.x, P.y, 1, P.owner, P.dmg);
+          if (e.alive) { e.stun = Math.max(e.stun || 0, EXAM_STUN); e.stunIcon = "📝"; }
+        });
+      }
+      return true;
+    });
+  }
+  function drawExamPaper(x, y, rot, s, mark, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#8a8a9a"; ctx.lineWidth = 1.5;
+    ctx.fillRect(-15, -20, 30, 40); ctx.strokeRect(-15, -20, 30, 40);
+    ctx.strokeStyle = "#9ab8e0"; ctx.lineWidth = 1.2; ctx.beginPath();
+    for (var l = 0; l < 5; l++) { ctx.moveTo(-11, -8 + l * 6); ctx.lineTo(11, -8 + l * 6); } ctx.stroke();
+    ctx.fillStyle = "#e0202a"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(mark, 6, -13); // 紅筆寫的分數
+    ctx.strokeStyle = "#e0202a"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(6, -13, 7, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+  function drawExam(time) {
+    examRains.forEach(function (R) { // 考卷雨的範圍：淡淡的灰色圈
+      ctx.save(); ctx.globalAlpha = Math.min(1, R.t) * 0.5; ctx.strokeStyle = "#e8e8f0"; ctx.setLineDash([10, 8]); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(R.x, R.y, R.R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    });
+    examPapers.forEach(function (P) {
+      if (P.ground > 0) { drawExamPaper(P.x, P.y, P.rot, 0.9, P.mark, Math.min(1, P.ground)); return; }
+      var k = 1 - P.t / EXAM_FALL; // 0 = 還在天上，1 = 掉到地上
+      ctx.save(); ctx.globalAlpha = 0.25 + 0.35 * k; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(P.x, P.y + 4, 8 + 10 * k, 4 + 4 * k, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); // 影子越來越大
+      drawExamPaper(P.x + Math.sin(P.rot) * 10 * (1 - k), P.y - 320 * (1 - k), P.rot, 1.2 - 0.3 * k, P.mark, 1);
+    });
+  }
+  // ⛏️ 鑽地型
+  var DIG_TIME = 0.35, UPPER_STUN = 0.5, UNDER_TIME = 10, DRAG_TIME = 30, UNDER_BONUS = 1.5, HOOK_R = 70;
+  var bloodFx = [], punchFx = [];
+  function updateDrill(dt) {
+    units.forEach(function (u) {
+      if (!u.alive) { if (u.realm === 2) { u.realm = 0; u.underUlt = 0; u.underT = 0; } u.dig = null; return; }
+      // 鑽地中：沿著地底移動，到了就冒出來
+      if (u.dig) {
+        var D = u.dig; D.t += dt; var k = Math.min(1, D.t / D.T);
+        u.x = D.sx + (D.ex - D.sx) * k; u.y = D.sy + (D.ey - D.sy) * k;
+        if (k >= 1) {
+          u.dig = null; clampUnit(u);
+          var e = D.tgt;
+          addSparks(u.x, u.y, "#8b5a2b", 18);
+          if (e && e.alive && Math.hypot(e.x - u.x, e.y - u.y) < e.r + u.r + 90 && canHit(u, e)) {
+            u.face = Math.atan2(e.y - u.y, e.x - u.x);
+            var dragged = u.realm === 2 && !e.realm; // 從地底往上打：把人拖下來
+            hitUnit(e, u.x, u.y, CLASSES.driller.mult, u);
+            if (e.alive) {
+              e.stun = Math.max(e.stun || 0, UPPER_STUN); e.stunIcon = "💫"; e.guard = false; e.charge = null;
+              if (dragged && !e.superBoss) { e.realm = 2; e.underT = DRAG_TIME; floatTexts.push({ x: e.x, y: e.y - e.r - 40, text: L("被拖進地底了！", "Dragged under!"), life: 1.4 }); }
+            }
+            punchFx.push({ x: e.x, y: e.y, t: 0.5 });
+            floatTexts.push({ x: u.x, y: u.y - u.r - 30, text: L("👊 上勾拳！", "👊 Uppercut!"), life: 0.8 });
+            if (u.player) beep(260, 0.15, "square", 0.06, 700);
+          }
+        }
+      }
+      // 地底世界的時間
+      if (u.underUlt > 0) {
+        u.underUlt -= dt; u.bleedT -= dt;
+        if (u.bleedT <= 0) { // 上面有人走來走去：天花板掉下屑屑（地底看不到人，只看得到屑屑）
+          u.bleedT += 0.15;
+          units.forEach(function (e) {
+            if (!e.alive || e.team === u.team || e.realm) return;
+            var mv = Math.hypot(e.x - (e.lastBX === undefined ? e.x : e.lastBX), e.y - (e.lastBY === undefined ? e.y : e.lastBY));
+            e.lastBX = e.x; e.lastBY = e.y;
+            if (mv < 2) return;
+            for (var bq = 0; bq < 5; bq++) bloodFx.push({ x: e.x + (Math.random() - 0.5) * e.r * 1.4, y: e.y - 30 + Math.random() * 8, vy: 25 + Math.random() * 35, t: 0.9, s: 3 + Math.random() * 4, c: Math.random() < 0.5 ? "#a8743a" : "#d9b07a" });
+          });
+        }
+        if (u.underUlt <= 0) { u.underUlt = 0; u.realm = 0; addSparks(u.x, u.y, "#8b5a2b", 24); floatTexts.push({ x: u.x, y: u.y - u.r - 30, text: L("⛏️ 回到地面！", "⛏️ Back up!"), life: 1 }); }
+      }
+      // 被拖進地底的人：30 秒後回到地面
+      if (u.underT > 0) {
+        u.underT -= dt;
+        if (u.underT <= 0) { u.underT = 0; u.realm = 0; addSparks(u.x, u.y, "#8b5a2b", 20); floatTexts.push({ x: u.x, y: u.y - u.r - 30, text: L("⬆️ 爬回地面了！", "⬆️ Climbed out!"), life: 1.2 }); }
+      }
+    });
+    bloodFx = bloodFx.filter(function (b) { b.t -= dt; b.y += b.vy * dt; b.vy += 300 * dt; return b.t > 0; });
+    punchFx = punchFx.filter(function (f) { f.t -= dt; return f.t > 0; });
+  }
+  function drawDrillFx(time) {
+    var meD = units.filter(function (q) { return q.player === 1; })[0];
+    if (meD && meD.alive && meD.realm === 2) bloodFx.forEach(function (b) { // 🟤 天花板掉下來的屑屑
+      ctx.globalAlpha = Math.min(1, b.t * 2); ctx.fillStyle = b.c; ctx.fillRect(b.x - b.s / 2, b.y - b.s / 2, b.s, b.s);
+    });
+    ctx.globalAlpha = 1;
+    punchFx.forEach(function (f) { // 往上的拳頭
+      var k = 1 - f.t / 0.5; ctx.save(); ctx.globalAlpha = 1 - k; ctx.font = "34px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("👊", f.x, f.y - 10 - k * 50); ctx.restore();
+    });
+    units.forEach(function (u) { // 鑽地中：地上一條會動的土堆
+      if (!u.dig || !u.alive) return;
+      var D = u.dig;
+      ctx.save(); ctx.strokeStyle = "rgba(110,70,30,0.55)"; ctx.lineWidth = 10; ctx.setLineDash([6, 8]);
+      ctx.beginPath(); ctx.moveTo(D.sx, D.sy); ctx.lineTo(u.x, u.y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#7a4a1e"; ctx.beginPath(); ctx.ellipse(u.x, u.y + 6, 22, 11, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#a8743a"; for (var i = 0; i < 4; i++) { var a = time * 12 + i * 1.6; ctx.beginPath(); ctx.arc(u.x + Math.cos(a) * 16, u.y + Math.sin(a) * 6, 4, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    });
   }
   // 🔥 風火型的半圓火風（180 度）
   var fireWaves = [], WAVE_SPEED = 620, WAVE_W = 34;
@@ -4494,6 +4817,7 @@
         }
         // 🐴 坐騎：一開始就騎在上面
         u.mount = chosenMount(); u.riding = !!u.mount;
+        u.wing = acct && acct.wing === "fire" && acct.wings && acct.wings.fire ? "fire" : null; // 🔥 火焰之翼
         // 😇😈 有買天使之心／惡魔之心：變身！
         if (acct && acct.hearts && acct.hearts[u.cls] && HEART_INFO[u.cls] && HEART_INFO[u.cls][roleOf(1)]) {
           u.heart = roleOf(1); u.heartOn = 0; u.heartCd = 0; // 要按變身鍵才會有效
@@ -4513,7 +4837,7 @@
   function startTraining() {
     bossFight = null; training = true; mstat = null; killMode = false; siegeMode = false; siege = null; doors = []; ffa = false; WW = W; WH = H; camX = 0; camY = 0;
     trainStat = { dmg: 0, kills: 0 };
-    obstacles = []; bushes = []; forts = []; plates = []; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = [];
+    obstacles = []; bushes = []; forts = []; plates = []; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; bloodFx = []; punchFx = []; examRains = []; examPapers = [];
     var myTeam = roleOf(1), foeTeam = roleOf(2);
     botClasses = [];
     units = spawnTeam(myTeam, 1);           // 只有你自己（用你的職業和星星）
@@ -4985,7 +5309,7 @@
     bossFight = null; training = false;
     botClasses = [];
     for (var bi = 0; bi < 10; bi++) botClasses.push(CLASS_IDS[Math.floor(Math.random() * CLASS_IDS.length)]);
-    roundCoins = { 1: 0, 2: 0 }; roundPoints = 0; siegeOrder = "charge"; defOrder = "defend"; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; // 攻防模式一開始：大家一起衝
+    roundCoins = { 1: 0, 2: 0 }; roundPoints = 0; siegeOrder = "charge"; defOrder = "defend"; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; bloodFx = []; punchFx = []; examRains = []; examPapers = []; // 攻防模式一開始：大家一起衝
     profileOf(1).played = true; writeSave(); // 有打過仗的才會上排行榜
     // 人頭模式 = 大亂鬥：超大地圖
     ffa = save.mode === "kills"; siegeMode = save.mode === "siege";
@@ -5049,6 +5373,7 @@
   // 打中一個角色：看從哪個方向打來，決定扣 10 還是 5
   function hitUnit(u, fromX, fromY, mult, owner, fixed, isPoison, isThorn) {
     if (u.transformT > 0) return; // 🤖 變身中打不到
+    if (u.dig) return;             // ⛏️ 鑽在地底下打不到
     if (owner && !canHit(owner, u)) return; // 不同世界打不到（開異世界的刺客裡外都打得到）
     if (orbs.length && owner && owner !== u && !isPoison) {
       var tu = trappedOrb(u), to = trappedOrb(owner);
@@ -5078,6 +5403,14 @@
     if (owner && owner.lvAtk && !isThorn) dmg = Math.ceil(dmg * (1 + LV_STEP * owner.lvAtk));  // ⬆️ 升級：傷害
     if (owner && owner.superBoss && !isThorn && !bossRaw) dmg = Math.ceil(dmg * owner.superBoss); // 👹 BOSS 打人特別痛
     if (u.lvDef) dmg = Math.max(1, Math.round(dmg / (1 + LV_STEP * u.lvDef)));               // ⬆️ 升級：防禦
+    if (owner && owner.cls === "driller" && owner.realm === 2 && !isPoison) dmg = Math.ceil(dmg * UNDER_BONUS); // ⛏️ 在地底：傷害 +50%
+    if (save.tune) { // 🛠️ 管理員調的遊戲強度
+      var TN = tuneOf(), meU = units.filter(function (q) { return q.player === 1; })[0];
+      if (meU && (TN.myAtk !== 1 || TN.foeAtk !== 1 || TN.foeHp !== 1)) {
+        if (u === meU || (u.team === meU.team && u.team !== "neutral" && !ffa)) dmg = Math.max(1, Math.round(dmg * TN.foeAtk)); // 敵人打我們
+        else dmg = Math.max(1, Math.round(dmg * TN.myAtk / TN.foeHp));                                                           // 我們打敵人
+      }
+    }
     var fortHit = null;
     if (forts.length) {
       var oF = owner ? onFort(owner) : null, uF = onFort(u);
@@ -5346,6 +5679,39 @@
       if (u.player) beep(400, 0.08, "triangle", 0.03, 700);
       return;
     }
+    if (u.cls === "driller") {
+      // ⛏️ 鑽到地底，再從敵人的面前鑽出來打上勾拳（在地底世界時：往上打，把人拖進地底）
+      if (u.dig) return;
+      if (u.realm === 2 && u.digger && u.player) {
+        // 在地底按普攻：從自己頭上往上勾，正上方的人被拖下來
+        var hooked = 0;
+        units.forEach(function (e) {
+          if (!e.alive || e.team === u.team || e.realm || Math.hypot(e.x - u.x, e.y - u.y) > HOOK_R + e.r) return;
+          hitUnit(e, u.x, u.y, C.mult, u);
+          if (e.alive) { e.stun = Math.max(e.stun || 0, UPPER_STUN); e.stunIcon = "💫"; e.guard = false; e.charge = null;
+            if (!e.superBoss) { e.realm = 2; e.underT = DRAG_TIME; floatTexts.push({ x: e.x, y: e.y - e.r - 40, text: L("被勾進地底了！", "Hooked under!"), life: 1.4 }); } }
+          hooked++;
+        });
+        units.forEach(function (e) { // 地底的人也一起打（上勾拳）
+          if (!e.alive || e.team === u.team || e.realm !== 2 || e.underT === DRAG_TIME || Math.hypot(e.x - u.x, e.y - u.y) > HOOK_R + e.r) return;
+          hitUnit(e, u.x, u.y, C.mult, u); if (e.alive) { e.stun = Math.max(e.stun || 0, UPPER_STUN); e.stunIcon = "💫"; } hooked++;
+        });
+        punchFx.push({ x: u.x, y: u.y, t: 0.5 });
+        floatTexts.push({ x: u.x, y: u.y - u.r - 30, text: hooked ? L("👊 勾到了！", "👊 Got one!") : L("👊 揮空了……", "👊 Missed…"), life: 0.8 });
+        if (u.player) beep(hooked ? 260 : 180, 0.15, "square", 0.05, hooked ? 700 : 120);
+        return;
+      }
+      var tgtU = target && target.alive && !target.isStruct && !target.isDoor ? target : null;
+      var ex0, ey0;
+      if (tgtU) { var ff = tgtU.face || 0; ex0 = tgtU.x + Math.cos(ff) * (tgtU.r + u.r + 4); ey0 = tgtU.y + Math.sin(ff) * (tgtU.r + u.r + 4); }
+      else { var pa = Math.atan2(target.y - u.y, target.x - u.x), pd = Math.min(C.range, Math.hypot(target.x - u.x, target.y - u.y)); ex0 = u.x + Math.cos(pa) * pd; ey0 = u.y + Math.sin(pa) * pd; }
+      var dd0 = Math.hypot(ex0 - u.x, ey0 - u.y);
+      if (dd0 > C.range + 60) { ex0 = u.x + (ex0 - u.x) / dd0 * (C.range + 60); ey0 = u.y + (ey0 - u.y) / dd0 * (C.range + 60); }
+      u.dig = { sx: u.x, sy: u.y, ex: ex0, ey: ey0, t: 0, T: DIG_TIME, tgt: tgtU };
+      addSparks(u.x, u.y, "#8b5a2b", 12);
+      if (u.player) beep(140, 0.3, "sawtooth", 0.04, 60);
+      return;
+    }
     if (u.cls === "vortex") {
       // 🌀 水球：碰到人或落地就變成小漩渦
       var dxv = target.x - u.x, dyv = target.y - u.y, dv = Math.min(Math.hypot(dxv, dyv), C.range);
@@ -5550,6 +5916,14 @@
       if (!botUlt) { bigBanner.text = pname(u.player) + L(" ⛰️ 岩石牢籠！", " ⛰️ Rock Cage!"); beep(60, 0.5, "sawtooth", 0.07, 30); }
       return;
     }
+    if (u.cls === "driller") {
+      // ⛏️ 地底世界：鑽進地底 10 秒
+      u.digger = true; u.realm = 2; u.underUlt = UNDER_TIME; u.bleedT = 0.5;
+      addSparks(u.x, u.y, "#8b5a2b", 30);
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" ⛏️ 地底世界！", " ⛏️ Underworld!");
+      beep(90, 0.7, "sawtooth", 0.06, 40);
+      return;
+    }
     if (u.cls === "vortex") {
       // 🌀 大漩渦：在最近的敵人那裡捲起超大漩渦，吸 2.5 秒，最後中間爆炸
       var foeV = null, fdV = Infinity;
@@ -5583,6 +5957,16 @@
                     dmg: Math.round((isHouse ? 50 : 45) * (u.pow || 1)), stun: isHouse ? 1 : 0.8 });
       if (!botUlt) bigBanner.text = pname(u.player) + (isHouse ? L(" 🏠 房子砸下來！", " 🏠 House Drop!") : L(" 📖 課本砸下來！", " 📖 Textbook Drop!"));
       beep(400, 0.5, "sine", 0.05, 100);
+      return;
+    }
+    if (u.cls === "math" && hasBio(u) && u.bioActive > 0) {
+      // 📐🧬 青春噩夢：一大堆考卷從天上掉下來
+      var foeX = null, fdX = Infinity;
+      enemies.forEach(function (e) { var dX = Math.hypot(e.x - u.x, e.y - u.y); if (canHit(u, e) && dX < fdX) { fdX = dX; foeX = e; } });
+      var ecx = foeX && fdX < 900 ? foeX.x : u.x + Math.cos(u.face) * 300, ecy = foeX && fdX < 900 ? foeX.y : u.y + Math.sin(u.face) * 300;
+      examRains.push({ owner: u, team: u.team, x: ecx, y: ecy, R: EXAM_R, t: EXAM_TIME, spawn: 0, dmg: Math.max(1, Math.round(EXAM_DMG * (u.pow || 1))) });
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" 📐🧬 青春噩夢！", " 📐🧬 Youth Nightmare!");
+      [880, 660, 440, 220].forEach(function (f, k) { setTimeout(function () { beep(f, 0.18, "square", 0.04); }, k * 120); }); // 考試鐘響了！
       return;
     }
     if (u.cls === "math") {
@@ -6899,7 +7283,7 @@
           if (obstacles[ti].temp !== undefined) { obstacles[ti].temp -= dt; if (obstacles[ti].temp <= 0) { addSparks(obstacles[ti].x, obstacles[ti].y, "#d9824a", 6); obstacles.splice(ti, 1); } }
         }
       }
-      if (state === "battle") { updateForts(dt); updateOrbs(dt); updateClouds(dt); updateBurn(dt); updateSwordRings(dt); updatePhantoms(dt); updateDropFx(dt); updateSnipers(dt); updateVortex(dt); updateFireWaves(dt); updatePoison(dt); updateRegen(dt); updateToxic(dt); }
+      if (state === "battle") { updateForts(dt); updateOrbs(dt); updateClouds(dt); updateBurn(dt); updateSwordRings(dt); updatePhantoms(dt); updateDropFx(dt); updateSnipers(dt); updateVortex(dt); updateFireWaves(dt); updateDrill(dt); updateExam(dt); updatePoison(dt); updateRegen(dt); updateToxic(dt); }
       if (screenFlash > 0) screenFlash -= dt;
       if (bigBanner) { bigBanner.life -= dt; if (bigBanner.life <= 0) bigBanner = null; }
       for (var si = slashes.length - 1; si >= 0; si--) {
@@ -7236,9 +7620,10 @@
       var mvd2 = Math.hypot(u.x - (u.lastDrawX === undefined ? u.x : u.lastDrawX), u.y - (u.lastDrawY === undefined ? u.y : u.lastDrawY)) > 0.3;
       u.lastDrawX = u.x; u.lastDrawY = u.y;
       drawMount(ctx, u.mount, u.x, y + u.r * 0.55, u.r * 1.05, time, Math.cos(u.face) < 0 ? -1 : 1, mvd2);
-      drawChar(ctx, u.look || u.team, u.x, y - u.r * 0.35, u.r, time + u.bob, u.cls); // 坐在坐騎上
-    } else
-    drawChar(ctx, u.look || u.team, u.x, y, u.r, time + u.bob, u.cls);
+      KID_WING = u.wing || null; drawChar(ctx, u.look || u.team, u.x, y - u.r * 0.35, u.r, time + u.bob, u.cls); KID_WING = null; // 坐在坐騎上
+    } else {
+      KID_WING = u.wing || null; drawChar(ctx, u.look || u.team, u.x, y, u.r, time + u.bob, u.cls); KID_WING = null;
+    }
     if (u.slowT > 0 && u.alive) { ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("❄️", u.x - u.r - 12, y - u.r + 14); }
     if (u.shadowClone && u.alive) {
       ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = "#3a0060"; ctx.beginPath(); ctx.arc(u.x, u.y, u.r + 8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -8620,15 +9005,16 @@
     var meP = units.filter(function (q) { return q.player === 1; })[0];
     var myRealm = meP && meP.alive ? (meP.realm || 0) : 0;
     units.forEach(function (u) {
-      if (!u.alive) return;
+      if (!u.alive || u.dig) return;
       if ((u.realm || 0) !== myRealm) {
         // 不同世界：你在異世界時外面的人變得很淡；你在外面時，異世界裡的人看不到
+        if (myRealm === 2) return; // ⛏️ 在地底：看不到上面的人（只看得到掉下來的屑屑）
         if (myRealm) { ctx.save(); ctx.globalAlpha = (meP && meP.realmOwner) ? 0.55 : 0.15; drawUnit(u, time); ctx.restore(); }
         return;
       }
       if (u.realm) {
-        // 異世界裡的人：紫色光圈
-        ctx.strokeStyle = "rgba(179,136,255,0.9)"; ctx.lineWidth = 3;
+        // 異世界裡的人：紫色光圈（地底世界：咖啡色）
+        ctx.strokeStyle = u.realm === 2 ? "rgba(200,140,70,0.95)" : "rgba(179,136,255,0.9)"; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(u.x, u.y, u.r + 16, 0, Math.PI * 2); ctx.stroke();
         drawUnit(u, time); return;
       }
@@ -8644,6 +9030,8 @@
     drawSubjectFx(time);
     drawVortex(time);
     drawFireWaves(time);
+    drawDrillFx(time);
+    drawExam(time);
     drawOrbs(time);
     drawMountBolts(1 / 60);
     if (bossFight) drawBossFx(time);
@@ -8731,7 +9119,17 @@
     });
     ctx.globalAlpha = 1;
     ctx.restore();
-    if (units.some(function (q) { return q.player === 1 && q.alive && inOtherworld(q); })) {
+    var meUnder = units.filter(function (q) { return q.player === 1 && q.alive && q.realm === 2; })[0];
+    if (meUnder) {
+      // ⛏️ 地底世界：畫面變成咖啡色的泥土，四周暗暗的
+      var ug = ctx.createRadialGradient(W / 2, (TOP + H) / 2, 120, W / 2, (TOP + H) / 2, W * 0.7);
+      ug.addColorStop(0, "rgba(110,70,30,0.2)"); ug.addColorStop(1, "rgba(40,20,5,0.8)");
+      ctx.fillStyle = ug; ctx.fillRect(0, TOP, W, H - TOP);
+      ctx.font = "bold 20px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(255,220,170,0.95)";
+      ctx.fillText(meUnder.digger ? L("⛏️ 地底世界：看不到上面的人！哪裡掉下屑屑，上面就有人 —— 走過去按攻擊，把他勾下來！", "⛏️ Underworld: you can't see anyone above! Where crumbs fall, someone is walking — go there and attack to hook them down!")
+                                  : L("🕳️ 你被拖進地底了！" + Math.ceil(meUnder.underT || 0) + " 秒後才能爬回地面", "🕳️ Dragged underground! Back up in " + Math.ceil(meUnder.underT || 0) + " s"), W / 2, TOP + 24);
+    } else if (units.some(function (q) { return q.player === 1 && q.alive && q.realm === 1; })) {
       // 異世界：畫面變成深紫色，四周暗暗的
       var vg = ctx.createRadialGradient(W / 2, (TOP + H) / 2, 120, W / 2, (TOP + H) / 2, W * 0.7);
       vg.addColorStop(0, "rgba(90,40,160,0.18)"); vg.addColorStop(1, "rgba(30,0,60,0.75)");
@@ -8795,7 +9193,7 @@
   requestAnimationFrame(loop);
 
   // 給測試用
-  window.__avd = { get vortexFx() { return vortexFx; }, get fireWaves() { return fireWaves; }, setTouchAim: function (a) { touchAim = a; }, aimFire: function (a) { pendingAimFire = a; }, get me() { return units.filter(function (q) { return q.player === 1; })[0]; }, get plates() { return plates; }, startEnding: function (t) { startEnding(t); }, get ending() { return ending; }, unlockAchieve: function (id) { return unlockAchieve(id); }, get octoFx() { return octoFx; }, get fishFx() { return fishFx; }, get treeFx() { return treeFx; }, get dropFx() { return dropFx; }, get phantoms() { return phantoms; }, swordPhantom: function (u) { return swordPhantom(u); }, get swordRings() { return swordRings; }, useUltimate: function (u, t) { useUltimate(u, t); }, attack: function (u, t, sp) { attack(u, t, sp || 0); }, startMecha: function (b) { startMecha(b); }, get bossFx() { return bossFx; }, bossUltimate: function (b, id) { if (id) { var keep = BOSS_ULT_IDS; BOSS_ULT_IDS = [id]; bossUltimate(b); BOSS_ULT_IDS = keep; } else bossUltimate(b); }, get bossFight() { return bossFight; }, startBossFight: function (c) { startBossFight(c); }, get defOrder() { return defOrder; }, hitUnit: function () { return hitUnit.apply(null, arguments); }, get fireZones() { return fireZones; }, setBurn: function (u, o) { setBurn(u, o); }, setOrder: function (o) { setOrder(o); }, get siegeOrder() { return siegeOrder; }, formSlotPos: function (k, l) { return formSlotPos(k, l); }, cloudLightning: function (u) { return cloudLightning(u); }, get forts() { return forts; }, get orbs() { return orbs; }, showToast: function (h) { showToast(h); }, get mstat() { return mstat; }, rankOf: function (tp, team) { return rankOf(tp, team); }, refreshHome: function () { refreshHome(); refreshBadge(); }, profile: function () { return profileOf(1); }, skipIntro: function () { endIntro(false); }, get intro() { return intro; }, introSeek: function (t) { if (intro) { intro.waiting = false; intro.t0 = performance.now() / 1000 - t; intro.last = t; if (t < 1.8) intro.boomed = false; } }, touchOn: function () { return touchOn(); }, gardenOf: function () { return gardenOf(profileOf(1)); }, get state() { return state; }, get units() { return units; }, get obstacles() { return obstacles; }, get doors() { return doors; }, get siege() { return siege; }, setKillTime: function (t) { killTime = t; }, get bushes() { return bushes; }, get bullets() { return bullets; }, save: save, startBattle: startBattle, keys: keys };
+  window.__avd = { get examPapers() { return examPapers; }, get bloodFx() { return bloodFx; }, tuneCode: function () { return tuneCode(); }, weekNo: function (t) { return weekNo(t); }, adminGiftReady: function () { return adminGiftReady(acct); }, doLogin: function () { doLogin(); }, drawCharTest: function (c, team, x, y, r, t, cls, wing) { KID_WING = wing || null; drawChar(c, team, x, y, r, t, cls); KID_WING = null; }, xmasSale: function () { return xmasSale(); }, price: function (n) { return price(n); }, get vortexFx() { return vortexFx; }, get fireWaves() { return fireWaves; }, setTouchAim: function (a) { touchAim = a; }, aimFire: function (a) { pendingAimFire = a; }, get me() { return units.filter(function (q) { return q.player === 1; })[0]; }, get plates() { return plates; }, startEnding: function (t) { startEnding(t); }, get ending() { return ending; }, unlockAchieve: function (id) { return unlockAchieve(id); }, get octoFx() { return octoFx; }, get fishFx() { return fishFx; }, get treeFx() { return treeFx; }, get dropFx() { return dropFx; }, get phantoms() { return phantoms; }, swordPhantom: function (u) { return swordPhantom(u); }, get swordRings() { return swordRings; }, useUltimate: function (u, t) { useUltimate(u, t); }, attack: function (u, t, sp) { attack(u, t, sp || 0); }, startMecha: function (b) { startMecha(b); }, get bossFx() { return bossFx; }, bossUltimate: function (b, id) { if (id) { var keep = BOSS_ULT_IDS; BOSS_ULT_IDS = [id]; bossUltimate(b); BOSS_ULT_IDS = keep; } else bossUltimate(b); }, get bossFight() { return bossFight; }, startBossFight: function (c) { startBossFight(c); }, get defOrder() { return defOrder; }, hitUnit: function () { return hitUnit.apply(null, arguments); }, get fireZones() { return fireZones; }, setBurn: function (u, o) { setBurn(u, o); }, setOrder: function (o) { setOrder(o); }, get siegeOrder() { return siegeOrder; }, formSlotPos: function (k, l) { return formSlotPos(k, l); }, cloudLightning: function (u) { return cloudLightning(u); }, get forts() { return forts; }, get orbs() { return orbs; }, showToast: function (h) { showToast(h); }, get mstat() { return mstat; }, rankOf: function (tp, team) { return rankOf(tp, team); }, refreshHome: function () { refreshHome(); refreshBadge(); }, profile: function () { return profileOf(1); }, skipIntro: function () { endIntro(false); }, get intro() { return intro; }, introSeek: function (t) { if (intro) { intro.waiting = false; intro.t0 = performance.now() / 1000 - t; intro.last = t; if (t < 1.8) intro.boomed = false; } }, touchOn: function () { return touchOn(); }, gardenOf: function () { return gardenOf(profileOf(1)); }, get state() { return state; }, get units() { return units; }, get obstacles() { return obstacles; }, get doors() { return doors; }, get siege() { return siege; }, setKillTime: function (t) { killTime = t; }, get bushes() { return bushes; }, get bullets() { return bullets; }, save: save, startBattle: startBattle, keys: keys };
 
   // ===== 一開始 =====
   // ===== 開始：選語言 → 登入 → （新玩家）拿密碼 → 打名字、抽籤 → 首頁 =====
@@ -8859,6 +9257,15 @@
   };
   function doLogin() {
     var code = cleanPw($("pwInput").value);
+    if (isAdminPw(code)) code = ADMIN_CODE;
+    if (code === ADMIN_CODE) { // 🛠️ 管理員
+      if (!save.accounts[code] || !save.accounts[code].admin) { var na = newAccount("管理員"); na.admin = true; save.accounts[code] = na; }
+      var ad = save.accounts[code]; ad.adminWeeks = ad.adminWeeks || [];
+      if (ad.adminWeeks.indexOf(weekNo()) < 0) ad.adminWeeks.push(weekNo()); // 這個禮拜有來
+      ad.adminWeeks = ad.adminWeeks.filter(function (w) { return w > weekNo() - 20; });
+      writeSave();
+      if (adminGiftReady(ad)) setTimeout(function () { showToast(L("🎁 管理員你好！你連續 " + ADMIN_WEEKS + " 個禮拜都有來，可以到「🛠️ 管理員」送自己一個帳號 " + ADMIN_GIFT + " 金幣！", "🎁 You came every week for " + ADMIN_WEEKS + " weeks — open 🛠️ Admin to send " + ADMIN_GIFT + " coins to one of your accounts!")); }, 800);
+    }
     var a = save.accounts[code];
     if (!a) {
       $("pwError").textContent = L("❌ 密碼不對，再檢查一次！", "❌ Wrong password, please check again!");
