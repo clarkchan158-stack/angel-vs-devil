@@ -111,6 +111,12 @@
   .tabBar { display: flex; width: 100%; flex-shrink: 0; border-top: 2px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); }
   .tab { flex: 1; font: inherit; font-size: clamp(14px, 2vw, 22px); font-weight: bold; padding: 8px 0; cursor: pointer;
          background: transparent; color: rgba(255,255,255,0.6); border: none; border-top: 4px solid transparent; }
+  .helpTabs { flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .helpTabs .btn.on { background: linear-gradient(90deg,#ffd34d,#ff9a3c); color: #2a1a00; }
+  .helpBody { text-align: left; line-height: 1.7; }
+  .helpBody h3 { margin: 10px 0 4px; color: #ffe27a; }
+  .helpBody ul { margin: 4px 0 8px 1.2em; padding: 0; }
+  .helpBody .clsItem { margin: 6px 0 10px; padding: 6px 10px; border-left: 4px solid #ffd34d; background: rgba(255,255,255,0.05); border-radius: 6px; }
   .tab.on { color: #ffe27a; border-top-color: #ffd34d; background: rgba(255,211,77,0.12); }
   #endScreen { gap: 8px; }
   #endScreen .card { padding: 6px 12px; }
@@ -146,6 +152,9 @@
   .count { font-size: clamp(28px, 4vw, 44px); font-weight: bold; min-width: 70px; display: inline-block; }
   .round { width: 48px; height: 48px; padding: 0; font-size: 28px; }
   .howto { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 16px; max-width: 760px; }
+  .bdayRow { margin-top: 6px; font-size: 15px; }
+  .bdaySel { font: inherit; font-size: 15px; padding: 2px 4px; border-radius: 6px; }
+  .bdaySel.need { outline: 3px solid #ff5a5a; }
   .nameBox { font: inherit; font-size: 16px; width: 150px; text-align: center; padding: 4px 8px;
              border-radius: 8px; border: 2px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.92); color: #222; }
   .picks { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 260px; }
@@ -338,9 +347,9 @@
     <!-- 第一次抽籤 -->
     <div id="drawScreen" class="overlay">
       <h1 data-en="Angel vs Devil">天使大戰惡魔</h1>
-      <p id="drawHint" data-en="First time playing! <b>Type your name</b>, then draw lots to see if you are an Angel or a Devil (the computer takes the other side).<br>Your side is remembered forever and will never change!">第一次玩！先<b>打上你的名字</b>，再來抽籤，看看你是天使還是惡魔（電腦會當另一邊）。<br>抽到的角色會一直記住，以後都不會換喔！</p>
+      <p id="drawHint" data-en="First time playing! <b>Type your name</b> and pick your <b>birthday</b>, then draw lots to see if you are an Angel or a Devil (the computer takes the other side).<br>Your side is remembered forever and will never change!">第一次玩！先<b>打上你的名字</b>、選好你的<b>生日</b>（生日那天有驚喜喔🎂），再來抽籤，看看你是天使還是惡魔（電腦會當另一邊）。<br>抽到的角色會一直記住，以後都不會換喔！</p>
       <div class="row">
-        <div class="card"><div class="who" data-en="You">你</div><input id="drawName1" class="nameBox" maxlength="8" placeholder="打你的名字" data-en-ph="Your name"><canvas id="drawIcon1" width="180" height="180"></canvas><div id="drawRole1" class="role">？</div></div>
+        <div class="card"><div class="who" data-en="You">你</div><input id="drawName1" class="nameBox" maxlength="8" placeholder="打你的名字" data-en-ph="Your name"><div class="bdayRow">🎂 <span data-en="Birthday">生日</span> <select id="drawBdM" class="bdaySel"></select> <span data-en="/">月</span> <select id="drawBdD" class="bdaySel"></select> <span data-en="">日</span></div><canvas id="drawIcon1" width="180" height="180"></canvas><div id="drawRole1" class="role">？</div></div>
         <div class="card"><div class="who" data-en="🤖 Computer">🤖 電腦</div><canvas id="drawIcon2" width="180" height="180"></canvas><div id="drawRole2" class="role">？</div></div>
       </div>
       <button id="drawBtn" class="btn" data-en="🎲 Draw!">🎲 抽籤！</button>
@@ -357,38 +366,16 @@
       <div id="pageHelp" class="menuPage">
         <h2 data-en="📖 How to Play">📖 遊戲說明</h2>
         <div class="row"><span>🌐</span><button class="btn small gray" data-lang="zh">繁體中文</button><button class="btn small gray" data-lang="en">English</button></div>
-      <div class="howto"><p data-en="⚠️ First go to “⚙️ Setup” to type your name and pick your <b>class</b>. You can't change class during a battle — wait until the round ends, then pick for the <b>next round</b>.<br>You control your team's <b>leader</b> (your name is above it). The computer controls your teammates. The enemy team is all computer, with a bigger <b>Computer Leader</b>.<br>
-        Hold the attack key to attack (not while guarding). Shots fly to the nearest enemy (or the way you face if no enemy is visible). HP depends on the class (Warrior 150, Sniper 100, Alchemist 50, Medic 160). After <b>3 seconds</b> without being hit, you heal <b>10%</b> of your HP every <b>0.5 seconds</b>.<br>
-        Hold the guard key for a <b>shield</b> that <b>halves</b> damage (it can't block everything), but while guarding you <b>can't attack or move</b>.<br>
-        The little arrow shows which way a character <b>faces</b>: a hit from the <b>front</b> does <b>10</b>, from the <b>side or back</b> only <b>5</b>.<br>
-        🌿 Hide in a <b>bush</b> and enemies can't see or aim at you! Attacking or getting hit reveals you, and so does an enemy coming close or entering the same bush.<br>
-        🪨 <b>Rocks</b> block people, bullets, swords and arrows — hide behind them. Only the <b>Alchemist's potions</b> and the <b>Medic's healing</b> go over rocks.<br>
-        🌸 In the <b>Garden</b> on the Home page you can grow a mushroom (Angels grow Angel mushrooms, Devils grow Devil mushrooms). Water it every hour; when it grows you can collect coins.<br>
-        🌟 Every <b>5 hits</b> on enemies gives your leader one <b>Ultimate</b> (save up to 3).<br>
-        <b>The team that is all knocked out loses the round. Best of three — first to win 2 rounds wins!</b>">
-        ⚠️ 先到「⚙️ 準備」打名字、選好自己的<b>職業</b>。戰鬥中不能換，要等這一回合打完，<b>下一回合</b>開始前才能換。<br>你控制自己隊伍的<b>隊長</b>（頭上有你的名字），其他隊員由電腦幫忙打。敵人那一隊全部都是電腦，還有一個比較大的<b>電腦隊長</b>。<br>
-        按住攻擊鍵就能攻擊（防禦時不行），子彈會自動飛向最近的敵人（看不到敵人就往面對的方向打）。每種職業血量不一樣（戰士 150、狙擊手 100、藥師 50、醫療兵 160），<b>3 秒</b>沒被打中，就會每 <b>0.5 秒</b>回 <b>10%</b> 的血。<br>
-        按住防禦鍵會出現<b>護盾</b>，受到的傷害<b>減少一半</b>（但擋不完全喔），但防禦時<b>不能攻擊、也不能移動</b>。<br>
-        角色前面的小箭頭是它<b>面向的方向</b>：從<b>正前方</b>打中扣 <b>10</b>，從<b>旁邊或背後</b>打中只扣 <b>5</b>。<br>
-        🌿 躲進<b>草叢</b>，敵人就看不到你、也瞄不到你！但攻擊或被打中會現形，敵人走很近或也躲進同一叢草，就會發現你。<br>
-        🪨 戰場上的<b>石頭</b>會擋住人、子彈、劍、箭和光束，可以躲在後面。只有<b>藥師的藥水</b>和<b>醫療兵的治療</b>能越過石頭。<br>
-        🌸 首頁的<b>花園</b>是一大片蘑菇田（天使種天使蘑菇、惡魔種惡魔蘑菇）。蘑菇旁邊出現 💧 的時候澆水，就能拿 10 金幣！<br>
-        🌟 隊長每<b>打中敵人 5 下</b>，就得到一次<b>大絕招</b>（最多存 3 次）。<br>
-        <b>哪一隊先全部被打倒，就輸了這一回合。三戰兩勝，先贏 2 回合的人獲勝！</b>
-      </p></div>
-        <div class="howto"><p data-en="<b>Keys</b><br>Move: WASD or Arrow keys<br>Attack: Space or P　｜　Guard: H or L　｜　Ultimate: E or O　｜　🧬 Bio Power: R<br>Esc or “⏸ Pause” at the top pauses the game"><b>按鍵</b><br>
-          移動：W A S D 或 方向鍵<br>
-          攻擊：空白鍵 或 P　｜　防禦：H 或 L　｜　大絕招：E 或 O　｜　🧬 生化異能：R<br>
-          Esc 或畫面上方的「⏸ 暫停」可以暫停
-        </p></div>
-        <div class="howto"><p id="classHelp"></p></div>
+        <div class="row helpTabs" id="helpTabs"></div>
+        <div class="howto helpBody"><div id="helpBody"></div></div>
+        <p id="classHelp" style="display:none"></p>
       </div>
       <!-- 第 2 頁：準備（打名字、選職業、選人數） -->
       <div id="pagePrep" class="menuPage">
       <h2 data-en="⚙️ Setup">⚙️ 準備</h2>
       <div class="row"><span data-en="🌐 Language:">🌐 語言：</span><button class="btn small gray" data-lang="zh">繁體中文</button><button class="btn small gray" data-lang="en">English</button></div>
       <div class="row">
-        <div class="card"><div class="who" data-en="You">你</div><input id="menuName1" class="nameBox" maxlength="8" placeholder="打你的名字" data-en-ph="Your name"><canvas id="menuIcon1" width="180" height="180"></canvas><div id="menuRole1" class="role"></div><div class="picks" id="picks1"></div><div class="clsDesc" id="desc1"></div><div class="keys" data-en="WASD or Arrow keys: move<br>Space/P: attack　H/L: guard　E/O: ultimate<br>R: Bio Power　Q: Transform (with a Heart)　F: Mount on/off">W A S D 或 方向鍵 移動<br>空白鍵／P 攻擊　H／L 防禦　E／O 大絕招<br>R 生化異能　Q 變身（有買天使之心／惡魔之心）　F 上下坐騎</div><div id="wins1" class="keys"></div></div>
+        <div class="card"><div class="who" data-en="You">你</div><input id="menuName1" class="nameBox" maxlength="8" placeholder="打你的名字" data-en-ph="Your name"><div class="bdayRow">🎂 <span data-en="Birthday">生日</span> <select id="menuBdM" class="bdaySel"></select> <span data-en="/">月</span> <select id="menuBdD" class="bdaySel"></select> <span data-en="">日</span></div><canvas id="menuIcon1" width="180" height="180"></canvas><div id="menuRole1" class="role"></div><div class="picks" id="picks1"></div><div class="clsDesc" id="desc1"></div><div class="keys" data-en="WASD or Arrow keys: move<br>Space/P: attack　H/L: guard　E/O: ultimate<br>R: Bio Power　Q: Transform (with a Heart)　F: Mount on/off">W A S D 或 方向鍵 移動<br>空白鍵／P 攻擊　H／L 防禦　E／O 大絕招<br>R 生化異能　Q 變身（有買天使之心／惡魔之心）　F 上下坐騎</div><div id="wins1" class="keys"></div></div>
       </div>
       <div class="row" id="modeRow">
         <span data-en="🎮 Mode:">🎮 模式：</span>
@@ -590,7 +577,7 @@
   // ===== 📚 四個學科型職業：國語、數學、社會、自然 =====
   CLASSES.chinese = { name: "國語型", icon: "📖", cd: 0.4, botCd: 1.0, mult: 1.3, dist: [300, 450], range: 600,
     desc: "射出會飛的<b>國字</b>！第 1 發是「<b>國</b>」、第 2 發「<b>語</b>」、第 3 發「<b>王</b>」、第 4 發「<b>道</b>」，然後再從「國」開始（正面 13、其他 7）。血 110。子彈 4 顆，每 1 秒補 1 顆。",
-    ult: "課本砸下來", ultDesc: "最近的敵人腳下出現紅圈，1 秒後一本<b>超大的國語課本從天上砸下來</b>，圈裡的敵人扣 45 還會暈 0.8 秒！" };
+    ult: "課本夾夾樂", ultDesc: "最近的敵人腳下的地面<b>裂開</b>，一本<b>超大的國語課本從地上鑽出來</b>，打開來把敵人圍住，然後「<b>啪！</b>」一聲<b>合起來</b>！夾到的敵人扣 45 還會暈 0.8 秒。課本從鑽出來到合起來大約 1 秒，跑得快可以逃出去！" };
   CLASSES.math = { name: "數學型", icon: "📐", cd: 0.35, botCd: 0.9, mult: 1, dist: [280, 420], range: 550,
     desc: "射出數學符號，<b>連續打同一個人會越來越痛</b>：第 1 下扣 4；4 秒內再打中他，變成 <b>4＋4＝8</b>；再 4 秒內打中，<b>＋2＝10</b>；之後每次在 2 秒內打中都再 <b>＋1</b>（11、12、13…）。換人打、或太久沒打中，就從 4 重新開始。血 120。子彈 5 顆，每 0.8 秒補 1 顆。",
     ult: "尺之斬", ultDesc: "拿出一把<b>超大的尺</b>當刀子，往前面用力一砍，前面一大片的敵人都扣 35！" };
@@ -605,7 +592,7 @@
   CLASSES.social.ammo = 3;  CLASSES.social.reload = 1.5;  CLASSES.social.hp = 140; CLASSES.social.speed = 0.95;
   CLASSES.nature.ammo = 4;  CLASSES.nature.reload = 1.2;  CLASSES.nature.hp = 130;
   CLASS_EN.chinese = { name: "Chinese", desc: "Shoots flying Chinese characters! 1st shot 國, 2nd 語, 3rd 王, 4th 道, then back to 國 (front 13, other 7). 110 HP. 4 bullets, +1 every second.",
-    ult: "Textbook Drop", ultDesc: "A red circle appears under the nearest enemy; 1 s later a giant Chinese textbook falls from the sky — 45 damage and 0.8 s stun!" };
+    ult: "Textbook Snap", ultDesc: "The ground cracks under the nearest enemy and a giant Chinese textbook pops out, opens around them, then SNAPS shut — 45 damage and 0.8 s stun! It takes about 1 s, so fast enemies can escape." };
   CLASS_EN.math = { name: "Math", desc: "Shoots math symbols that hurt more when you keep hitting the same enemy: 1st hit 4; within 4 s it becomes 4+4=8; within 4 s more +2=10; then every hit within 2 s adds +1 (11, 12, 13…). Switch targets or wait too long and it resets to 4. 120 HP. 5 bullets, +1 every 0.8 s.",
     ult: "Ruler Slash", ultDesc: "Pulls out a giant ruler and swings it like a sword — every enemy in front takes 35!" };
   CLASS_EN.social = { name: "Social Studies", desc: "Sends a wide wave of people rushing forward — every enemy it touches gets hurt (front 12, other 6) and pushed a little, and the crowd keeps going! 140 HP. 3 bullets, +1 every 1.5 s.",
@@ -632,14 +619,21 @@
   CLASSES.driller.ammo = 3; CLASSES.driller.reload = 1.5; CLASSES.driller.hp = 80;
   CLASS_EN.driller = { name: "Driller", desc: "<b>Burrows underground</b> and pops up <b>right in front of an enemy</b> with an <b>uppercut</b> (front 20, other 10) that stuns for 0.5 s! Can't be hit while underground. Very low HP (80). 3 bullets, +1 every 1.5 s.",
     ult: "Underworld", ultDesc: "Dives into the <b>underworld</b> for 10 s — you can't see anyone above, but <b>crumbs fall</b> where someone walks! Attack under the crumbs to punch <b>up</b> and <b>drag them underground</b>, where you deal <b>+50%</b> damage. Dragged enemies come back up after <b>30 s</b> (if still alive)." };
-  CLASS_IDS.push("chinese", "math", "social", "nature", "vortex", "windfire", "driller");
+  // 🔆 雷射型
+  CLASSES.laser = { name: "雷射型", icon: "🔆", cd: 0.45, botCd: 1.3, mult: 1, dist: [300, 440], range: 560,
+    desc: "射出一道<b>藍色雷射光</b>，會<b>穿過</b>一整排的敵人（石頭擋得住）！<b>按住攻擊鍵可以蓄力</b>，蓄越久雷射越粗、越痛：很快點一下扣 8，蓄滿 1.5 秒扣 25！蓄力的時候走比較慢。血<b>很少</b>，只有 70。子彈 3 顆，每 1.4 秒補 1 顆。",
+    ult: "大型機器人", ultDesc: "要<b>打中 7 下</b>才集滿。召喚一台<b>超大的機器人</b>來幫你打 25 秒：它的血<b>超級厚</b>（500），傷害<b>非常高</b>（大砲一發 70，炸一大圈），可是每次攻擊前要<b>瞄準 1 秒</b>，地上會先出現紅色的圈圈，敵人看到可以躲開！" };
+  CLASSES.laser.ammo = 3; CLASSES.laser.reload = 1.4; CLASSES.laser.hp = 70;
+  CLASS_EN.laser = { name: "Laser", desc: "Fires a <b>blue laser</b> that <b>pierces</b> a whole line of enemies (rocks block it)! <b>Hold Attack to charge</b> — the longer, the thicker and stronger: a tap deals 8, a full 1.5 s charge deals 25! You walk slower while charging. Very low HP (70). 3 bullets, +1 every 1.4 s.",
+    ult: "Giant Robot", ultDesc: "Needs <b>7 hits</b>. Summons a <b>giant robot</b> to fight for 25 s: <b>super thick HP</b> (500) and <b>huge damage</b> (a 70-damage cannon blast), but it takes <b>1 s to aim</b> before every shot — a red circle warns enemies so they can dodge!" };
+  CLASS_IDS.push("chinese", "math", "social", "nature", "vortex", "windfire", "driller", "laser");
   CLASS_IDS.forEach(function (id) {
     var C = CLASSES[id];
     C.zh = { name: C.name, desc: C.desc, ult: C.ult, ultDesc: C.ultDesc };
   });
   var MAX_ULT = 3; // 大絕招最多存 3 次
   var HITS_FOR_ULT = 5; // 打中敵人 5 下得到一次大絕招
-  function ultHits(u) { if (u.cls === "swordmage") return 10; if (!u.player) return BOT_ULT_HITS; return u.cls === "tank" ? 1 : HITS_FOR_ULT; } // 劍術師要打中 10 下；坦克打中 1 下就有大招；其他電腦打中 6 下
+  function ultHits(u) { if (u.cls === "swordmage") return 10; if (u.cls === "laser" && u.player) return 7; /* 🔆 雷射型：打中 7 下 */ if (!u.player) return BOT_ULT_HITS; return u.cls === "tank" ? 1 : HITS_FOR_ULT; } // 劍術師要打中 10 下；坦克打中 1 下就有大招；其他電腦打中 6 下
   var SNIPE_ARROWS = 10, SNIPE_ARROW_DMG = 6; // 狙擊手大絕招：一直線 10 支箭，每支扣 6
   var ARROW_COUNT = 18, ARROW_DMG = 10; // 戰士大絕招：18 支箭，每支扣 10
   // 🧬 生化異能（戰士 ★6 以上才能買）：大招變 360 度、箭會反彈、還有毒
@@ -935,6 +929,12 @@
     var tp = acct.totalPoints || 0, idx = 0;
     if (tp >= NEVER_PTS && !(acct.achieves && acct.achieves.never)) setTimeout(function () { unlockAchieve("never"); }, 600); // 🔥 隱藏成就
     while (idx + 1 < RANKS.length && tp >= RANKS[idx + 1].at) idx++;
+    if (!acct.glory100k) { // 🌟 榮耀從 1 萬點改成 10 萬點：以前拿到、但還沒到 10 萬點的人，要重新拿
+      acct.glory100k = true;
+      if (acct.achieves && acct.achieves.glory && tp < RANKS[RANKS.length - 1].at) delete acct.achieves.glory;
+      if (acct.rankIdx !== undefined) acct.rankIdx = idx; // 地位照新的算（不要跳「升級」）
+      writeSave();
+    }
     if (acct.rankIdx === undefined) { acct.rankIdx = idx; if (idx === RANKS.length - 1) unlockAchieve("glory", true); return; } // 第一次：只記住，不跳提示
     if (idx > acct.rankIdx) {
       acct.rankIdx = idx;
@@ -1027,7 +1027,7 @@
     { id: "lucky", icon: "🍀", name: "你只是運氣好", en: "You Just Got Lucky",
       how: "在🎁兌換碼打入<b>對的電話碼</b>", howEn: "Type the <b>right phone code</b> into 🎁 Redeem" },
     { id: "glory", icon: "🌟", name: "一切都結束了嗎？", en: "Is It All Over?",
-      how: "地位升到<b>天使的榮耀</b>或<b>惡魔的榮耀</b>（會播一段結局影片）", howEn: "Reach <b>Glory of the Angels</b> or <b>Glory of the Devils</b> (plays an ending movie)" },
+      how: "地位升到<b>天使的榮耀</b>或<b>惡魔的榮耀</b>（總點數 <b>100000</b>，會播一段結局影片）", howEn: "Reach <b>Glory of the Angels</b> or <b>Glory of the Devils</b> (100,000 total points; plays an ending movie)" },
     { id: "never", icon: "🔥", name: "你真的不放棄嗎？", en: "You Really Never Give Up?", hidden: true,
       how: "看完結局以後還不放棄，一直玩到<b>總點數 10,000,000</b>！", howEn: "Never give up after the ending — keep playing until <b>10,000,000 total points</b>!" }
   ];
@@ -1052,11 +1052,11 @@
     { at: 500,   icon: "🏅", zh: "中將", en: "Lieutenant General" },
     { at: 1000,  icon: "⭐", zh: "將軍", en: "General" },
     { at: 5000,  icon: "👑", zh: "首領", en: "Leader" },
-    { at: 10000, icon: "🌟", zh: "的榮耀", en: "Glory" }
+    { at: 100000, icon: "🌟", zh: "的榮耀", en: "Glory" } // 🌟 要 10 萬點才拿得到
   ];
   function rankName(r, team) {
     var a = team === "angel";
-    if (r.at === 10000) return L(a ? "天使的榮耀" : "惡魔的榮耀", a ? "Glory of the Angels" : "Glory of the Devils");
+    if (r.at === RANKS[RANKS.length - 1].at) return L(a ? "天使的榮耀" : "惡魔的榮耀", a ? "Glory of the Angels" : "Glory of the Devils");
     return L((a ? "天使" : "惡魔") + r.zh, (a ? "Angel " : "Devil ") + r.en);
   }
   function rankOf(tp, team) {
@@ -1095,9 +1095,30 @@
   // 🎄 聖誕節大特價：到 2026 年 12 月 31 日晚上 11:59，商店裡全部半價
   var XMAS_END = new Date(2026, 11, 31, 23, 59, 59).getTime(), XMAS_OFF = 0.5;
   function xmasSale() { return Date.now() <= XMAS_END; }
-  function price(n) { return xmasSale() ? Math.ceil(n * XMAS_OFF) : n; }
+  // 🎂 生日：帳號裡記著「月-日」，生日那天商店全部半價
+  var BDAY_OFF = 0.5;
+  function isBirthday(a) {
+    a = a || acct; if (!a || !a.bday) return false;
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate(), bd = a.bday.split("-").map(Number);
+    if (bd[0] === m && bd[1] === day) return true;
+    var leap = new Date(d.getFullYear(), 1, 29).getMonth() === 1;
+    return bd[0] === 2 && bd[1] === 29 && !leap && m === 2 && day === 28; // 2 月 29 日生日：沒有 29 日的年就在 28 日過
+  }
+  function price(n) { return Math.ceil(n * (xmasSale() ? XMAS_OFF : 1) * (isBirthday() ? BDAY_OFF : 1)); }
   function priceTag(n) { // 特價時：原價劃掉，旁邊寫特價
-    return xmasSale() ? '<s style="opacity:.6">' + n + '</s> 🎄' + price(n) : '' + n;
+    if (price(n) === n) return '' + n;
+    return '<s style="opacity:.6">' + n + '</s> ' + (isBirthday() ? '🎂' : '') + (xmasSale() ? '🎄' : '') + price(n);
+  }
+  function bdayText(a) { if (!a || !a.bday) return ""; var b = a.bday.split("-"); return L(b[0] + " 月 " + b[1] + " 日", b[0] + "/" + b[1]); }
+  function birthdayGreet() { // 🎉 生日那天第一次進來：說生日快樂（每年一次）
+    if (!acct || !isBirthday()) return;
+    var yr = new Date().getFullYear();
+    if (acct.bdayShown === yr) return;
+    acct.bdayShown = yr; writeSave();
+    var nm = esc(save.name1 || L("你", "you"));
+    showToast('<div style="font-size:30px">🎂🎉🎈</div><b style="font-size:22px">' + L("生日快樂，" + nm + "！", "Happy Birthday, " + nm + "!") + '</b><br>' +
+      L("今天是你的生日，商店裡<b>全部半價</b>！🎁", "It's your birthday — everything in the shop is <b>half price</b> today! 🎁"), 6000);
+    [523, 523, 587, 523, 698, 659].forEach(function (f, k) { setTimeout(function () { beep(f, 0.22, "triangle", 0.05); }, 300 + k * 260); }); // 生日快樂歌的開頭
   }
   var WING_PRICE = 2000; // 🔥 火焰之翼
   var HEART_LV = 7, HEART_PRICE = 2000, HEART_HP_ADD = 100, HEART_ATK_ADD = 10, HEART_DEF = 0.9, DEVIL_STEAL = 0.1, WAVE_PCT = 0.1; // 變身：血量 +100、攻擊 +10、受到的傷害少 10%
@@ -1230,6 +1251,7 @@
     nature:    { col: ["#58c060", "#226b2a"], pants: ["#8a6a3a", "#4a3418"], w: 1.05 },             // 綠色葉子衣服
     vortex:    { col: ["#3fa0e8", "#1a3f7a"], pants: ["#2a7ac0", "#142a55"], w: 1.0, robe: true },  // 藍色水波長袍
     driller:   { col: ["#e8a23a", "#6b3a12"], pants: ["#8a5a2a", "#3a2210"], w: 0.95 },             // 橘色工作服
+    laser:     { col: ["#e8f2ff", "#1c2233"], pants: ["#9fb4d6", "#10141f"], w: 1.0 },              // 白色／黑色的科技戰甲
     windfire:  { col: ["#ff8a3c", "#8a1f10"], pants: ["#c45a1a", "#4a1008"], w: 1.0 }               // 橘紅色的風火衣
   };
   // ⚜️ 畫一把飛劍：(x, y) 是劍的中間，a 是劍尖的方向，len 是長度，glow 是發光的強度
@@ -1410,6 +1432,13 @@
     } else if (cls === "assassin") {  // 紅色腰帶
       c.fillStyle = "#b3122a"; c.fillRect(x - r * 0.18, y + r * 0.15, r * 0.36, r * 0.06);
       c.beginPath(); c.moveTo(x + r * 0.1, y + r * 0.2); c.lineTo(x + r * 0.2, y + r * 0.4); c.lineTo(x + r * 0.14, y + r * 0.4); c.closePath(); c.fill();
+    } else if (cls === "laser") {     // 戰甲上發光的線路和胸口的能量核心
+      var gl = 0.6 + 0.4 * Math.sin(t * 5);
+      c.strokeStyle = "rgba(0,220,255," + gl + ")"; c.lineWidth = r * 0.025;
+      c.beginPath(); c.moveTo(x - r * 0.16, y - r * 0.2); c.lineTo(x - r * 0.06, y - r * 0.08); c.lineTo(x - r * 0.06, y + r * 0.15);
+      c.moveTo(x + r * 0.16, y - r * 0.2); c.lineTo(x + r * 0.06, y - r * 0.08); c.lineTo(x + r * 0.06, y + r * 0.15); c.stroke();
+      c.fillStyle = "rgba(0,220,255," + gl + ")"; c.beginPath(); c.arc(x, y - r * 0.08, r * 0.055, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(x, y - r * 0.08, r * 0.025, 0, Math.PI * 2); c.fill();
     } else if (cls === "driller") {   // 工作服上的吊帶和口袋
       c.strokeStyle = "#5a3412"; c.lineWidth = r * 0.04;
       c.beginPath(); c.moveTo(x - r * 0.14, y - r * 0.25); c.lineTo(x - r * 0.1, y + r * 0.15); c.moveTo(x + r * 0.14, y - r * 0.25); c.lineTo(x + r * 0.1, y + r * 0.15); c.stroke();
@@ -1695,6 +1724,19 @@
       og.addColorStop(0, "rgba(255,255,255," + glowO + ")"); og.addColorStop(0.4, "rgba(180,120,255," + (0.8 * glowO) + ")"); og.addColorStop(1, "rgba(120,60,255,0)");
       c.fillStyle = og; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.72, r * 0.2, 0, Math.PI * 2); c.fill();
       c.fillStyle = "#c9a0ff"; c.beginPath(); c.arc(rx + r * 0.08, ry - r * 0.72, r * 0.08, 0, Math.PI * 2); c.fill();
+    } else if (cls === "laser") {
+      // 眼睛前面一條發光的護目鏡，手上拿著雷射槍
+      var gl2 = 0.65 + 0.35 * Math.sin(t * 6);
+      c.fillStyle = "#1c2233"; c.fillRect(hx - hr * 0.85, hy - hr * 0.2, hr * 1.7, hr * 0.36);
+      c.fillStyle = "rgba(0,230,255," + gl2 + ")"; c.fillRect(hx - hr * 0.75, hy - hr * 0.12, hr * 1.5, hr * 0.2);
+      c.fillStyle = "#cfd8e8"; c.beginPath(); c.moveTo(hx - hr * 0.2, hy - hr * 0.95); c.lineTo(hx - hr * 0.05, hy - hr * 1.35); c.lineTo(hx + hr * 0.05, hy - hr * 0.95); c.closePath(); c.fill(); // 頭上的小天線
+      c.fillStyle = "rgba(0,230,255," + gl2 + ")"; c.beginPath(); c.arc(hx - hr * 0.05, hy - hr * 1.38, hr * 0.08, 0, Math.PI * 2); c.fill();
+      var gx = rx - r * 0.05, gy = ry - r * 0.12;
+      c.fillStyle = "#2a3248"; c.fillRect(gx, gy - r * 0.07, r * 0.42, r * 0.14);                 // 槍身
+      c.fillStyle = "#e8f2ff"; c.fillRect(gx + r * 0.05, gy - r * 0.1, r * 0.2, r * 0.05);          // 上面的白色外殼
+      c.fillStyle = "#2a3248"; c.fillRect(gx + r * 0.04, gy + r * 0.05, r * 0.07, r * 0.13);       // 握把
+      c.fillStyle = "rgba(0,230,255," + gl2 + ")"; c.beginPath(); c.arc(gx + r * 0.44, gy, r * 0.06, 0, Math.PI * 2); c.fill(); // 槍口發光
+      c.strokeStyle = "rgba(0,230,255,0.9)"; c.lineWidth = r * 0.02; c.beginPath(); c.moveTo(gx + r * 0.08, gy + r * 0.01); c.lineTo(gx + r * 0.36, gy + r * 0.01); c.stroke();
     } else if (cls === "driller") {
       // 頭上戴著有燈的安全帽，手上拿著會轉的鑽頭
       c.fillStyle = "#ffd34d"; c.beginPath(); c.arc(hx, hy - hr * 0.35, hr * 0.92, Math.PI, 0); c.closePath(); c.fill(); c.strokeStyle = "#1a1020"; c.lineWidth = r * 0.025; c.stroke();
@@ -1796,6 +1838,12 @@
   var drawing = false;
   $("drawBtn").onclick = function () {
     if (drawing) return;
+    if (!hasBday()) { // 🎂 還沒選生日
+      $("drawBdM").classList.toggle("need", !$("drawBdM").value); $("drawBdD").classList.toggle("need", !$("drawBdD").value);
+      showToast(L("🎂 請先選好你的<b>生日</b>（幾月幾日），再來抽籤喔！", "🎂 Please pick your <b>birthday</b> first!"));
+      beep(300, 0.15, "square", 0.04);
+      return;
+    }
     drawing = true;
     this.style.display = "none";
     var result = Math.random() < 0.5 ? "angel" : "devil";
@@ -1820,7 +1868,38 @@
     }
     spin();
   };
-  $("drawOkBtn").onclick = function () { openMenu("pageHelp"); };
+  $("drawOkBtn").onclick = function () { openMenu("pageHelp"); birthdayGreet(); };
+  // 🎂 生日的月／日選單
+  function fillBday(pre) {
+    var M = $(pre + "BdM"), D = $(pre + "BdD"); if (!M) return;
+    var b = acct && acct.bday ? acct.bday.split("-") : ["", ""];
+    var h = '<option value="">？</option>'; for (var i = 1; i <= 12; i++) h += '<option value="' + i + '">' + i + '</option>';
+    M.innerHTML = h; M.value = b[0];
+    var maxD = b[0] ? [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][b[0] - 1] : 31;
+    h = '<option value="">？</option>'; for (i = 1; i <= maxD; i++) h += '<option value="' + i + '">' + i + '</option>';
+    D.innerHTML = h; D.value = b[1] && +b[1] <= maxD ? b[1] : "";
+  }
+  function hookBday(pre) {
+    function ch() {
+      var M = $(pre + "BdM"), D = $(pre + "BdD");
+      if (!acct) return;
+      var maxD = M.value ? [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][M.value - 1] : 31;
+      if (D.value && +D.value > maxD) D.value = "";
+      acct.bday = M.value && D.value ? M.value + "-" + D.value : (M.value ? M.value + "-" : "");
+      var keepD = D.value; fillBdayKeep(pre, M.value, keepD);
+      if (M.value && D.value) { M.classList.remove("need"); D.classList.remove("need"); }
+      writeSave();
+    }
+    $(pre + "BdM").addEventListener("change", ch); $(pre + "BdD").addEventListener("change", ch);
+    [pre + "BdM", pre + "BdD"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { e.stopPropagation(); }); });
+  }
+  function fillBdayKeep(pre, m, d) {
+    var D = $(pre + "BdD"), maxD = m ? [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1] : 31;
+    var h = '<option value="">？</option>'; for (var i = 1; i <= maxD; i++) h += '<option value="' + i + '">' + i + '</option>';
+    D.innerHTML = h; D.value = d && +d <= maxD ? d : "";
+  }
+  hookBday("draw"); hookBday("menu");
+  function hasBday() { return acct && /^\d+-\d+$/.test(acct.bday || ""); }
 
   // ===== 主選單 =====
   function updateCount() {
@@ -1853,9 +1932,157 @@
       box.appendChild(b);
     });
   }
+  // 📖 說明頁：分類說明（上面一排按鈕，按哪一類就看哪一類）
+  var helpCat = "basic";
+  var HELP_CATS = [
+    { id: "basic", zh: "🎮 基本玩法", en: "🎮 Basics" },
+    { id: "keys", zh: "⌨️ 按鍵", en: "⌨️ Controls" },
+    { id: "classes", zh: "🧑‍🤝‍🧑 職業", en: "🧑‍🤝‍🧑 Classes" },
+    { id: "bio", zh: "🧬 生化異能", en: "🧬 Bio Power" },
+    { id: "modes", zh: "🏁 模式", en: "🏁 Modes" },
+    { id: "field", zh: "🗺️ 戰場", en: "🗺️ Battlefield" },
+    { id: "shop", zh: "💰 金幣和商店", en: "💰 Coins & Shop" },
+    { id: "rank", zh: "🏆 地位和成就", en: "🏆 Ranks & Achievements" }
+  ];
+  function helpHtml(id) {
+    var li = function (arr) { return "<ul><li>" + arr.join("</li><li>") + "</li></ul>"; };
+    if (id === "basic") return "<h3>" + L("🎮 基本玩法", "🎮 Basics") + "</h3>" + li(L([
+      "先到「⚙️ 準備」打名字、選好<b>職業</b>。戰鬥中不能換職業，要等這一回合打完。",
+      "你控制自己隊伍的<b>隊長</b>（頭上有你的名字），隊友由電腦幫忙打。",
+      "按住<b>攻擊鍵</b>就會攻擊，子彈會自動飛向最近的敵人。",
+      "按住<b>防禦鍵</b>會出現護盾，受到的傷害<b>少一半</b>，但防禦時不能攻擊、也不能移動。",
+      "角色前面的小箭頭是<b>面向的方向</b>：從<b>正前方</b>打中扣比較多，從<b>旁邊或背後</b>打中扣比較少。",
+      "<b>3 秒</b>沒被打中，就會每 0.5 秒回 10% 的血。",
+      "隊長每<b>打中敵人 " + HITS_FOR_ULT + " 下</b>，就得到一次<b>大絕招</b>（最多存 3 次）。",
+      "每種職業的子彈數量不一樣，打完要等一下才會補回來。"
+    ], [
+      "Go to “⚙️ Setup” first to type your name and pick a <b>class</b>. You can't change class mid-round.",
+      "You control your team's <b>leader</b> (your name is above it); the computer controls your teammates.",
+      "Hold <b>Attack</b> to attack — shots fly to the nearest enemy.",
+      "Hold <b>Guard</b> for a shield that <b>halves</b> damage, but you can't attack or move while guarding.",
+      "The little arrow shows where a character faces: hits from the <b>front</b> hurt more than from the <b>side or back</b>.",
+      "After <b>3 s</b> without being hit you heal 10% every 0.5 s.",
+      "Every <b>" + HITS_FOR_ULT + " hits</b> gives your leader an <b>Ultimate</b> (save up to 3).",
+      "Each class has its own number of bullets; they refill over time."
+    ]));
+    if (id === "keys") return "<h3>" + L("💻 電腦版", "💻 Computer") + "</h3>" + li(L([
+      "移動：W A S D 或 方向鍵",
+      "攻擊：空白鍵 或 P　｜　防禦：H 或 L　｜　大絕招：E 或 O",
+      "🧬 生化異能：R　｜　😇😈 變身：Q　｜　🐴 上下坐騎：F",
+      "🏰 攻防模式下指令：數字鍵 1、2、3、4",
+      "🎯 狙擊手：<b>長按</b>攻擊鍵（或大招鍵）進入狙擊模式，<b>W A S D 移動準心</b>、方向鍵移動自己，放開就射",
+      "Esc 或上方的「⏸ 暫停」可以暫停"
+    ], [
+      "Move: WASD or Arrow keys",
+      "Attack: Space or P　｜　Guard: H or L　｜　Ultimate: E or O",
+      "🧬 Bio Power: R　｜　😇😈 Transform: Q　｜　🐴 Mount: F",
+      "🏰 Siege orders: number keys 1–4",
+      "🎯 Sniper: <b>hold</b> Attack (or Ultimate) to scope, <b>WASD moves the sight</b>, arrows move you, release to fire",
+      "Esc or “⏸ Pause” pauses the game"
+    ])) + "<h3>" + L("📱 觸控版", "📱 Touch") + "</h3>" + li(L([
+      "左下角的圓盤：手指往哪邊推，就往哪邊走。",
+      "右下角最大的 ⚔️ 按鈕：按住一直攻擊；很快點一下打一發；<b>按住再拖移</b>就能自己瞄準，放開才打出去。",
+      "旁邊還有 🛡️ 防禦、🌟 大招、🧬 生化異能、變身、坐騎等按鈕。"
+    ], [
+      "Bottom-left pad: push your finger the way you want to walk.",
+      "Big ⚔️ button: hold to keep attacking; tap for one shot; <b>hold and drag</b> to aim yourself, release to fire.",
+      "There are also 🛡️ Guard, 🌟 Ultimate, 🧬 Bio, transform and mount buttons."
+    ]));
+    if (id === "classes") return "<h3>" + L(CLASS_IDS.length + " 種職業", CLASS_IDS.length + " Classes") + "</h3>" + CLASS_IDS.map(function (cid) {
+      var C = CLASSES[cid];
+      return '<div class="clsItem">' + C.icon + " <b>" + C.name + "</b>：" + C.desc + "<br>🌟 " + L("大絕招", "Ultimate") + "「" + C.ult + "」：" + C.ultDesc + "</div>";
+    }).join("");
+    if (id === "bio") return "<h3>" + L("🧬 生化異能是什麼？", "🧬 What is Bio Power?") + "</h3>" + li(L([
+      "到 🛒 商店的「🧬 生化異能」買（要 <b>★" + BIO_NEED_STAR + "</b> 的卡，💰 " + BIO_PRICE + "）。",
+      "戰鬥中<b>打中敵人 " + BIO_HITS + " 下</b>（醫療兵 7 下、炸彈客 10 下），生化能量就滿了，按 <b>R</b> 打開，持續 <b>" + BIO_TIME + " 秒</b>。",
+      "生化中：跑得比較快、傷害比較高、受到的傷害比較少。",
+      "很多職業在生化中放大招，大招會變得不一樣（例如 ⚜️ 劍術師的「劍之幻影」、📐 數學型的「青春噩夢」）。",
+      "🎯 在訓練場可以<b>免費試用</b>。"
+    ], [
+      "Buy it in 🛒 Shop → 🧬 Bio Power (needs a <b>★" + BIO_NEED_STAR + "</b> card, 💰 " + BIO_PRICE + ").",
+      "Land <b>" + BIO_HITS + " hits</b> in battle to fill it, then press <b>R</b> — it lasts <b>" + BIO_TIME + " s</b>.",
+      "During Bio you run faster, hit harder and take less damage.",
+      "Many classes get a special ultimate during Bio (e.g. Phantom Swords, Youth Nightmare).",
+      "🎯 Try it <b>for free</b> in the Training Ground."
+    ])) + "<h3>" + L("有生化異能的職業", "Classes with Bio Power") + "</h3><p>" +
+      BIO_CLASSES.map(function (c) { return CLASSES[c] ? CLASSES[c].icon + " " + CLASSES[c].name : ""; }).join("　") + "</p>";
+    if (id === "modes") return "<h3>" + L("🏁 三種模式（在「⚙️ 準備」選）", "🏁 Three modes (pick in ⚙️ Setup)") + "</h3>" + li(L([
+      "⚔️ <b>普通模式</b>：把對方全部打倒就贏一回合，<b>三戰兩勝</b>。",
+      "💀 <b>人頭模式</b>：20 個人各自一隊大亂鬥，地圖超級大，打 120 秒，被打倒會復活，<b>人頭最多</b>的人贏。地圖上有可以打開的<b>增強門</b>。",
+      "🏰 <b>攻防模式</b>：抽籤當 ⚔️ 進攻者或 🛡️ 防守者。進攻者 5 分鐘內打爆 💎 核心就贏，不然防守者贏。可以下指令（數字鍵 1～4），也可以在「⚙️ 準備」設計 3 個陣型。"
+    ], [
+      "⚔️ <b>Normal</b>: knock out the whole enemy team to win a round — <b>best of three</b>.",
+      "💀 <b>Kills</b>: 20-player free-for-all on a huge map for 120 s with respawns — <b>most kills</b> wins. Power-up doors can be opened.",
+      "🏰 <b>Siege</b>: draw to be ⚔️ attacker or 🛡️ defender. Attackers must destroy the 💎 core within 5 minutes. Give orders with keys 1–4 and design 3 formations in Setup."
+    ])) + "<h3>" + L("其他地方", "Other places") + "</h3>" + li(L([
+      "🎯 <b>訓練場</b>（選單右上角）：對著不會動的電腦練習，大絕招和生化都是滿的，不會拿到金幣。",
+      "⬆️ <b>升級場</b>：★7 的角色可以<b>單挑超強的 BOSS</b>，打贏就升一級，血量、傷害、防禦一起變強。"
+    ], [
+      "🎯 <b>Training Ground</b> (top right): practice on still dummies with full ultimates and Bio; no coins.",
+      "⬆️ <b>Upgrade Station</b>: ★7 characters <b>duel a super boss</b> — win to level up HP, damage and defense."
+    ]));
+    if (id === "field") return "<h3>" + L("🗺️ 戰場上的東西", "🗺️ On the battlefield") + "</h3>" + li(L([
+      "🌿 <b>草叢</b>：躲進去敵人就看不到你。攻擊或被打中會現形。",
+      "🪨 <b>石頭</b>：會擋住人和子彈，可以躲在後面。有些東西（藥水、種子、魔法光球……）可以飛過去。",
+      "🏰 <b>堡壘</b>：可以爬上去的高台，從上面往下打傷害比較高。",
+      "🟨 <b>彈射板</b>：子彈打到會反彈。　🔷 <b>散射板</b>：圓形的，子彈打到會分成 3 顆亂飛。",
+      "🤖 <b>自動狙擊器</b>（只有人頭模式）：會自己對靠近的人連射。",
+      "🐴 <b>坐騎</b>：在商店買，戰鬥中按 F 上下坐騎，騎著跑比較快，每隻都有特技。"
+    ], [
+      "🌿 <b>Bushes</b>: hide inside and enemies can't see you. Attacking or getting hit reveals you.",
+      "🪨 <b>Rocks</b>: block people and bullets — hide behind them. Some things (potions, seeds, magic orbs…) fly over.",
+      "🏰 <b>Forts</b>: raised platforms — attacking downward from them hurts more.",
+      "🟨 <b>Bounce plates</b> reflect bullets.　🔷 <b>Scatter plates</b> split a bullet into 3 random ones.",
+      "🤖 <b>Auto snipers</b> (Kills mode only) fire at anyone who comes close.",
+      "🐴 <b>Mounts</b>: buy them in the shop, press F to ride — faster, and each has a special trick."
+    ]));
+    if (id === "shop") return "<h3>" + L("💰 金幣和點數", "💰 Coins & points") + "</h3>" + li(L([
+      "打倒一個敵人得 🔷 " + POINT_KILL + " 點數；每滿 " + POINTS_PER_COIN + " 點數，會<b>自動</b>換成 " + COINS_PER_TRADE + " 金幣。",
+      "贏比賽、拿名次也會得到金幣。",
+      "🌸 <b>花園</b>：種蘑菇，出現 💧 時澆水就能拿金幣。",
+      "🎁 <b>兌換碼</b>：在首頁打對的碼可以拿到禮物。"
+    ], [
+      "Each knockout gives 🔷 " + POINT_KILL + " points; every " + POINTS_PER_COIN + " points <b>automatically</b> become " + COINS_PER_TRADE + " coins.",
+      "Winning matches and placing well also give coins.",
+      "🌸 <b>Garden</b>: grow mushrooms and water them when 💧 appears to get coins.",
+      "🎁 <b>Redeem codes</b> on the Home page give gifts."
+    ])) + "<h3>" + L("🛒 商店可以買什麼", "🛒 What the shop sells") + "</h3>" + li(L([
+      "🃏 <b>卡片</b>（" + CARD_PRICE + " 金幣）：兩張一樣的卡可以在 🔀 <b>融合機</b>合成多一顆星的卡，最多 ★" + MAX_STAR + "。",
+      "🐴 <b>坐騎</b>、🧬 <b>生化異能</b>、🔥 <b>火焰之翼</b>造型（" + WING_PRICE + " 金幣）。",
+      "😇😈 升到 Lv." + HEART_LV + " 以後，可以在升級場買<b>天使之心／惡魔之心</b>讓角色變身。",
+      xmasSale() ? "🎄 <b>聖誕節大特價</b>：到 12 月 31 日，商店全部<b>半價</b>！" : "🎉 有時候會有<b>特價活動</b>，記得去商店看看！",
+      "🎂 <b>生日大特價</b>：你生日那一天，商店全部<b>半價</b>，還會跟你說生日快樂！生日可以在「準備」頁你的名字下面改。"
+    ], [
+      "🃏 <b>Cards</b> (" + CARD_PRICE + " coins): fuse two identical cards in 🔀 <b>Fusion</b> for one more star, up to ★" + MAX_STAR + ".",
+      "🐴 <b>Mounts</b>, 🧬 <b>Bio Power</b>, 🔥 <b>Wings of Fire</b> look (" + WING_PRICE + " coins).",
+      "😇😈 At Lv." + HEART_LV + " you can buy the <b>Angel/Devil Heart</b> in the Upgrade Station to transform.",
+      xmasSale() ? "🎄 <b>Christmas Sale</b>: everything is <b>half price</b> until December 31!" : "🎉 Watch the shop for <b>sales</b>!",
+      "🎂 <b>Birthday Sale</b>: on your birthday everything is <b>half price</b>, and we say Happy Birthday! Change your birthday under your name on the Setup page."
+    ]));
+    if (id === "rank") return "<h3>" + L("🏆 地位（看總點數）", "🏆 Ranks (by total points)") + "</h3><ul>" + RANKS.map(function (r) {
+      return "<li>" + r.icon + " <b>" + rankName(r, roleOf(1) || "angel") + "</b>：" + L("總點數 ", "") + r.at + L("", " total points") + "</li>";
+    }).join("") + "</ul>" + li(L([
+      "升到最高的 🌟 <b>天使的榮耀／惡魔的榮耀</b>（<b>100000 點</b>）會播一段<b>結局影片</b>，看完還可以繼續玩。"
+    ], [
+      "Reaching 🌟 <b>Glory</b> (<b>100,000 points</b>) plays an <b>ending movie</b> — you can keep playing afterwards."
+    ])) + "<h3>" + L("🏅 成就", "🏅 Achievements") + "</h3><p>" + L("在首頁按「🏅 成就」可以看到所有成就，有些是<b>隱藏的</b>喔！", "Press “🏅 Achievements” on the Home page to see them all — some are <b>hidden</b>!") + "</p>";
+    return "";
+  }
+  function renderHelp() {
+    var tabs = $("helpTabs"), body = $("helpBody");
+    if (!tabs || !body) return;
+    tabs.innerHTML = HELP_CATS.map(function (c) { return '<button class="btn small gray' + (c.id === helpCat ? " on" : "") + '" data-helpcat="' + c.id + '">' + L(c.zh, c.en) + '</button>'; }).join("");
+    body.innerHTML = helpHtml(helpCat);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-helpcat]") : null;
+    if (!t) return;
+    helpCat = t.getAttribute("data-helpcat"); renderHelp(); t.blur && t.blur();
+  });
   // 說明頁的職業介紹
   function buildClassHelp() {
-    $("classHelp").innerHTML = "<b>" + L("十七種職業", "Seventeen Classes") + "</b><br>" + CLASS_IDS.map(function (id) {
+    setTimeout(renderHelp, 0);
+    $("classHelp").innerHTML = "<b>" + L("十八種職業", "Eighteen Classes") + "</b><br>" + CLASS_IDS.map(function (id) {
       var C = CLASSES[id];
       return C.icon + " <b>" + C.name + "</b>：" + C.desc + "<br>　🌟 " + L("大絕招", "Ultimate") + "「" + C.ult + "」：" + C.ultDesc;
     }).join("<br>");
@@ -2117,6 +2344,11 @@
         html += '<div class="section textSec"><h3>' + L('🔁 點數自動換金幣', '🔁 Points turn into coins automatically') + '</h3><p>' +
           L('現在有 🔷 <b>' + pts + '</b> 點數。每滿 <b>' + POINTS_PER_COIN + '</b> 點數，就會<b>自動</b>換成 <b>' + COINS_PER_TRADE + '</b> 金幣，不用按按鈕！（打倒一個敵人得 ' + POINT_KILL + ' 點數；再 ' + (POINTS_PER_COIN - pts) + ' 點數就會換）',
             'You have 🔷 <b>' + pts + '</b> points. Every <b>' + POINTS_PER_COIN + '</b> points <b>automatically</b> become <b>' + COINS_PER_TRADE + '</b> coins! (each knockout gives ' + POINT_KILL + ' points; ' + (POINTS_PER_COIN - pts) + ' more to go)') + '</p></div>';
+        if (isBirthday()) { // 🎂 生日大特價的大看板
+          html += '<div class="section textSec" style="background:linear-gradient(90deg,#ff6fae,#ffb347);color:#fff;text-align:center;border:3px solid #fff3a0">' +
+            '<h3 style="color:#fff">' + L('🎂🎉 生日快樂，' + esc(pname(p)) + '！今天商店全部 <b>半價</b>！🎁', '🎂🎉 Happy Birthday, ' + esc(pname(p)) + '! Everything is <b>half price</b> today! 🎁') + '</h3><p>' +
+            (xmasSale() ? L('🎄 又剛好遇到聖誕節大特價：半價再半價，<b>只要原價的四分之一</b>！', '🎄 Plus the Christmas Sale: half of half — <b>only a quarter of the price</b>!') : L('只有今天喔，明天就恢復原價。', 'Only today!')) + '</p></div>';
+        }
         if (xmasSale()) { // 🎄 聖誕節大特價的大看板
           var xDays = Math.max(0, Math.ceil((XMAS_END - Date.now()) / 86400000));
           html += '<div class="section textSec" style="background:linear-gradient(90deg,#b3122a,#1f7a3a);color:#fff;text-align:center;border:3px solid #ffd34d">' +
@@ -2675,7 +2907,7 @@
     showPage(page || "pageHome");
     if ($("adminSideBtn")) $("adminSideBtn").style.display = isAdmin() ? "" : "none";
     buildPicks(1);
-    $("menuName1").value = save.name1;
+    $("menuName1").value = save.name1; fillBday("menu");
     drawIcon("menuIcon1", roleOf(1), save.cls1);
     $("menuRole1").innerHTML = roleHtml(roleOf(1));
     $("wins1").textContent = L("已經贏了 " + profileOf(1).wins + " 場比賽", profileOf(1).wins + " matches won");
@@ -3539,6 +3771,80 @@
   }
   document.addEventListener("pointerup", adminHoldEnd);
   document.addEventListener("pointercancel", adminHoldEnd);
+  // 🔆 雷射型和 🤖 大型機器人
+  var LZ_FULL = 1.5, LZ_MIN = 8, LZ_MAX_DMG = 25;
+  var ROBOT_HP = 500, ROBOT_DMG = 70, ROBOT_BLAST_R = 90, ROBOT_WIND = 1.0, ROBOT_LIFE = 25;
+  var laserBeams = [], robotBlasts = [];
+  function updateLaser(dt) {
+    laserBeams = laserBeams.filter(function (b) { b.t -= dt; return b.t > 0; });
+    robotBlasts = robotBlasts.filter(function (b) { b.t -= dt; return b.t > 0; });
+    units.forEach(function (u) {
+      if (!u.robot || !u.alive) return;
+      u.robotLife -= dt;
+      if (u.robotWind > 0) {
+        u.robotWind -= dt;
+        if (u.robotWind <= 0 && u.robotAim) { // 💥 大砲：打在 1 秒前瞄準的地方
+          var A0 = u.robotAim; u.robotAim = null; u.robotWind = 0;
+          var ba = Math.atan2(A0.y - u.y, A0.x - u.x); u.face = ba;
+          units.forEach(function (e) {
+            if (!e.alive || e.team === u.team || e.hidden || !canHit(u, e) || Math.hypot(e.x - A0.x, e.y - A0.y) > ROBOT_BLAST_R + e.r * 0.5) return;
+            hitUnit(e, A0.x, A0.y, 1, u.robotOwner && u.robotOwner.alive ? u.robotOwner : u, Math.round(ROBOT_DMG * (u.pow || 1)));
+            var ka = Math.atan2(e.y - A0.y, e.x - A0.x); e.kbx = (e.kbx || 0) + Math.cos(ka) * 380; e.kby = (e.kby || 0) + Math.sin(ka) * 380;
+          });
+          robotBlasts.push({ x: A0.x, y: A0.y, sx: u.x + Math.cos(ba) * u.r, sy: u.y + Math.sin(ba) * u.r, t: 0.45 });
+          addSparks(A0.x, A0.y, "#7fe8ff", 30); addSparks(A0.x, A0.y, "#ffffff", 14);
+          beep(70, 0.45, "sawtooth", 0.08, 30);
+        }
+      }
+    });
+    // 時間到或被打爆的機器人：消失
+    if (units.some(function (q) { return q.robot && (!q.alive || q.robotLife <= 0); })) {
+      units = units.filter(function (q) {
+        if (!q.robot || (q.alive && q.robotLife > 0)) return true;
+        addSparks(q.x, q.y, "#7fe8ff", 30); addSparks(q.x, q.y, "#ffb347", 20);
+        floatTexts.push({ x: q.x, y: q.y - q.r - 30, text: q.alive ? L("🤖 機器人回去了", "🤖 Robot returns") : L("🤖 機器人被打爆了！", "🤖 Robot destroyed!"), life: 1.4 });
+        return false;
+      });
+    }
+  }
+  function drawLaserFx(time) {
+    units.forEach(function (u) { // 蓄力中：槍口的光球越來越大
+      if (!u.alive || !(u.lzCharge > 0)) return;
+      var k = Math.min(1, u.lzCharge / LZ_FULL), gx = u.x + Math.cos(u.face) * (u.r + 10), gy = u.y + Math.sin(u.face) * (u.r + 10);
+      var g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 8 + 22 * k);
+      g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.4, "rgba(0,220,255,0.8)"); g.addColorStop(1, "rgba(0,120,255,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, 8 + 22 * k, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = k >= 1 ? "#ffffff" : "rgba(0,220,255,0.8)"; ctx.lineWidth = 4; // 蓄力圈
+      ctx.beginPath(); ctx.arc(u.x, u.y, u.r + 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.stroke();
+      if (k >= 1) { ctx.fillStyle = "#ffffff"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(L("蓄滿了！", "FULL!"), u.x, u.y - u.r - 44); }
+    });
+    laserBeams.forEach(function (b) {
+      var a = b.t / b.T;
+      ctx.save(); ctx.lineCap = "round"; ctx.globalAlpha = a;
+      ctx.shadowColor = "#00e0ff"; ctx.shadowBlur = 20;
+      ctx.strokeStyle = "rgba(0,200,255,0.7)"; ctx.lineWidth = b.w * 1.8; ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = b.w * 0.6; ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+      ctx.restore();
+    });
+    units.forEach(function (u) { // 🤖 機器人瞄準中：地上的紅圈越縮越小
+      if (!u.robot || !u.alive || !(u.robotWind > 0) || !u.robotAim) return;
+      var k = 1 - u.robotWind / ROBOT_WIND;
+      ctx.save(); ctx.strokeStyle = "rgba(255,50,50,0.9)"; ctx.lineWidth = 4; ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.arc(u.robotAim.x, u.robotAim.y, ROBOT_BLAST_R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(255,40,40," + (0.12 + 0.25 * k) + ")"; ctx.beginPath(); ctx.arc(u.robotAim.x, u.robotAim.y, ROBOT_BLAST_R * k, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,80,80,0.5)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(u.robotAim.x, u.robotAim.y); ctx.stroke(); // 瞄準線
+      ctx.restore();
+    });
+    robotBlasts.forEach(function (b) { // 💥 大砲
+      var k = 1 - b.t / 0.45;
+      ctx.save(); ctx.globalAlpha = 1 - k;
+      ctx.strokeStyle = "#7fe8ff"; ctx.lineWidth = 18 * (1 - k); ctx.beginPath(); ctx.moveTo(b.sx, b.sy); ctx.lineTo(b.x, b.y); ctx.stroke();
+      var g = ctx.createRadialGradient(b.x, b.y, 5, b.x, b.y, ROBOT_BLAST_R * (0.6 + 0.6 * k));
+      g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.5, "rgba(0,200,255,0.7)"); g.addColorStop(1, "rgba(0,80,255,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, ROBOT_BLAST_R * (0.6 + 0.6 * k), 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+  }
   // 📐🧬 青春噩夢：考卷雨
   var EXAM_R = 300, EXAM_TIME = 4, EXAM_DMG = 9, EXAM_HIT_R = 40, EXAM_FALL = 0.6, EXAM_STUN = 0.25;
   var examRains = [], examPapers = [];
@@ -3889,6 +4195,7 @@
         });
         if (f.kind === "house") obstacles.push({ x: f.x, y: f.y, r: 55, seed: 3, temp: 4, house: true }); // 房子留在那裡 4 秒
         addSparks(f.x, f.y, f.kind === "house" ? "#c8a070" : "#e8463c", 30); screenFlash = Math.max(screenFlash, 0.2);
+        if (f.kind === "book") { addSparks(f.x, f.y - 60, "#fff8e0", 20); beep(1400, 0.08, "square", 0.08, 300); } // 📖 啪！
         beep(60, 0.5, "sawtooth", 0.08, 30);
       }
       f.boom -= dt; return f.boom > 0;
@@ -3911,6 +4218,40 @@
     c.fillText("國語", 0, -s2 * 0.38);
     c.restore();
   }
+  // 📖 一半的課本（從書背往外翻開，ang = 跟直立的角度）
+  function drawBookHalf(c, x, y, L, ang, side) {
+    c.save(); c.translate(x, y); c.rotate(side * ang);
+    c.fillStyle = "#c23a30"; c.strokeStyle = "#3a0a0a"; c.lineWidth = 3;
+    c.fillRect(side > 0 ? 0 : -14, -L, 14, L); c.strokeRect(side > 0 ? 0 : -14, -L, 14, L);   // 紅色封面
+    c.fillStyle = "#fff8e0"; c.strokeStyle = "#b8a878"; c.lineWidth = 1.5;
+    c.fillRect(side > 0 ? -22 : 0, -L + 5, 22, L - 7); c.strokeRect(side > 0 ? -22 : 0, -L + 5, 22, L - 7); // 厚厚的白色書頁
+    c.fillStyle = "#3a2a1a"; c.font = "bold 15px 'Microsoft JhengHei', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    var txt = side > 0 ? "國語課本" : "天地玄黃";
+    for (var i = 0; i < 4; i++) { c.save(); c.translate(side > 0 ? -11 : 11, -L + 22 + i * (L - 30) / 4); c.rotate(-side * ang); c.fillText(txt[i], 0, 0); c.restore(); }
+    c.restore();
+  }
+  function drawBookRise(c, f) {
+    var p = 1 - f.t, L = 130, gy = f.y + 14;
+    // 地面裂開
+    var crack = Math.min(1, p / 0.3);
+    c.save(); c.strokeStyle = "#3a2410"; c.lineWidth = 4; c.lineCap = "round";
+    c.beginPath();
+    for (var k = 0; k < 6; k++) { var a = k / 6 * Math.PI * 2 + 0.4; c.moveTo(f.x, gy); c.lineTo(f.x + Math.cos(a) * f.r * crack, gy + Math.sin(a) * f.r * 0.35 * crack); }
+    c.stroke();
+    c.fillStyle = "rgba(40,24,10,0.3)"; c.beginPath(); c.ellipse(f.x, gy, f.r * 0.9 * crack, f.r * 0.3 * crack, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(255,60,60,0.8)"; c.lineWidth = 3; c.setLineDash([8, 6]); c.beginPath(); c.ellipse(f.x, gy, f.r, f.r * 0.35, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    c.restore();
+    if (p < 0.3) return;
+    var rise = Math.min(1, (p - 0.3) / 0.35);                    // 0.3～0.65 秒：鑽出來
+    var open = 0.75;                                              // 打開的角度
+    if (p >= 0.8) open = 0.75 * Math.pow(1 - (p - 0.8) / 0.2, 2); // 0.8～1 秒：越合越快
+    c.save(); c.beginPath(); c.rect(f.x - 400, f.y - 400, 800, 400 + 14); c.clip(); // 地面下面的看不到
+    var by = gy + (1 - rise) * (L + 20);
+    drawBookHalf(c, f.x - 4, by, L, open, -1); drawBookHalf(c, f.x + 4, by, L, open, 1);
+    c.fillStyle = "#8a1a14"; c.fillRect(f.x - 6, by - 10, 12, 12); // 書背
+    c.restore();
+    if (rise < 1) { c.fillStyle = "#6b4a2a"; for (var q = 0; q < 6; q++) { var dx = (Math.sin(q * 77 + p * 40) * 0.5) * f.r * 1.2; c.fillRect(f.x + dx, gy - 10 - Math.abs(Math.cos(q * 31 + p * 30)) * 30, 6, 6); } } // 噴出來的土
+  }
   function drawSubjectFx(time) {
     treeFx.forEach(function (t) { // 🌳 大樹：長出來再慢慢消失
       var age = 1.4 - t.life, grow = Math.min(1, age / 0.2), al = Math.min(1, t.life / 0.4);
@@ -3925,16 +4266,29 @@
     dropFx.forEach(function (f) { // 📖🏠 紅圈＋從天上掉下來
       if (f.boom === undefined) {
         var pct = 1 - f.t;
+        if (f.kind === "book") { drawBookRise(ctx, f); return; }
         ctx.save(); ctx.strokeStyle = "rgba(255,60,60,0.9)"; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = "rgba(255,60,60,0.2)"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * pct, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * 0.6 * pct, f.r * 0.2 * pct, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        if (f.kind === "book") { drawBookRise(ctx, f); return; } // 📖 從地上鑽出來
+        ctx.save();
         var fy = f.y - 500 * (1 - pct * pct);
-        if (f.kind === "house") drawHouse(ctx, f.x, fy, 110); else drawBook(ctx, f.x, fy, 120);
+        drawHouse(ctx, f.x, fy, 110);
         ctx.restore();
       } else {
         ctx.save(); ctx.globalAlpha = Math.max(0, f.boom / 0.4);
-        if (f.kind === "book") drawBook(ctx, f.x, f.y, 120);
+        if (f.kind === "book") {
+          var sink = 1 - Math.max(0, f.boom / 0.4);
+          ctx.save(); ctx.beginPath(); ctx.rect(f.x - 400, f.y - 400, 800, 414); ctx.clip();
+          var by2 = f.y + 14 + sink * 150;
+          drawBookHalf(ctx, f.x - 4, by2, 130, 0, -1); drawBookHalf(ctx, f.x + 4, by2, 130, 0, 1);
+          ctx.restore();
+          ctx.globalAlpha = 1; ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px 'Microsoft JhengHei', sans-serif"; ctx.textAlign = "center";
+          if (sink < 0.6) ctx.fillText(L("啪！", "SNAP!"), f.x, f.y - 150);
+          ctx.globalAlpha = Math.max(0, f.boom / 0.4);
+        }
         ctx.strokeStyle = "rgba(255,230,180,0.8)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (1.3 - f.boom), 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
@@ -4837,7 +5191,7 @@
   function startTraining() {
     bossFight = null; training = true; mstat = null; killMode = false; siegeMode = false; siege = null; doors = []; ffa = false; WW = W; WH = H; camX = 0; camY = 0;
     trainStat = { dmg: 0, kills: 0 };
-    obstacles = []; bushes = []; forts = []; plates = []; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; bloodFx = []; punchFx = []; examRains = []; examPapers = [];
+    obstacles = []; bushes = []; forts = []; plates = []; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; bloodFx = []; punchFx = []; examRains = []; examPapers = []; laserBeams = []; robotBlasts = [];
     var myTeam = roleOf(1), foeTeam = roleOf(2);
     botClasses = [];
     units = spawnTeam(myTeam, 1);           // 只有你自己（用你的職業和星星）
@@ -5309,7 +5663,7 @@
     bossFight = null; training = false;
     botClasses = [];
     for (var bi = 0; bi < 10; bi++) botClasses.push(CLASS_IDS[Math.floor(Math.random() * CLASS_IDS.length)]);
-    roundCoins = { 1: 0, 2: 0 }; roundPoints = 0; siegeOrder = "charge"; defOrder = "defend"; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; bloodFx = []; punchFx = []; examRains = []; examPapers = []; // 攻防模式一開始：大家一起衝
+    roundCoins = { 1: 0, 2: 0 }; roundPoints = 0; siegeOrder = "charge"; defOrder = "defend"; fireZones = []; swordRings = []; phantoms = []; treeFx = []; dropFx = []; rulerFx = []; fishFx = []; octoFx = []; vortexFx = []; fireWaves = []; bloodFx = []; punchFx = []; examRains = []; examPapers = []; laserBeams = []; robotBlasts = []; // 攻防模式一開始：大家一起衝
     profileOf(1).played = true; writeSave(); // 有打過仗的才會上排行榜
     // 人頭模式 = 大亂鬥：超大地圖
     ffa = save.mode === "kills"; siegeMode = save.mode === "siege";
@@ -5547,7 +5901,8 @@
       }
     }
     // 隊長用普通攻擊打中敵人 5 下 → 得到一次大絕招（大絕招本身打中的不算）
-    if (!fixed && !isPoison && owner && owner.player && owner.alive && hasBio(owner) && !owner.bioReady && !(owner.bioActive > 0)) {
+    var countsHit = !fixed || (owner && owner.normalHit); // 🔆 雷射是固定傷害，但它是普攻，也要算
+    if (countsHit && !isPoison && owner && owner.player && owner.alive && hasBio(owner) && !owner.bioReady && !(owner.bioActive > 0)) {
       owner.bioHits = (owner.bioHits || 0) + 1;
       if (owner.bioHits >= bioHitsNeed(owner)) {
         owner.bioReady = true;
@@ -5555,7 +5910,7 @@
         [523, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.15, "square", 0.05); }, k * 90); });
       }
     }
-    if (!fixed && owner && owner.alive && owner.ult < MAX_ULT && !owner.dummy && (owner.player || !training)) { // 電腦也會集大招
+    if (countsHit && owner && owner.alive && owner.ult < MAX_ULT && !owner.dummy && (owner.player || !training)) { // 電腦也會集大招
       owner.hits = (owner.hits || 0) + 1;
       if (owner.hits >= ultHits(owner)) {
         owner.hits = 0;
@@ -5677,6 +6032,32 @@
       bullets.push({ kind: "potion", owner: u, team: u.team, x: sx, y: sy, ox: u.x, oy: u.y,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: Math.min(dist, C.range) / sp, mult: C.mult, spin: 0 });
       if (u.player) beep(400, 0.08, "triangle", 0.03, 700);
+      return;
+    }
+    if (u.robot) {
+      // 🤖 大型機器人：先瞄準 1 秒（地上出現紅圈），再開大砲
+      if (u.robotWind > 0) return;
+      u.robotWind = ROBOT_WIND; u.robotAim = { x: target.x, y: target.y };
+      u.face = Math.atan2(target.y - u.y, target.x - u.x);
+      return;
+    }
+    if (u.cls === "laser") {
+      // 🔆 雷射：一條直線，穿過所有敵人（石頭擋住）；蓄力越久越粗、越痛
+      var lk = u.lzK !== undefined ? u.lzK : (u.player ? 0 : 0.3 + Math.random() * 0.7); u.lzK = undefined;
+      var la = Math.atan2(target.y - u.y, target.x - u.x); u.face = la; u.reveal = REVEAL_TIME;
+      var lx = Math.cos(la), ly = Math.sin(la), lend = C.range;
+      for (var st = 0; st < C.range; st += 12) { if (blocked(u.x, u.y, u.x + lx * (st + 12), u.y + ly * (st + 12))) { lend = st; break; } } // 打到石頭就停
+      var ldmg = Math.max(1, Math.round((LZ_MIN + (LZ_MAX_DMG - LZ_MIN) * lk) * (u.pow || 1))), lw = 6 + 16 * lk;
+      units.forEach(function (e) {
+        if (!e.alive || e.team === u.team || e.hidden || !canHit(u, e)) return;
+        var ex = e.x - u.x, ey = e.y - u.y, along = ex * lx + ey * ly;
+        if (along < 0 || along > lend + e.r) return;
+        if (Math.abs(ex * ly - ey * lx) > e.r + lw / 2) return;
+        u.normalHit = true; hitUnit(e, u.x, u.y, 1, u, ldmg); u.normalHit = false; // 普攻：算大招充能
+        addSparks(e.x, e.y, "#7fe8ff", 6 + Math.round(10 * lk));
+      });
+      laserBeams.push({ x: u.x + lx * u.r, y: u.y + ly * u.r, x2: u.x + lx * lend, y2: u.y + ly * lend, w: lw, t: 0.25, T: 0.25, k: lk });
+      if (u.player) beep(900 + 600 * lk, 0.15 + 0.15 * lk, "sawtooth", 0.04, 1800 + 800 * lk);
       return;
     }
     if (u.cls === "driller") {
@@ -5916,6 +6297,23 @@
       if (!botUlt) { bigBanner.text = pname(u.player) + L(" ⛰️ 岩石牢籠！", " ⛰️ Rock Cage!"); beep(60, 0.5, "sawtooth", 0.07, 30); }
       return;
     }
+    if (u.cls === "laser") {
+      if (u.robot) return; // 機器人自己不會再叫機器人
+      // 🤖 召喚大型機器人（同一時間只有一台）
+      units = units.filter(function (q) { return !(q.robot && q.robotOwner === u); });
+      var ra2 = u.face, rx2 = Math.max(80, Math.min(WW - 80, u.x + Math.cos(ra2) * 90)), ry2 = Math.max(TOP + 70, Math.min(WH - 60, u.y + Math.sin(ra2) * 90));
+      var bot = makeUnit(u.team, rx2, ry2, 0);
+      setClass(bot, "laser");
+      bot.robot = true; bot.mecha = true; bot.robotOwner = u; bot.r = 50; bot.pow = u.pow || 1; bot.star = u.star;
+      bot.maxHp = Math.round(ROBOT_HP * (u.pow || 1)); bot.hp = bot.maxHp; bot.robotLife = ROBOT_LIFE; bot.robotWind = 0;
+      bot.prefDist = 220; bot.face = u.face; bot.ult = 0; bot.stun = 1.2; bot.ammo = 99; bot.look = u.look; bot.ffaTeam = u.ffaTeam;
+      units.push(bot);
+      for (var kk = 0; kk < 5; kk++) addSparks(rx2 + (Math.random() - 0.5) * 100, ry2 + (Math.random() - 0.5) * 100, kk % 2 ? "#7fe8ff" : "#ffffff", 16);
+      screenFlash = Math.max(screenFlash, 0.25);
+      if (!botUlt) bigBanner.text = pname(u.player) + L(" 🤖 大型機器人出動！", " 🤖 Giant Robot, go!");
+      [110, 140, 180, 240].forEach(function (f, k) { setTimeout(function () { beep(f, 0.25, "square", 0.06); }, k * 150); });
+      return;
+    }
     if (u.cls === "driller") {
       // ⛏️ 地底世界：鑽進地底 10 秒
       u.digger = true; u.realm = 2; u.underUlt = UNDER_TIME; u.bleedT = 0.5;
@@ -5948,14 +6346,14 @@
       return;
     }
     if (u.cls === "chinese" || u.cls === "social") {
-      // 📖 課本砸下來／🌏 房子砸下來：先在最近的敵人腳下畫紅圈，1 秒後從天上砸下來
+      // 📖 課本從地上鑽出來合起來／🌏 房子從天上砸下來：都在最近的敵人腳下，1 秒後打中
       var foe4 = null, fd4 = Infinity;
       enemies.forEach(function (e) { var d6 = Math.hypot(e.x - u.x, e.y - u.y); if (canHit(u, e) && d6 < fd4) { fd4 = d6; foe4 = e; } });
       if (!foe4 || fd4 > 800) { u.ult++; return; }
       var isHouse = u.cls === "social";
       dropFx.push({ kind: isHouse ? "house" : "book", owner: u, team: u.team, x: foe4.x, y: foe4.y, t: 1, r: isHouse ? 120 : 105,
                     dmg: Math.round((isHouse ? 50 : 45) * (u.pow || 1)), stun: isHouse ? 1 : 0.8 });
-      if (!botUlt) bigBanner.text = pname(u.player) + (isHouse ? L(" 🏠 房子砸下來！", " 🏠 House Drop!") : L(" 📖 課本砸下來！", " 📖 Textbook Drop!"));
+      if (!botUlt) bigBanner.text = pname(u.player) + (isHouse ? L(" 🏠 房子砸下來！", " 🏠 House Drop!") : L(" 📖 課本夾夾樂！", " 📖 Textbook Snap!"));
       beep(400, 0.5, "sine", 0.05, 100);
       return;
     }
@@ -6195,7 +6593,7 @@
   // 回血：3 秒沒被打中以後，每 0.5 秒回 10% 的血（被打中就重新算）。BOSS 不會這樣回血
   function updateRegen(dt) {
     units.forEach(function (o) {
-      if (!o.alive || o.superBoss) return; // 👹 BOSS 和分身不會自己回血
+      if (!o.alive || o.superBoss || o.robot) return; // 👹 BOSS 和分身、🤖 機器人不會自己回血
       o.calm = (o.calm || 0) + dt;
       if (o.calm < REGEN_WAIT || o.hp >= o.maxHp) { o.regenTick = REGEN_STEP; return; }
       o.regenTick = (o.regenTick === undefined ? REGEN_STEP : o.regenTick) - dt;
@@ -6984,6 +7382,7 @@
         var pa = pendingAimFire; pendingAimFire = null;
         if (!u.guard && u.cd <= 0 && u.ammo > 0 && !u.manning) {
           var ad = aimDist(pa.k), apt = u.cls === "sniper" && u.scope ? { x: u.scope.x, y: u.scope.y, r: 0 } : { x: u.x + Math.cos(pa.a) * ad, y: u.y + Math.sin(pa.a) * ad, r: 0 };
+          if (u.cls === "laser") { u.lzK = (u.lzCharge || 0) / LZ_FULL; u.lzCharge = 0; }
           u.face = pa.a; attack(u, apt, 0); u.cd = CLASSES[u.cls].cd; u.ammo--;
         }
         if (u.cls === "sniper") { u.scope = null; u.fireHeldS = false; u.fireHold = 0; }
@@ -7021,8 +7420,20 @@
         if (u.guard) u.scope = null;
         u.fireHeldS = fire;
       }
+      if (u.cls === "laser" && !u.manning) {
+        // 🔆 雷射型：按住攻擊鍵蓄力（最多 1.5 秒），放開才射
+        shootNow = false;
+        var holdL = (fire || touchAim) && !u.guard && u.ammo > 0;
+        if (holdL) { u.lzCharge = Math.min(LZ_FULL, (u.lzCharge || 0) + dt); mx *= 0.5; my *= 0.5; if (target && !touchAim) u.face = Math.atan2(target.y - u.y, target.x - u.x); }
+        if (!fire && u.fireHeldL && !touchAim) {
+          if (u.cd <= 0 && u.ammo > 0) { u.lzK = (u.lzCharge || 0) / LZ_FULL; attack(u, target || { x: u.x + Math.cos(u.face) * 300, y: u.y + Math.sin(u.face) * 300, r: 0 }, 0); u.cd = CLASSES.laser.cd; u.ammo--; }
+          u.lzCharge = 0;
+        }
+        if (u.guard) u.lzCharge = 0;
+        u.fireHeldL = fire;
+      }
       u.x += mx * spd * dt; u.y += my * spd * dt;
-      if ((mx || my) && !u.scope) u.face = Math.atan2(my, mx);
+      if ((mx || my) && !u.scope && !(u.lzCharge > 0)) u.face = Math.atan2(my, mx);
       // 隨時都可以攻擊（防禦時也可以）；看不到敵人就往自己面向的方向打
       if (shootNow && !u.guard && u.cd <= 0 && u.ammo > 0 && !u.manning) { // 防禦時不能攻擊；沒子彈也不行；在操作炮台時攻擊鍵是開炮
         var aimT = target;
@@ -7070,7 +7481,7 @@
       var vl = Math.sqrt(vx * vx + vy * vy);
       if (vl > 1) { vx /= vl; vy /= vl; }
       updateClimb(u, dt);
-      var bs = u.guard || u.windup > 0 ? 0 : BOT_SPEED * (UC.speed || 1) * (u.climbT > 0 ? 0.5 : 1) * (u.bossMain ? 0.7 : 1); // 👹 BOSS 比較笨重，蓄力時不會動
+      var bs = u.guard || u.windup > 0 || u.robotWind > 0 ? 0 : BOT_SPEED * (u.robot ? 0.6 : 1) * (UC.speed || 1) * (u.climbT > 0 ? 0.5 : 1) * (u.bossMain ? 0.7 : 1); // 👹 BOSS 比較笨重，蓄力時不會動
       u.x += vx * bs * dt; u.y += vy * bs * dt;
       if (target.form) { // 📐 照陣型：一直黏在自己的位置上，不會離開（直到按「大家一起衝」）
         u.x = target.x; u.y = target.y; u.kbx = 0; u.kby = 0; u.detour = null; u.fpx = u.x; u.fpy = u.y;
@@ -7283,7 +7694,7 @@
           if (obstacles[ti].temp !== undefined) { obstacles[ti].temp -= dt; if (obstacles[ti].temp <= 0) { addSparks(obstacles[ti].x, obstacles[ti].y, "#d9824a", 6); obstacles.splice(ti, 1); } }
         }
       }
-      if (state === "battle") { updateForts(dt); updateOrbs(dt); updateClouds(dt); updateBurn(dt); updateSwordRings(dt); updatePhantoms(dt); updateDropFx(dt); updateSnipers(dt); updateVortex(dt); updateFireWaves(dt); updateDrill(dt); updateExam(dt); updatePoison(dt); updateRegen(dt); updateToxic(dt); }
+      if (state === "battle") { updateForts(dt); updateOrbs(dt); updateClouds(dt); updateBurn(dt); updateSwordRings(dt); updatePhantoms(dt); updateDropFx(dt); updateSnipers(dt); updateVortex(dt); updateFireWaves(dt); updateDrill(dt); updateExam(dt); updateLaser(dt); updatePoison(dt); updateRegen(dt); updateToxic(dt); }
       if (screenFlash > 0) screenFlash -= dt;
       if (bigBanner) { bigBanner.life -= dt; if (bigBanner.life <= 0) bigBanner = null; }
       for (var si = slashes.length - 1; si >= 0; si--) {
@@ -7615,7 +8026,7 @@
     ctx.beginPath(); ctx.moveTo(u.x, y);
     ctx.arc(u.x, y, u.r + 34, u.face - FRONT_ANGLE, u.face + FRONT_ANGLE); ctx.closePath(); ctx.fill();
     if (u.mecha) {
-      drawMecha(ctx, u.x, y, u.r, time, Math.cos(u.face) < 0 ? -1 : 1, u.transformT > 0 ? u.transformT : 0, u.windup > 0);
+      drawMecha(ctx, u.x, y, u.r, time, Math.cos(u.face) < 0 ? -1 : 1, u.transformT > 0 ? u.transformT : 0, u.windup > 0 || u.robotWind > 0);
     } else if (u.riding && u.mount && MOUNTS[u.mount]) {
       var mvd2 = Math.hypot(u.x - (u.lastDrawX === undefined ? u.x : u.lastDrawX), u.y - (u.lastDrawY === undefined ? u.y : u.lastDrawY)) > 0.3;
       u.lastDrawX = u.x; u.lastDrawY = u.y;
@@ -9032,6 +9443,7 @@
     drawFireWaves(time);
     drawDrillFx(time);
     drawExam(time);
+    drawLaserFx(time);
     drawOrbs(time);
     drawMountBolts(1 / 60);
     if (bossFight) drawBossFx(time);
@@ -9193,7 +9605,7 @@
   requestAnimationFrame(loop);
 
   // 給測試用
-  window.__avd = { get examPapers() { return examPapers; }, get bloodFx() { return bloodFx; }, tuneCode: function () { return tuneCode(); }, weekNo: function (t) { return weekNo(t); }, adminGiftReady: function () { return adminGiftReady(acct); }, doLogin: function () { doLogin(); }, drawCharTest: function (c, team, x, y, r, t, cls, wing) { KID_WING = wing || null; drawChar(c, team, x, y, r, t, cls); KID_WING = null; }, xmasSale: function () { return xmasSale(); }, price: function (n) { return price(n); }, get vortexFx() { return vortexFx; }, get fireWaves() { return fireWaves; }, setTouchAim: function (a) { touchAim = a; }, aimFire: function (a) { pendingAimFire = a; }, get me() { return units.filter(function (q) { return q.player === 1; })[0]; }, get plates() { return plates; }, startEnding: function (t) { startEnding(t); }, get ending() { return ending; }, unlockAchieve: function (id) { return unlockAchieve(id); }, get octoFx() { return octoFx; }, get fishFx() { return fishFx; }, get treeFx() { return treeFx; }, get dropFx() { return dropFx; }, get phantoms() { return phantoms; }, swordPhantom: function (u) { return swordPhantom(u); }, get swordRings() { return swordRings; }, useUltimate: function (u, t) { useUltimate(u, t); }, attack: function (u, t, sp) { attack(u, t, sp || 0); }, startMecha: function (b) { startMecha(b); }, get bossFx() { return bossFx; }, bossUltimate: function (b, id) { if (id) { var keep = BOSS_ULT_IDS; BOSS_ULT_IDS = [id]; bossUltimate(b); BOSS_ULT_IDS = keep; } else bossUltimate(b); }, get bossFight() { return bossFight; }, startBossFight: function (c) { startBossFight(c); }, get defOrder() { return defOrder; }, hitUnit: function () { return hitUnit.apply(null, arguments); }, get fireZones() { return fireZones; }, setBurn: function (u, o) { setBurn(u, o); }, setOrder: function (o) { setOrder(o); }, get siegeOrder() { return siegeOrder; }, formSlotPos: function (k, l) { return formSlotPos(k, l); }, cloudLightning: function (u) { return cloudLightning(u); }, get forts() { return forts; }, get orbs() { return orbs; }, showToast: function (h) { showToast(h); }, get mstat() { return mstat; }, rankOf: function (tp, team) { return rankOf(tp, team); }, refreshHome: function () { refreshHome(); refreshBadge(); }, profile: function () { return profileOf(1); }, skipIntro: function () { endIntro(false); }, get intro() { return intro; }, introSeek: function (t) { if (intro) { intro.waiting = false; intro.t0 = performance.now() / 1000 - t; intro.last = t; if (t < 1.8) intro.boomed = false; } }, touchOn: function () { return touchOn(); }, gardenOf: function () { return gardenOf(profileOf(1)); }, get state() { return state; }, get units() { return units; }, get obstacles() { return obstacles; }, get doors() { return doors; }, get siege() { return siege; }, setKillTime: function (t) { killTime = t; }, get bushes() { return bushes; }, get bullets() { return bullets; }, save: save, startBattle: startBattle, keys: keys };
+  window.__avd = { isBirthday: function () { return isBirthday(); }, birthdayGreet: function () { birthdayGreet(); }, get acct() { return acct; }, get laserBeams() { return laserBeams; }, setHelpCat: function (c) { helpCat = c; renderHelp(); }, checkRankUp: function () { checkRankUp(); }, get examPapers() { return examPapers; }, get bloodFx() { return bloodFx; }, tuneCode: function () { return tuneCode(); }, weekNo: function (t) { return weekNo(t); }, adminGiftReady: function () { return adminGiftReady(acct); }, doLogin: function () { doLogin(); }, drawCharTest: function (c, team, x, y, r, t, cls, wing) { KID_WING = wing || null; drawChar(c, team, x, y, r, t, cls); KID_WING = null; }, xmasSale: function () { return xmasSale(); }, price: function (n) { return price(n); }, get vortexFx() { return vortexFx; }, get fireWaves() { return fireWaves; }, setTouchAim: function (a) { touchAim = a; }, aimFire: function (a) { pendingAimFire = a; }, get me() { return units.filter(function (q) { return q.player === 1; })[0]; }, get plates() { return plates; }, startEnding: function (t) { startEnding(t); }, get ending() { return ending; }, unlockAchieve: function (id) { return unlockAchieve(id); }, get octoFx() { return octoFx; }, get fishFx() { return fishFx; }, get treeFx() { return treeFx; }, get dropFx() { return dropFx; }, get phantoms() { return phantoms; }, swordPhantom: function (u) { return swordPhantom(u); }, get swordRings() { return swordRings; }, useUltimate: function (u, t) { useUltimate(u, t); }, attack: function (u, t, sp) { attack(u, t, sp || 0); }, startMecha: function (b) { startMecha(b); }, get bossFx() { return bossFx; }, bossUltimate: function (b, id) { if (id) { var keep = BOSS_ULT_IDS; BOSS_ULT_IDS = [id]; bossUltimate(b); BOSS_ULT_IDS = keep; } else bossUltimate(b); }, get bossFight() { return bossFight; }, startBossFight: function (c) { startBossFight(c); }, get defOrder() { return defOrder; }, hitUnit: function () { return hitUnit.apply(null, arguments); }, get fireZones() { return fireZones; }, setBurn: function (u, o) { setBurn(u, o); }, setOrder: function (o) { setOrder(o); }, get siegeOrder() { return siegeOrder; }, formSlotPos: function (k, l) { return formSlotPos(k, l); }, cloudLightning: function (u) { return cloudLightning(u); }, get forts() { return forts; }, get orbs() { return orbs; }, showToast: function (h) { showToast(h); }, get mstat() { return mstat; }, rankOf: function (tp, team) { return rankOf(tp, team); }, refreshHome: function () { refreshHome(); refreshBadge(); }, profile: function () { return profileOf(1); }, skipIntro: function () { endIntro(false); }, get intro() { return intro; }, introSeek: function (t) { if (intro) { intro.waiting = false; intro.t0 = performance.now() / 1000 - t; intro.last = t; if (t < 1.8) intro.boomed = false; } }, touchOn: function () { return touchOn(); }, gardenOf: function () { return gardenOf(profileOf(1)); }, get state() { return state; }, get units() { return units; }, get obstacles() { return obstacles; }, get doors() { return doors; }, get siege() { return siege; }, setKillTime: function (t) { killTime = t; }, get bushes() { return bushes; }, get bullets() { return bullets; }, save: save, startBattle: startBattle, keys: keys };
 
   // ===== 一開始 =====
   // ===== 開始：選語言 → 登入 → （新玩家）拿密碼 → 打名字、抽籤 → 首頁 =====
@@ -9249,7 +9661,7 @@
       acct = save.accounts[pw]; curPw = pw;
       showToast(L("📦 搬家成功！歡迎回來，你的密碼是 " + showPw(pw), "📦 Account moved! Welcome back — your password is " + showPw(pw)));
       [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { beep(f, 0.12, "triangle", 0.05); }, k * 80); });
-      if (!acct.role) openDraw(); else openMenu("pageHome");
+      if (!acct.role) openDraw(); else { openMenu("pageHome"); birthdayGreet(); if (!hasBday() && !isAdmin()) setTimeout(function () { showToast(L("🎂 你還沒有選生日喔！到「準備」頁你的名字下面選，生日那天商店會大特價！", "🎂 You haven't set your birthday! Pick it under your name on the Setup page for a birthday sale!"), 4500); }, 600); }
     }, function () {
       msgEl.textContent = L("❌ 這個搬家碼不對，請整串重新複製一次。", "❌ That code doesn't work — please copy the whole thing again.");
       beep(160, 0.2, "square", 0.04);
@@ -9273,7 +9685,7 @@
       return;
     }
     acct = a; curPw = code; beep(784, 0.12, "triangle", 0.05);
-    if (!acct.role) openDraw(); else openMenu("pageHome");
+    if (!acct.role) openDraw(); else { openMenu("pageHome"); birthdayGreet(); if (!hasBday() && !isAdmin()) setTimeout(function () { showToast(L("🎂 你還沒有選生日喔！到「準備」頁你的名字下面選，生日那天商店會大特價！", "🎂 You haven't set your birthday! Pick it under your name on the Setup page for a birthday sale!"), 4500); }, 600); }
   }
   var pendingPw = "";
   $("loginBtn").onclick = doLogin;
@@ -9293,7 +9705,7 @@
     drawIcon("drawIcon1", null); drawIcon("drawIcon2", null);
     $("drawRole1").textContent = "？"; $("drawRole2").textContent = "？";
     applyLang(); // 讓抽籤說明回到一開始的字
-    $("drawName1").value = save.name1;
+    $("drawName1").value = save.name1; fillBday("draw");
     show("drawScreen");
   }
   document.addEventListener("click", function (e) {
